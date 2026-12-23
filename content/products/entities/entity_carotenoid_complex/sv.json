@@ -11,7 +11,7 @@
   "product_family": "pro_vitality_system",
   "keywords": ["karotenoider", "lykopen", "lutein", "zeaxantin", "betakaroten", "alfakaroten", "betakryptoxantin", "antioxidant", "immunförsvar", "ögat", "makuladegeneration", "AMD", "helfodskälla"],
   "short_description": "Spektrum av karotenoider från åtta helfodsbaserade källor — lykopen, lutein, zeaxantin, betakaroten och mer.",
-  "summary": "NeoLife Carotenoid Complex är ett kosttillskott som levererar ett brett spektrum av karotenoider från åtta helfodsbaserade källor — till skillnad från isolerat syntetiskt betakaroten som är vanligt i standardmultivitaminer. Formuleringen inkluderar lykopen (1 200 mcg), lutein och zeaxantin (410 mcg), betakaroten, alfakaroten och betakryptoxantin. En USDA-studie publicerad i American Journal of Clinical Nutrition visade 37% ökning av immunkapacitet (NK-celler) på 20 dagar med denna formulering.",
+  "summary": "NeoLife Carotenoid Complex är ett kosttillskott som levererar ett brett spektrum av karotenoider från åtta helfodsbaserade källor — till skillnad från isolerat syntetiskt betakaroten som är vanligt i standardmultivitaminer. Formuleringen inkluderar lykopen (1 200 mcg), lutein och zeaxantin (410 mcg), betakaroten, alfakaroten och betakryptoxantin. En mindre historisk amerikansk humanstudie (Kramer et al., Am J Clin Nutr 1997, n = 9 kvinnor) undersökte laboratoriemarkörer för lymfocytproliferation efter 20 dagars intag av dåvarande karotenoidformulering. Den studien mätte biomarkörer i laboratorium, bevisar inte skydd mot infektioner och gäller inte automatiskt dagens svenska kapselformulering.",
   "ingredients": [
     {"name": "Lykopen", "amount": "1200", "unit": "mcg"},
     {"name": "Lutein + Zeaxantin", "amount": "410", "unit": "mcg"},
@@ -59,7 +59,7 @@
     "Vad är lutein och zeaxantin, och varför är de viktiga för ögonen?"
   ],
   "research_references": [
-    {"tier": "T2", "label": "Chew BP et al. — Karotenoidspektra och NK-cellsaktivitet, Am J Clin Nutr 1997", "url": "https://pubmed.ncbi.nlm.nih.gov/9024281/"},
+    {"tier": "T2", "label": "Kramer TR et al. - Historisk humanstudie av karotenoider och lymfocytproliferation (n = 9), Am J Clin Nutr 1997", "url": "https://pubmed.ncbi.nlm.nih.gov/9024281/"},
     {"tier": "T3", "label": "CARET-studien — syntetiskt betakaroten och risk hos rökare", "url": "https://pubmed.ncbi.nlm.nih.gov/8943999/"}
   ],
   "last_verified": "2026-06-30",
