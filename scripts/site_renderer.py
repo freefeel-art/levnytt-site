@@ -705,7 +705,7 @@ def render_head(page: dict, body_html: str, root: Path) -> str:
         '<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">',
         '<link rel="preconnect" href="https://fonts.googleapis.com">',
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
-        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap">',
+        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Karla:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">',
     ]
     lines += [f'<link rel="stylesheet" href="{asset_url(root, href)}">' for href in style_hrefs]
     for schema in schemas:

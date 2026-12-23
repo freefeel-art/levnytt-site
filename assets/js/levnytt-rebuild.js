@@ -87,12 +87,81 @@
     });
   }
 
+  function initialiseDesktopToc() {
+    var family = document.body.getAttribute('data-template-family') || '';
+    if (family === 'home-editorial-hub' || family === 'library-category-index' || family === 'utility-legal') return;
+    var main = document.getElementById('main-content');
+    var shell = main && main.querySelector(':scope > .ln-shell');
+    var article = shell && shell.querySelector(':scope > article');
+    var body = article && article.querySelector('.ln-article-body');
+    if (!shell || !article || !body) return;
+    if (shell.querySelector('.ln-product-catalog-intro')) return;
+
+    var headings = Array.prototype.slice.call(body.querySelectorAll('h2')).filter(function (h) {
+      return h.textContent && h.textContent.trim().length > 0 && !h.closest('.ln-cta');
+    });
+    if (headings.length < 3) return;
+
+    var usedIds = {};
+    headings.forEach(function (h, i) {
+      if (!h.id) {
+        var slug = h.textContent.trim().toLowerCase()
+          .replace(/[åä]/g, 'a').replace(/ö/g, 'o').replace(/ø/g, 'o').replace(/æ/g, 'ae')
+          .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || ('avsnitt-' + (i + 1));
+        if (usedIds[slug]) slug += '-' + (i + 1);
+        h.id = slug;
+      }
+      usedIds[h.id] = true;
+    });
+
+    var isNo = document.documentElement.lang === 'no';
+    var aside = document.createElement('aside');
+    aside.className = 'ln-toc';
+    aside.setAttribute('aria-label', isNo ? 'På denne siden' : 'Innehåll på sidan');
+
+    var title = document.createElement('p');
+    title.className = 'ln-toc-title';
+    title.textContent = isNo ? 'På denne siden' : 'På den här sidan';
+    aside.appendChild(title);
+
+    var nav = document.createElement('nav');
+    nav.className = 'ln-toc-nav';
+    var linkById = {};
+    headings.forEach(function (h) {
+      var a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.textContent = h.textContent.trim();
+      nav.appendChild(a);
+      linkById[h.id] = a;
+    });
+    aside.appendChild(nav);
+    shell.insertBefore(aside, article);
+    shell.classList.add('ln-has-toc');
+
+    var firstLink = linkById[headings[0].id];
+    if (firstLink) firstLink.classList.add('is-active');
+
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          var active = linkById[entry.target.id];
+          if (!active) return;
+          nav.querySelectorAll('a.is-active').forEach(function (el) { el.classList.remove('is-active'); });
+          active.classList.add('is-active');
+        });
+      }, { rootMargin: '-12% 0px -72% 0px', threshold: 0 });
+      headings.forEach(function (h) { observer.observe(h); });
+    }
+  }
+
   function init() {
     initialiseMenu();
     initialiseLegacyFaq();
     ensureSponsorAttribution();
     trackNeoLifeClicks();
     initialiseGeoDismiss();
+    initialiseDesktopToc();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
