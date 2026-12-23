@@ -133,7 +133,7 @@
 | `https://neolife.com/0410830928` | **404** | Ei | Ei käytössä. |
 
 **Toteutettu globaali geo-reititin (live 23.12.2026):**
-- **`https://levnytt.se/go/neolife`** (Cloudflare Pages Function: `functions/go/neolife.js`, käyttää `request.cf.country`-maatunnusta ja `Cache-Control: no-store`):
+- **`https://levnytt.se/go/neolife`** (Cloudflare Pages Advanced Mode `_worker.js`, käyttää `request.cf.country`-maatunnusta ja `Cache-Control: no-store`):
   - **27 Exigo-maata** (`US, CA, AU, NZ, ZA, MX, HU, RO, HR, SI, BA, SG, PH, NG, KE, GH, ...`): ohjaa suoraan `https://shopneolife.com/0410830928/enrollment/enrollmentconfiguration?quickStart=distributor&countryCode=<MAKOODI>` (esim. USA:ssa `$75.00` US-rekisteröintiin, ei koskaan kovakoodattuun `AU`:hun! Huom: ilman `countryCode`-parametria `shopneolife.com` palauttaa `InvalidWebAlias`).
   - **10 Pohjois-Euroopan maata** (`SE, FI, NO, DK, IS, IE, PL, EE, LV, LT`): ohjaa suoraan `https://<cc>.neolifeshop.com/i/registration.html?type=reseller&sponsor=41-830928` (tai `?type=shop` → `shop.html?sponsor=41-830928`).
   - **Muut maat (fallback):** `https://shopneolife.com/0410830928` (säilyttää sponsorin `0410830928`).

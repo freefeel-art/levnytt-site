@@ -3,6 +3,53 @@
 
 const NEO_LIFE_HOSTS = Object.freeze(["se.neolifeshop.com", "www.neolifeshop.com"]);
 const SPONSOR_ID = "41-830928";
+const SPONSOR_EXIGO = "0410830928";
+
+const NORTHERN_EUROPE_VENDRE = new Set([
+  "SE", "FI", "NO", "DK", "IS", "IE", "PL", "EE", "LV", "LT",
+]);
+
+const EXIGO_GLOBAL_MARKETS = new Set([
+  "AU", "BJ", "BA", "BW", "CM", "CA", "HR", "SZ", "GH", "HU",
+  "CI", "KE", "LS", "MX", "MZ", "NA", "NZ", "NG", "PH", "RO",
+  "SG", "SI", "ZA", "TZ", "TG", "UG", "US",
+]);
+
+function handleNeoLifeGeoRedirect(request, url) {
+  const rawType = (url.searchParams.get("type") || "distributor").toLowerCase();
+  const type = rawType === "shop" || rawType === "member" ? rawType : "distributor";
+
+  const overrideCountry = (url.searchParams.get("country") || "").trim().toUpperCase();
+  const cfCountry = (request.cf && request.cf.country ? String(request.cf.country) : "").trim().toUpperCase();
+  const country = /^[A-Z]{2}$/.test(overrideCountry) ? overrideCountry : cfCountry;
+
+  let target;
+  if (NORTHERN_EUROPE_VENDRE.has(country)) {
+    const sub = country.toLowerCase();
+    target = type === "shop" || type === "member"
+      ? `https://${sub}.neolifeshop.com/i/shop.html?sponsor=${SPONSOR_ID}`
+      : `https://${sub}.neolifeshop.com/i/registration.html?type=reseller&sponsor=${SPONSOR_ID}`;
+  } else if (EXIGO_GLOBAL_MARKETS.has(country)) {
+    if (type === "shop") {
+      target = `https://shopneolife.com/${SPONSOR_EXIGO}`;
+    } else {
+      const quickStart = type === "member" ? "member" : "distributor";
+      target = `https://shopneolife.com/${SPONSOR_EXIGO}/enrollment/enrollmentconfiguration?quickStart=${quickStart}&countryCode=${country}`;
+    }
+  } else {
+    target = `https://shopneolife.com/${SPONSOR_EXIGO}`;
+  }
+
+  return new Response(null, {
+    status: 302,
+    headers: {
+      Location: target,
+      "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+      "X-Robots-Tag": "noindex, nofollow",
+      Vary: "CF-IPCountry",
+    },
+  });
+}
 
 // Allowlist for any approved non-NeoLife CTA event path. Empty: OLSP is not
 // part of the LevNytt project (config/conversion-attribution.json), and the
@@ -110,6 +157,9 @@ export default {
     }
 
     if (url.pathname === "/events/cta-click") return recordCtaClick(request, env, url);
+    if (url.pathname === "/go/neolife" || url.pathname === "/go/neolife/") {
+      return handleNeoLifeGeoRedirect(request, url);
+    }
     const country = request.cf?.country;
 
     const response = await env.ASSETS.fetch(request);
