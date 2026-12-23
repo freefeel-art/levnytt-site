@@ -1090,6 +1090,7 @@
   .calc-source-note {
     margin-top: var(--ln-space-3); font-size: .82rem; line-height: 1.55; color: var(--ln-faint);
   }
+  .ln-product-figure--inline { max-width: 22rem; margin: var(--ln-space-4) 0; }
 
   /* Membership slider & results */
   .slider-value-display {
