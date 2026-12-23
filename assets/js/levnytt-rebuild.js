@@ -162,6 +162,71 @@
     }
   }
 
+  function initialiseReadingProgress() {
+    var family = document.body.getAttribute('data-template-family') || '';
+    if (family === 'home-editorial-hub' || family === 'library-category-index' || family === 'utility-legal') return;
+    var article = document.querySelector('#main-content article');
+    if (!article) return;
+    var bar = document.createElement('div');
+    bar.className = 'ln-read-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var rect = article.getBoundingClientRect();
+      var total = Math.max(1, article.offsetHeight - window.innerHeight * 0.7);
+      var passed = Math.max(0, -rect.top);
+      var pct = Math.min(100, Math.max(0, (passed / total) * 100));
+      bar.style.width = pct.toFixed(1) + '%';
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    }, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    update();
+  }
+
+  function initialiseResponsiveTables() {
+    var body = document.querySelector('.ln-article-body');
+    if (!body) return;
+    var isNo = document.documentElement.lang === 'no';
+    var wraps = [];
+    body.querySelectorAll('table').forEach(function (table) {
+      var parent = table.parentElement;
+      var wrap;
+      if (parent && parent.classList.contains('ln-table-wrap')) {
+        wrap = parent;
+      } else {
+        wrap = document.createElement('div');
+        wrap.className = 'ln-table-wrap';
+        wrap.setAttribute('role', 'region');
+        wrap.setAttribute('tabindex', '0');
+        wrap.setAttribute('aria-label', isNo ? 'Tabell' : 'Tabell');
+        parent.insertBefore(wrap, table);
+        wrap.appendChild(table);
+      }
+      if (!wrap.nextElementSibling || !wrap.nextElementSibling.classList.contains('ln-table-hint')) {
+        var hint = document.createElement('p');
+        hint.className = 'ln-table-hint';
+        hint.setAttribute('aria-hidden', 'true');
+        hint.textContent = isNo ? 'Sveip sideveis for hele tabellen →' : 'Skrolla i sidled för hela tabellen →';
+        wrap.parentNode.insertBefore(hint, wrap.nextSibling);
+      }
+      wraps.push(wrap);
+    });
+    function checkOverflow() {
+      wraps.forEach(function (w) {
+        w.classList.toggle('is-scrollable', w.scrollWidth > w.clientWidth + 4);
+      });
+    }
+    window.addEventListener('resize', checkOverflow, { passive: true });
+    checkOverflow();
+  }
+
   function init() {
     initialiseMenu();
     initialiseLegacyFaq();
@@ -169,6 +234,8 @@
     trackNeoLifeClicks();
     initialiseGeoDismiss();
     initialiseDesktopToc();
+    initialiseReadingProgress();
+    initialiseResponsiveTables();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
