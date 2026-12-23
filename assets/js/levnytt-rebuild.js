@@ -6,29 +6,36 @@
     var nav = document.querySelector('.ln-primary-nav');
     var backdrop = document.querySelector('.ln-menu-backdrop');
     if (!toggle || !nav) return;
+    var isNo = document.documentElement.lang === 'no';
+    var openMarkup = '<span aria-hidden="true">✕</span> ' + (isNo ? 'Lukk' : 'Stäng');
+    var closedMarkup = '<span aria-hidden="true">☰</span> Meny';
+    function setButtonState(open) {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? (isNo ? 'Lukk meny' : 'Stäng meny') : (isNo ? 'Åpne meny' : 'Öppna meny'));
+      toggle.innerHTML = open ? openMarkup : closedMarkup;
+      toggle.classList.toggle('is-open', open);
+    }
     function closeMenu(returnFocus) {
       nav.classList.remove('is-open');
       document.body.classList.remove('is-menu-open');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', document.documentElement.lang === 'no' ? 'Åpne meny' : 'Öppna meny');
+      setButtonState(false);
       if (returnFocus) toggle.focus();
     }
     toggle.addEventListener('click', function () {
       var open = !nav.classList.contains('is-open');
       nav.classList.toggle('is-open', open);
       document.body.classList.toggle('is-menu-open', open);
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? (document.documentElement.lang === 'no' ? 'Lukk meny' : 'Stäng meny') : (document.documentElement.lang === 'no' ? 'Åpne meny' : 'Öppna meny'));
+      setButtonState(open);
     });
     if (backdrop) backdrop.addEventListener('click', function () { closeMenu(true); });
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' && nav.classList.contains('is-open')) closeMenu(true);
     });
     nav.addEventListener('click', function (event) {
-      if (event.target.closest('a') && window.matchMedia('(max-width: 67rem)').matches) closeMenu(false);
+      if (event.target.closest('a') && window.matchMedia('(max-width: 60rem)').matches) closeMenu(false);
     });
     window.addEventListener('resize', function () {
-      if (!window.matchMedia('(max-width: 67rem)').matches) closeMenu(false);
+      if (!window.matchMedia('(max-width: 60rem)').matches) closeMenu(false);
     });
   }
 
