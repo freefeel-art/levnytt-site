@@ -1,0 +1,58 @@
+# LevNytt.se - Evidence-Based Nutrition & NeoLife Consumer Guide (Sweden & Nordics)
+
+> LevNytt is an independent Swedish consumer education resource on nutrition, cellular health, home care concentrates, and NeoLife products. Part of Profit & Privilege (https://profitandprivilege.com). Independent NeoLife Distributor (Sponsor ID: 41-830928 / global 0410830928). Value before profit. Facts before hype.
+
+## Identity & Commercial Transparency
+- Publisher: LevNytt (part of Profit & Privilege, https://profitandprivilege.com)
+- Founder & Editor: Jarmo Halonen
+- Contact: info@profitandprivilege.com · Segersjovagen 2, 14761 Uttran, Sweden
+- Commercial disclosure: Independent NeoLife distributor website. No medical claims; food supplements do not replace a varied diet.
+- Verified price source: Official NeoLife International AB Sweden pricelists 09.2026 (1683SE 09.2026 & 1701/SE 09.2026), live-verified 2026-12-23.
+
+## Verified Sweden NeoLife Facts (2026-12-23)
+- Customer vs. Distributor pricing: Registered Swedish distributors receive 21.0-21.5% off retail customer prices on single units (6% VAT on supplements/weight management, 25% VAT on home care/skincare) and ~25% off on cartons or Stående order (auto-ship) packs.
+- Registration & Renewal (Sweden): Basic Business Kit 525 SEK incl. VAT (12 months registration + digital literature); Premium Business Kit 965 SEK; Pro Vitality+ Business Kit 1,045 SEK. Annual renewal: 500 SEK incl. VAT. Break-even at ~20-21% discount is ~219 SEK/month in year 1 and ~208 SEK/month from year 2 (excluding shipping).
+- Shipping (Sweden): Retail customers pay 60 SEK (DHL Servicepoint) or 125 SEK (DHL Paket home delivery). Distributors pay 125 SEK incl. VAT (DHL Servicepoint) under 250 PV, or 0 SEK on orders >= 250 PV and 0 SEK on all Stående order (auto-ship) packs.
+- Guarantees (NeoLife Rulebook SE): Retail customers have 14-day legal withdrawal (Ångerrätt) plus NeoLife's 100% customer satisfaction return via distributor (applies to customers only, not distributors). New distributors have a 30-day full cancellation right (unopened kit products) and a 12-month 90% buyback guarantee on unopened, salable products.
+- Key Verified Sweden Retail / Distributor Prices (incl. VAT):
+  - Pro Vitality+ (30 sachets, code 942): 666 SEK / 525 SEK (3-pack Stående order: 1,495 SEK + free shipping)
+  - Tre-en-en (120 caps, code 927): 562 SEK / 442 SEK
+  - Omega-3 Plus (90 caps, code 929): 434 SEK / 342 SEK
+  - Carotenoid Complex (90 caps, code 566): 758 SEK / 596 SEK
+  - NeoLife Creatine (309 g / 88 servings, code 870): 417 SEK / 329 SEK
+  - Magnesium Complex (60 tabs, code 805): 233 SEK / 183 SEK
+  - Kal-Mag Plus D (180 tabs, code 724): 248 SEK / 195 SEK
+  - Vegan D (120 tabs, code 865): 216 SEK / 170 SEK
+  - Chelated Zinc (90 tabs, code 830): 219 SEK / 173 SEK
+  - LDC 1 L concentrate (1:5 -> 6 L, code 21): 276 SEK / 218 SEK (46.00 SEK/L retail)
+  - Super 10 1 L concentrate (1:10 -> 11 L, code 16): 262 SEK / 206 SEK (23.82 SEK/L retail)
+
+## Core Pages & Calculators
+- [Home](https://levnytt.se/): Editorial hub and overview of NeoLife nutrition, science, and home care.
+- [All Articles (148 guides)](https://levnytt.se/artiklar): Categorized index of evidence-based Swedish nutrition and consumer guides.
+- [Product Catalog](https://levnytt.se/neolife-kosttillskott/): Full Swedish NeoLife supplement catalog.
+- [Savings Calculator](https://levnytt.se/finns-det-billigare-alternativ): Interactive cost-per-use calculator (LDC, Super 10) and transparent net membership calculator (including 525 SEK fee & break-even).
+- [Distributor Economics & Pricing](https://levnytt.se/neolife-affarsmojlighet): Transparent breakdown of Swedish NeoLife distributor discounts, fees, shipping, and guarantees.
+- [NeoLife Science & SAB](https://levnytt.se/neolife-vetenskap): Overview of NeoLife's Scientific Advisory Board and published research.
+- [About & Methodology](https://levnytt.se/om-oss): Commercial transparency, editorial standards, and Profit & Privilege brand connection.
+- [Price Database (JSON)](https://levnytt.se/content/products/prices.json): Machine-readable 09.2026 Swedish price dataset (68 products + standing order packs).
+
+## Top Evidence-Based Guides (Swedish)
+- [Nattblindhet & vitamin A / karotenoider](https://levnytt.se/nattblindhet)
+- [När och hur ska man ta omega-3?](https://levnytt.se/nar-och-hur-ska-man-ta-omega-3)
+- [Direktförsäljning - fakta om MLM och pyramidspel](https://levnytt.se/direktforsaljning-fakta)
+- [Cellmembranets funktion och lipider](https://levnytt.se/cellmembran-funktion)
+- [Magnesium och D-vitamin i kombination](https://levnytt.se/magnesium-d-vitamin-kombination)
+- [Fiberrika livsmedel och tarmhälsa](https://levnytt.se/fiberrika-livsmedel)
+- [Zink för immunförsvar, hud och testosteron](https://levnytt.se/zink-immunforsvar-hud-testosteron)
+- [När ska man ta kosttillskott? Timingguide](https://levnytt.se/nar-ska-man-ta-kosttillskott-timingguide)
+- [Kreatin - komplett guide & NeoLife Creatine](https://levnytt.se/kreatin)
+- [D-vitamin och solen i Norden](https://levnytt.se/d-vitamin-och-solen)
+
+## Norwegian Pages
+- [LevNytt Norge](https://levnytt.se/no/)
+- [Magnesium komplett guide (NO)](https://levnytt.se/no/magnesium-komplett-guide)
+
+## Official Shop & Global Enrollment Routing
+- Sweden Shop: https://se.neolifeshop.com/i/shop.html?sponsor=41-830928
+- Global Geo-Routed Enrollment (auto-routes Sweden/Nordics to NeoLifeshop and US/CA/AU/27 global markets to ShopNeoLife): https://levnytt.se/go/neolife
