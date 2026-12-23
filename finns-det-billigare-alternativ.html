@@ -21,13 +21,13 @@
 <meta property="og:image" content="https://levnytt.se/assets/brand/og-brand.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="LevNytt — En oberoende NeoLife-distributör">
+<meta property="og:image:alt" content="LevNytt - En oberoende NeoLife-distributör">
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Karla:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
-<link rel="stylesheet" href="/assets/css/levnytt.css?v=b4053d182627">
+<link rel="stylesheet" href="/assets/css/levnytt.css?v=20261223c1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Finns det billigare alternativ?","description":"Ett lågt inköpspris är inte alltid samma sak som låg kostnad per användning. Räkna ut ditt verkliga pris och se när ett medlemskap lönar sig.","url":"https://levnytt.se/finns-det-billigare-alternativ","inLanguage":"sv","publisher":{"@type":"Organization","name":"LevNytt","url":"https://levnytt.se"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://levnytt.se/finns-det-billigare-alternativ"}}]}</script>
 <meta name="levnytt-template" content="rebuild-informational-article">
 <meta name="levnytt-cta" content="existing-content-cta">
@@ -82,7 +82,7 @@
                         <p>Se hur Golden Home Care fungerar i praktiken och varför ett högre inköpspris ofta blir billigare över tid.</p>
                     </div>
                 </header>
-                <video class="ln-video-player" controls preload="metadata" playsinline aria-label="Golden Home Care — koncentrat vs färdigblandat">
+                <video class="ln-video-player" controls preload="metadata" playsinline aria-label="Golden Home Care - koncentrat vs färdigblandat">
                     <source src="https://www.neolifemedia.com/ne/market/se/video/product/vfm-homecare-se-subs.mp4" type="video/mp4">
                     Din webbläsare stödjer inte video.
                 </video>
@@ -105,34 +105,35 @@
                 <!-- LDC Calculator -->
                 <div class="calc-card">
                     <div class="calc-header">
+                        <span class="calc-badge">Koncentrat 1:5</span>
                         <h3 class="product-name" id="ldc">LDC</h3>
                     </div>
                     <div class="input-group">
                         <label for="ldc-price" class="input-label">Pris för 1 liter koncentrat</label>
                         <div class="input-wrapper">
-                            <input type="number" id="ldc-price" class="price-input" value="250" step="1" min="0" placeholder="0" aria-label="Pris för LDC koncentrat">
+                            <input type="number" id="ldc-price" class="price-input" value="276" step="1" min="0" placeholder="0" aria-label="Pris för LDC koncentrat">
                             <span class="currency-symbol">kr</span>
                         </div>
                     </div>
                     <div class="volume-info">
                         <div class="volume-row">
-                            <span class="operator"></span>
+                            <span class="operator" aria-hidden="true">·</span>
                             <span>1 liter koncentrat</span>
                         </div>
                         <div class="volume-row">
-                            <span class="operator">+</span>
+                            <span class="operator" aria-hidden="true">+</span>
                             <span>5 liter vatten</span>
                         </div>
                         <div class="volume-row total">
-                            <span class="operator">=</span>
+                            <span class="operator" aria-hidden="true">=</span>
                             <span class="volume-value">6 liter färdig produkt</span>
                         </div>
                     </div>
                     <div class="result-box">
                         <span class="result-label">Kostnad per färdig liter</span>
                         <div class="result-value-wrapper">
-                            <span id="ldc-result" class="result-value">0</span>
-                            <span class="result-currency">kr</span>
+                            <span id="ldc-result" class="result-value">46,00</span>
+                            <span class="result-currency">kr / liter</span>
                         </div>
                     </div>
                 </div>
@@ -140,38 +141,41 @@
                 <!-- Super 10 Calculator -->
                 <div class="calc-card">
                     <div class="calc-header">
+                        <span class="calc-badge">Koncentrat 1:10 / 1:3</span>
                         <h3 class="product-name" id="super-10">Super 10</h3>
                     </div>
                     <div class="input-group">
                         <label for="super10-price" class="input-label">Pris för 1 liter koncentrat</label>
                         <div class="input-wrapper">
-                            <input type="number" id="super10-price" class="price-input" value="250" step="1" min="0" placeholder="0" aria-label="Pris för Super 10 koncentrat">
+                            <input type="number" id="super10-price" class="price-input" value="262" step="1" min="0" placeholder="0" aria-label="Pris för Super 10 koncentrat">
                             <span class="currency-symbol">kr</span>
                         </div>
                     </div>
                     <div class="volume-info">
                         <div class="volume-row">
-                            <span class="operator"></span>
+                            <span class="operator" aria-hidden="true">·</span>
                             <span>1 liter koncentrat</span>
                         </div>
                         <div class="volume-row">
-                            <span class="operator">+</span>
-                            <span>10 liter vatten</span>
+                            <span class="operator" aria-hidden="true">+</span>
+                            <span>10 liter vatten (lätt rengöring, 1:10)</span>
                         </div>
                         <div class="volume-row total">
-                            <span class="operator">=</span>
+                            <span class="operator" aria-hidden="true">=</span>
                             <span class="volume-value">11 liter färdig produkt</span>
                         </div>
                     </div>
                     <div class="result-box">
-                        <span class="result-label">Kostnad per färdig liter</span>
+                        <span class="result-label">Kostnad per färdig liter (1:10)</span>
                         <div class="result-value-wrapper">
-                            <span id="super10-result" class="result-value">0</span>
-                            <span class="result-currency">kr</span>
+                            <span id="super10-result" class="result-value">23,82</span>
+                            <span class="result-currency">kr / liter</span>
                         </div>
                     </div>
+                    <p class="calc-dilution-note">Spädningsguide: <strong>1:10</strong> (11 l) används för lätt rengöring. För grovrengöring och hårt sittande fett rekommenderas <strong>1:3</strong> (4 l färdig produkt, ca <strong id="super10-heavy-result">65,50</strong> kr/l).</p>
                 </div>
             </div>
+            <p class="calc-source-note">Riktpris från <a href="https://se.neolifeshop.com/i/shop.html?sponsor=41-830928" target="_blank" rel="nofollow noopener noreferrer sponsored">se.neolifeshop.com</a> (kontrollerat 23 december 2026) - justera beloppen vid behov eller om du vill räkna med återförsäljarpris.</p>
         </div>
     </section>
 
@@ -230,25 +234,43 @@
 
                     <div class="slider-wrapper">
                         <input type="range" id="monthly-purchase" class="range-slider" min="250" max="3000" step="250" value="1000" aria-label="Månatlig konsumtion">
+                        <div class="slider-scale" aria-hidden="true">
+                            <span>250 kr</span>
+                            <span>1 500 kr</span>
+                            <span>3 000 kr</span>
+                        </div>
                     </div>
                 </div>
 
-                <div class="results-grid-2">
+                <div class="results-grid-3">
                     <div class="result-item-2">
-                        <span class="result-label">Månatlig besparing (ca 20%)</span>
+                        <span class="result-label">Månatlig bruttobesparing (ca 20 %)</span>
                         <div class="result-value-wrapper">
                             <span id="monthly-savings" class="result-value">200</span>
                             <span class="result-currency">kr</span>
                         </div>
                     </div>
 
-                    <div class="result-item-2 highlight">
-                        <span class="result-label">Årlig besparing</span>
+                    <div class="result-item-2">
+                        <span class="result-label">Årlig bruttobesparing (före avgift)</span>
                         <div class="result-value-wrapper">
                             <span id="annual-savings" class="result-value">2 400</span>
                             <span class="result-currency">kr</span>
                         </div>
                     </div>
+
+                    <div class="result-item-2 highlight">
+                        <span class="result-label">Uppskattad nettobesparing år 1 (efter 525 kr)</span>
+                        <div class="result-value-wrapper">
+                            <span id="annual-net-savings" class="result-value">1 875</span>
+                            <span class="result-currency">kr</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="calc-transparency-note">
+                    <p id="membership-breakeven-note"><strong>Brytpunkt och kostnader:</strong> Vid ca 20 % rabatt lönar sig registreringen runt <strong>219 kr/månad</strong> första året (Basic Business Kit 525 kr, inkl. 12 månaders registrering) och runt <strong>208 kr/månad</strong> vid årlig förnyelse (500 kr/år). Från år 2 motsvarar vald nivå ca <strong id="annual-renewal-savings">1 900 kr</strong> netto per år.</p>
+                    <p>Beräkningen är en uppskattning baserad på ca 20 % skillnad mellan kundpris och återförsäljarpris. Fraktkostnader tillkommer vid beställning och ingår inte i kalkylen.</p>
                 </div>
             </div>
         </div>
@@ -265,29 +287,29 @@
 
             <div class="cards-grid">
      <div class="option-card">
-        <div class="option-icon">🛒</div>
+        <div class="option-icon" aria-hidden="true">01</div>
         <h3 class="option-title" id="kund">Kund</h3>
         <p class="option-desc">För dig som vill köpa produkter för eget bruk. Du handlar direkt via webbshoppen till ordinarie pris och får produkterna hemlevererade. Inga bindningstider eller krav.</p>
         <a class="option-link" href="https://se.neolifeshop.com/i/shop.html?sponsor=41-830928" target="_blank" rel="nofollow noopener noreferrer sponsored">
-           &rarr; Handla i webbshoppen
+           Handla i webbshoppen <span aria-hidden="true">&rarr;</span>
         </a>
     </div>
 
     <div class="option-card">
-        <div class="option-icon">🏷</div>
+        <div class="option-icon" aria-hidden="true">02</div>
         <h3 class="option-title" id="aterforsaljare">Återförsäljare</h3>
-        <p class="option-desc">För dig som använder produkterna regelbundet. Du betalar en årlig registreringsavgift och får rabatt på alla inköp. Inga krav på att sälja till andra.</p>
+        <p class="option-desc">För dig som använder produkterna regelbundet. Du betalar en årlig registreringsavgift (från 525 kr år 1 med Basic Business Kit, därefter 500 kr/år) och får rabatt på alla inköp. Inga krav på att sälja till andra.</p>
         <a class="option-link" href="https://se.neolifeshop.com/i/registration.html?type=reseller&amp;sponsor=41-830928" target="_blank" rel="nofollow noopener noreferrer sponsored">
-           &rarr; Bli återförsäljare
+           Bli återförsäljare <span aria-hidden="true">&rarr;</span>
         </a>
     </div>
 
     <div class="option-card">
-        <div class="option-icon">💼</div>
+        <div class="option-icon" aria-hidden="true">03</div>
         <h3 class="option-title" id="verksamhet">Verksamhet</h3>
         <p class="option-desc">För dig som vill rekommendera produkterna vidare och bygga en kundbas över tid. Du väljer själv hur aktiv du vill vara och i vilken takt du vill utveckla verksamheten.</p>
         <a class="option-link" href="/neolife-affarsmojlighet">
-           &rarr; Läs mer om affärsmöjligheten
+           Läs mer om affärsmöjligheten <span aria-hidden="true">&rarr;</span>
         </a>
     </div>
 </div>
@@ -330,7 +352,7 @@
                 <div class="faq-item">
                     <button class="faq-question">När lönar sig ett medlemskap?</button>
                     <div class="faq-answer">
-                        <p>Ett medlemskap som återförsäljare lönar sig så snart din årliga besparing (rabatten på dina inköp) överstiger den årliga registreringsavgiften. För de flesta som använder produkterna regelbundet nås denna punkt snabbt.</p>
+                        <p>Ett medlemskap som återförsäljare lönar sig när din årliga rabatt överstiger registreringsavgiften (Basic Business Kit 525 kr år 1, årlig förnyelse 500 kr, exkl. frakt). Vid ca 20 % rabatt ligger brytpunkten runt 219 kr/månad första året och runt 208 kr/månad vid förnyelse.</p>
                     </div>
                 </div>
                 <div class="faq-item">
@@ -396,6 +418,6 @@
   </div>
 </footer>
 <script src="/assets/js/levnytt-rebuild.js?v=2a8c56a9b1c1" defer></script>
-<script src="/assets/js/savings-calculator.js?v=a5f59d9c8a52" defer></script>
+<script src="/assets/js/savings-calculator.js?v=20261223c1" defer></script>
 </body>
 </html>

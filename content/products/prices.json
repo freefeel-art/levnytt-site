@@ -1,13 +1,19 @@
 {
   "meta": {
-    "version": "1.0",
+    "version": "1.1",
     "currency": "SEK",
     "sources": [
       "NeoLife Kundprislista SE 04.2026",
-      "NeoLife Återförsäljarprislista SE 04.2026"
+      "NeoLife Återförsäljarprislista SE 04.2026",
+      "se.neolifeshop.com live kundpriser (kontrollerat 2026-12-23)"
     ],
-    "last_updated": "2026-06-30",
-    "description": "All NeoLife product prices — canonical source. Generated from LEVNYTT-PRICE-DATABASE.md."
+    "last_updated": "2026-12-23",
+    "registration_fees_sek": {
+      "basic_business_kit_12m": 525,
+      "annual_renewal_12m": 500,
+      "verified_note": "Basic Business Kit 525 kr live-verifierad 2026-12-23 på se.neolifeshop.com; årlig förnyelse 500 kr enligt SE-prislista 09.2026"
+    },
+    "description": "All NeoLife product prices - canonical source. Generated from LEVNYTT-PRICE-DATABASE.md and spot-checked against se.neolifeshop.com."
   },
   "categories": [
     {
@@ -43,7 +49,7 @@
         {"code": 929, "name": "Omega-3 Plus", "packaging": "90 kaps", "customer_price": 422, "distributor_price": 332, "savings_sek": 90, "savings_pct": 21.3},
         {"code": 930, "name": "CoQ10", "packaging": "60 kaps", "customer_price": 586, "distributor_price": 461, "savings_sek": 125, "savings_pct": 21.3},
         {"code": 935, "name": "Bio-Tone", "packaging": "120 tab", "customer_price": 527, "distributor_price": 416, "savings_sek": 111, "savings_pct": 21.1},
-        {"code": 942, "name": "Pro Vitality+", "packaging": "30 sachet", "customer_price": 647, "distributor_price": 509, "savings_sek": 138, "savings_pct": 21.3}
+        {"code": 942, "name": "Pro Vitality+", "packaging": "30 sachet", "customer_price": 666, "customer_price_verified": "2026-12-23", "distributor_price": 509, "distributor_price_as_of": "2026-04"}
       ]
     },
     {
@@ -63,12 +69,12 @@
       "label_sv": "Golden Rengöring",
       "vat_pct": 25,
       "products": [
-        {"code": 16, "name": "Super 10 grovrengöringsmedel", "packaging": "1 l", "customer_price": 254, "distributor_price": 200, "savings_sek": 54, "savings_pct": 21.3},
+        {"code": 16, "name": "Super 10 grovrengöringsmedel", "packaging": "1 l", "customer_price": 262, "customer_price_verified": "2026-12-23", "distributor_price": 200, "distributor_price_as_of": "2026-04"},
         {"code": 17, "name": "Super 10 grovrengöringsmedel", "packaging": "5 l", "customer_price": 1034, "distributor_price": 816, "savings_sek": 218, "savings_pct": 21.1},
         {"code": 18, "name": "Super 10 grovrengöringsmedel", "packaging": "10 l", "customer_price": 1993, "distributor_price": 1495, "savings_sek": 498, "savings_pct": 25.0},
         {"code": 19, "name": "Super 10 grovrengöringsmedel", "packaging": "25 l", "customer_price": 4519, "distributor_price": 3389, "savings_sek": 1130, "savings_pct": 25.0},
-        {"code": 21, "name": "LDC disk- & lättrengöringsmedel/handtvål", "packaging": "1 l", "customer_price": 268, "distributor_price": 211, "savings_sek": 57, "savings_pct": 21.3},
-        {"code": 25, "name": "LDC disk- & lättrengöringsmedel/handtvål", "packaging": "5 l", "customer_price": 1091, "distributor_price": 861, "savings_sek": 230, "savings_pct": 21.1},
+        {"code": 21, "name": "LDC disk- & lättrengöringsmedel/handtvål", "packaging": "1 l", "customer_price": 276, "customer_price_verified": "2026-12-23", "distributor_price": 211, "distributor_price_as_of": "2026-04"},
+        {"code": 25, "name": "LDC disk- & lättrengöringsmedel/handtvål", "packaging": "5 l", "customer_price": 1124, "customer_price_verified": "2026-12-23", "distributor_price": 861, "distributor_price_as_of": "2026-04"},
         {"code": 42, "name": "Soft sköljmedel", "packaging": "1 l", "customer_price": 255, "distributor_price": 201, "savings_sek": 54, "savings_pct": 21.2},
         {"code": 144, "name": "G1 tvättmedel", "packaging": "5 kg", "customer_price": 729, "distributor_price": 575, "savings_sek": 154, "savings_pct": 21.1}
       ]
