@@ -703,6 +703,12 @@ def extract_svg(rel_file: str) -> str:
     if not m:
         raise RuntimeError(f'No SVG figure found in {rel_file}')
     svg = m.group(1)
+    # Prevent Liberation Sans fallback overflow on wide single-line SVG notes (e.g. FTC 2024 bar)
+    svg = re.sub(
+        r'(<text\b[^>]*font-size=")12\.5("[^>]*>FTC 2024[^<]+</text>)',
+        r'\g<1>10.2\g<2>',
+        svg,
+    )
     # Ensure responsive fit inside card container
     if 'width=' not in svg.split('>')[0]:
         svg = svg.replace('<svg ', '<svg width="100%" height="auto" ', 1)
