@@ -179,7 +179,7 @@
   }
 
   .ln-primary-nav {
-    display: flex; margin-left: auto; align-items: center; gap: .25rem 1.45rem;
+    display: flex; margin-left: auto; align-items: center; gap: .25rem 1.15rem;
   }
   .ln-primary-nav > a {
     color: #BDB5A5; font-size: .86rem; font-weight: 500; letter-spacing: .015em;
@@ -1231,8 +1231,8 @@
 
 @layer responsive {
   @media (max-width: 74rem) {
-    .ln-primary-nav { gap: .25rem .7rem; }
-    .ln-primary-nav > a { font-size: .78rem; }
+    .ln-primary-nav { gap: .25rem .55rem; }
+    .ln-primary-nav > a { font-size: .76rem; }
     .ln-nav-commercial-group { padding-left: .75rem; }
     .ln-brand-tag { font-size: .5rem; letter-spacing: .11em; }
   }
