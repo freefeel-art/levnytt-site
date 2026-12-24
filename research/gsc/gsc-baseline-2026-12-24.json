@@ -1,0 +1,1295 @@
+{
+  "fetchedAt": "2026-12-24T04:28:17.298285+00:00",
+  "authMethod": "oauth_production_readonly",
+  "property": "sc-domain:levnytt.se",
+  "window28d": {
+    "dateRange": "2026-11-24..2026-12-22",
+    "totals": {
+      "clicks": 11,
+      "impressions": 5538,
+      "ctrPct": 0.2,
+      "position": 38.6
+    },
+    "pagesCount": 103,
+    "queriesCount": 250,
+    "topPages": [
+      {
+        "keys": [
+          "https://levnytt.se/kreatin"
+        ],
+        "clicks": 0,
+        "impressions": 986,
+        "ctr": 0,
+        "position": 46.1815415821501
+      },
+      {
+        "keys": [
+          "https://levnytt.se/d-vitamin-allt-du-behover-veta"
+        ],
+        "clicks": 0,
+        "impressions": 455,
+        "ctr": 0,
+        "position": 62.54065934065934
+      },
+      {
+        "keys": [
+          "https://levnytt.se/nattblindhet"
+        ],
+        "clicks": 0,
+        "impressions": 439,
+        "ctr": 0,
+        "position": 16.143507972665148
+      },
+      {
+        "keys": [
+          "https://levnytt.se/artiklar"
+        ],
+        "clicks": 0,
+        "impressions": 389,
+        "ctr": 0,
+        "position": 71.60411311053984
+      },
+      {
+        "keys": [
+          "https://levnytt.se/antioxidanter-bra-for"
+        ],
+        "clicks": 0,
+        "impressions": 264,
+        "ctr": 0,
+        "position": 62.28030303030303
+      },
+      {
+        "keys": [
+          "https://levnytt.se/c-vitamin"
+        ],
+        "clicks": 0,
+        "impressions": 248,
+        "ctr": 0,
+        "position": 78.28629032258064
+      },
+      {
+        "keys": [
+          "https://levnytt.se/cellmembran-funktion"
+        ],
+        "clicks": 0,
+        "impressions": 235,
+        "ctr": 0,
+        "position": 17.43404255319149
+      },
+      {
+        "keys": [
+          "https://levnytt.se/multivitamin-komplett-guide/"
+        ],
+        "clicks": 0,
+        "impressions": 212,
+        "ctr": 0,
+        "position": 11.462264150943396
+      },
+      {
+        "keys": [
+          "https://levnytt.se/antioxidanter-kosttillskott"
+        ],
+        "clicks": 0,
+        "impressions": 204,
+        "ctr": 0,
+        "position": 59.81372549019608
+      },
+      {
+        "keys": [
+          "https://levnytt.se/direktforsaljning-fakta"
+        ],
+        "clicks": 1,
+        "impressions": 176,
+        "ctr": 0.005681818181818182,
+        "position": 18.522727272727273
+      },
+      {
+        "keys": [
+          "https://levnytt.se/nitrat"
+        ],
+        "clicks": 0,
+        "impressions": 174,
+        "ctr": 0,
+        "position": 43.5919540229885
+      },
+      {
+        "keys": [
+          "https://levnytt.se/fiberrika-livsmedel"
+        ],
+        "clicks": 1,
+        "impressions": 151,
+        "ctr": 0.006622516556291391,
+        "position": 7.675496688741722
+      },
+      {
+        "keys": [
+          "https://levnytt.se/antioxidanter-lista"
+        ],
+        "clicks": 0,
+        "impressions": 149,
+        "ctr": 0,
+        "position": 49.966442953020135
+      },
+      {
+        "keys": [
+          "https://levnytt.se/haravfall"
+        ],
+        "clicks": 0,
+        "impressions": 135,
+        "ctr": 0,
+        "position": 62.45925925925926
+      },
+      {
+        "keys": [
+          "https://levnytt.se/nar-och-hur-ska-man-ta-omega-3"
+        ],
+        "clicks": 0,
+        "impressions": 124,
+        "ctr": 0,
+        "position": 7.201612903225806
+      },
+      {
+        "keys": [
+          "https://levnytt.se/nar-ska-man-ta-kosttillskott-timingguide"
+        ],
+        "clicks": 0,
+        "impressions": 116,
+        "ctr": 0,
+        "position": 28.620689655172413
+      },
+      {
+        "keys": [
+          "https://levnytt.se/vad-ar-vaxtsteroler"
+        ],
+        "clicks": 1,
+        "impressions": 109,
+        "ctr": 0.009174311926605505,
+        "position": 16.42201834862385
+      },
+      {
+        "keys": [
+          "https://levnytt.se/vad-ar-pyramidspel"
+        ],
+        "clicks": 1,
+        "impressions": 97,
+        "ctr": 0.010309278350515464,
+        "position": 16.938144329896907
+      },
+      {
+        "keys": [
+          "https://levnytt.se/magnesiumglycinat-och-somn"
+        ],
+        "clicks": 0,
+        "impressions": 93,
+        "ctr": 0,
+        "position": 51.73118279569893
+      },
+      {
+        "keys": [
+          "https://levnytt.se/magnesium-d-vitamin-kombination"
+        ],
+        "clicks": 1,
+        "impressions": 86,
+        "ctr": 0.011627906976744186,
+        "position": 15.918604651162791
+      },
+      {
+        "keys": [
+          "https://levnytt.se/super-10"
+        ],
+        "clicks": 0,
+        "impressions": 73,
+        "ctr": 0,
+        "position": 8.027397260273972
+      },
+      {
+        "keys": [
+          "https://levnytt.se/magnesium-komplett-guide"
+        ],
+        "clicks": 0,
+        "impressions": 64,
+        "ctr": 0,
+        "position": 28.734375
+      },
+      {
+        "keys": [
+          "https://levnytt.se/zink-immunforsvar-hud-testosteron"
+        ],
+        "clicks": 0,
+        "impressions": 46,
+        "ctr": 0,
+        "position": 28.695652173913043
+      },
+      {
+        "keys": [
+          "https://levnytt.se/omega-3-epa"
+        ],
+        "clicks": 0,
+        "impressions": 41,
+        "ctr": 0,
+        "position": 15.439024390243903
+      },
+      {
+        "keys": [
+          "https://levnytt.se/neolife-chelated-zinc"
+        ],
+        "clicks": 0,
+        "impressions": 37,
+        "ctr": 0,
+        "position": 27.405405405405407
+      },
+      {
+        "keys": [
+          "https://levnytt.se/multivitamin-kvinnor-over-40"
+        ],
+        "clicks": 1,
+        "impressions": 35,
+        "ctr": 0.02857142857142857,
+        "position": 28.142857142857142
+      },
+      {
+        "keys": [
+          "https://levnytt.se/"
+        ],
+        "clicks": 0,
+        "impressions": 31,
+        "ctr": 0,
+        "position": 45.74193548387097
+      },
+      {
+        "keys": [
+          "https://levnytt.se/finns-det-billigare-alternativ"
+        ],
+        "clicks": 0,
+        "impressions": 30,
+        "ctr": 0,
+        "position": 5.066666666666666
+      },
+      {
+        "keys": [
+          "https://levnytt.se/kosttillskott-aldre-65"
+        ],
+        "clicks": 0,
+        "impressions": 26,
+        "ctr": 0,
+        "position": 17.923076923076923
+      },
+      {
+        "keys": [
+          "https://levnytt.se/no/magnesium-komplett-guide"
+        ],
+        "clicks": 0,
+        "impressions": 25,
+        "ctr": 0,
+        "position": 68.12
+      }
+    ],
+    "topQueries": [
+      {
+        "keys": [
+          "antioxidanter"
+        ],
+        "clicks": 0,
+        "impressions": 154,
+        "ctr": 0,
+        "position": 76.70779220779221
+      },
+      {
+        "keys": [
+          "c vitamin"
+        ],
+        "clicks": 0,
+        "impressions": 100,
+        "ctr": 0,
+        "position": 78.88
+      },
+      {
+        "keys": [
+          "d-vitamin"
+        ],
+        "clicks": 0,
+        "impressions": 69,
+        "ctr": 0,
+        "position": 85.02898550724638
+      },
+      {
+        "keys": [
+          "antioxidanter tillskott"
+        ],
+        "clicks": 0,
+        "impressions": 57,
+        "ctr": 0,
+        "position": 68.85964912280701
+      },
+      {
+        "keys": [
+          "direktförsäljning"
+        ],
+        "clicks": 0,
+        "impressions": 51,
+        "ctr": 0,
+        "position": 13.215686274509803
+      },
+      {
+        "keys": [
+          "c-vitamin"
+        ],
+        "clicks": 0,
+        "impressions": 47,
+        "ctr": 0,
+        "position": 78.7872340425532
+      },
+      {
+        "keys": [
+          "antioxidanter kosttillskott"
+        ],
+        "clicks": 0,
+        "impressions": 45,
+        "ctr": 0,
+        "position": 68.44444444444444
+      },
+      {
+        "keys": [
+          "c vitamin mat"
+        ],
+        "clicks": 0,
+        "impressions": 45,
+        "ctr": 0,
+        "position": 82.91111111111111
+      },
+      {
+        "keys": [
+          "håravfall behandling"
+        ],
+        "clicks": 0,
+        "impressions": 42,
+        "ctr": 0,
+        "position": 52.785714285714285
+      },
+      {
+        "keys": [
+          "antioksidanter"
+        ],
+        "clicks": 0,
+        "impressions": 38,
+        "ctr": 0,
+        "position": 77.6842105263158
+      },
+      {
+        "keys": [
+          "definition av nyctalopi"
+        ],
+        "clicks": 0,
+        "impressions": 37,
+        "ctr": 0,
+        "position": 7.324324324324325
+      },
+      {
+        "keys": [
+          "d vitamin"
+        ],
+        "clicks": 0,
+        "impressions": 34,
+        "ctr": 0,
+        "position": 91.91176470588235
+      },
+      {
+        "keys": [
+          "creatine"
+        ],
+        "clicks": 0,
+        "impressions": 33,
+        "ctr": 0,
+        "position": 4.636363636363637
+      },
+      {
+        "keys": [
+          "betydelse av nyctalopi"
+        ],
+        "clicks": 0,
+        "impressions": 32,
+        "ctr": 0,
+        "position": 6.03125
+      },
+      {
+        "keys": [
+          "direkt försäljning"
+        ],
+        "clicks": 0,
+        "impressions": 32,
+        "ctr": 0,
+        "position": 14.75
+      },
+      {
+        "keys": [
+          "antioxidant"
+        ],
+        "clicks": 0,
+        "impressions": 26,
+        "ctr": 0,
+        "position": 7.769230769230769
+      },
+      {
+        "keys": [
+          "förebyggande av nyctalopi"
+        ],
+        "clicks": 0,
+        "impressions": 22,
+        "ctr": 0,
+        "position": 18.227272727272727
+      },
+      {
+        "keys": [
+          "hur mycket d vitamin per dag"
+        ],
+        "clicks": 0,
+        "impressions": 22,
+        "ctr": 0,
+        "position": 83.36363636363636
+      },
+      {
+        "keys": [
+          "d vitamin vinter"
+        ],
+        "clicks": 0,
+        "impressions": 19,
+        "ctr": 0,
+        "position": 34.8421052631579
+      },
+      {
+        "keys": [
+          "d vitamin magnesium"
+        ],
+        "clicks": 0,
+        "impressions": 17,
+        "ctr": 0,
+        "position": 11.705882352941176
+      },
+      {
+        "keys": [
+          "fria radikaler"
+        ],
+        "clicks": 0,
+        "impressions": 16,
+        "ctr": 0,
+        "position": 58.5
+      },
+      {
+        "keys": [
+          "d vitamin bra för"
+        ],
+        "clicks": 0,
+        "impressions": 15,
+        "ctr": 0,
+        "position": 70.53333333333333
+      },
+      {
+        "keys": [
+          "d vitamin höst"
+        ],
+        "clicks": 0,
+        "impressions": 15,
+        "ctr": 0,
+        "position": 22.333333333333332
+      },
+      {
+        "keys": [
+          "håravfall sjukdom"
+        ],
+        "clicks": 0,
+        "impressions": 14,
+        "ctr": 0,
+        "position": 90
+      },
+      {
+        "keys": [
+          "bieffekter kreatin"
+        ],
+        "clicks": 0,
+        "impressions": 13,
+        "ctr": 0,
+        "position": 53.23076923076923
+      },
+      {
+        "keys": [
+          "antioxidanter livsmedelsverket"
+        ],
+        "clicks": 0,
+        "impressions": 12,
+        "ctr": 0,
+        "position": 42.5
+      },
+      {
+        "keys": [
+          "behandling håravfall"
+        ],
+        "clicks": 0,
+        "impressions": 12,
+        "ctr": 0,
+        "position": 64.58333333333334
+      },
+      {
+        "keys": [
+          "finns det billigare alternativ"
+        ],
+        "clicks": 0,
+        "impressions": 12,
+        "ctr": 0,
+        "position": 4.666666666666666
+      },
+      {
+        "keys": [
+          "antioxidanter lista"
+        ],
+        "clicks": 0,
+        "impressions": 11,
+        "ctr": 0,
+        "position": 42.18181818181818
+      },
+      {
+        "keys": [
+          "antioxidanter mat"
+        ],
+        "clicks": 0,
+        "impressions": 11,
+        "ctr": 0,
+        "position": 51
+      },
+      {
+        "keys": [
+          "behandling för nyctalopi"
+        ],
+        "clicks": 0,
+        "impressions": 11,
+        "ctr": 0,
+        "position": 28.636363636363637
+      },
+      {
+        "keys": [
+          "daglig dos d vitamin"
+        ],
+        "clicks": 0,
+        "impressions": 11,
+        "ctr": 0,
+        "position": 98.27272727272727
+      },
+      {
+        "keys": [
+          "hur får man i sig d vitamin"
+        ],
+        "clicks": 0,
+        "impressions": 11,
+        "ctr": 0,
+        "position": 57.18181818181818
+      },
+      {
+        "keys": [
+          "forskolin"
+        ],
+        "clicks": 0,
+        "impressions": 10,
+        "ctr": 0,
+        "position": 75.7
+      },
+      {
+        "keys": [
+          "cellmembran funktion"
+        ],
+        "clicks": 0,
+        "impressions": 9,
+        "ctr": 0,
+        "position": 22.11111111111111
+      },
+      {
+        "keys": [
+          "d vitamin och magnesium"
+        ],
+        "clicks": 0,
+        "impressions": 9,
+        "ctr": 0,
+        "position": 17.88888888888889
+      },
+      {
+        "keys": [
+          "d vitamin sol"
+        ],
+        "clicks": 0,
+        "impressions": 9,
+        "ctr": 0,
+        "position": 54.55555555555556
+      },
+      {
+        "keys": [
+          "d'vitamin"
+        ],
+        "clicks": 0,
+        "impressions": 9,
+        "ctr": 0,
+        "position": 40.333333333333336
+      },
+      {
+        "keys": [
+          "antioxidanter bra för"
+        ],
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0,
+        "position": 56.625
+      },
+      {
+        "keys": [
+          "cellmembranet"
+        ],
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0,
+        "position": 17.125
+      }
+    ]
+  },
+  "window90d": {
+    "dateRange": "2026-09-23..2026-12-22",
+    "totals": {
+      "clicks": 59,
+      "impressions": 17215,
+      "ctrPct": 0.34,
+      "position": 30.7
+    },
+    "pagesCount": 120,
+    "queriesCount": 250,
+    "topPages": [
+      {
+        "keys": [
+          "https://levnytt.se/kreatin"
+        ],
+        "clicks": 0,
+        "impressions": 3340,
+        "ctr": 0,
+        "position": 40.60239520958084
+      },
+      {
+        "keys": [
+          "https://levnytt.se/cellmembran-funktion"
+        ],
+        "clicks": 2,
+        "impressions": 1677,
+        "ctr": 0.0011926058437686344,
+        "position": 12.491353607632677
+      },
+      {
+        "keys": [
+          "https://levnytt.se/nattblindhet"
+        ],
+        "clicks": 0,
+        "impressions": 1441,
+        "ctr": 0,
+        "position": 13.791117279666897
+      },
+      {
+        "keys": [
+          "https://levnytt.se/d-vitamin-allt-du-behover-veta"
+        ],
+        "clicks": 0,
+        "impressions": 1233,
+        "ctr": 0,
+        "position": 61.00243309002433
+      },
+      {
+        "keys": [
+          "https://levnytt.se/artiklar"
+        ],
+        "clicks": 0,
+        "impressions": 1079,
+        "ctr": 0,
+        "position": 74.23818350324375
+      },
+      {
+        "keys": [
+          "https://levnytt.se/nar-och-hur-ska-man-ta-omega-3"
+        ],
+        "clicks": 5,
+        "impressions": 726,
+        "ctr": 0.006887052341597796,
+        "position": 7.309917355371901
+      },
+      {
+        "keys": [
+          "https://levnytt.se/direktforsaljning-fakta"
+        ],
+        "clicks": 3,
+        "impressions": 718,
+        "ctr": 0.004178272980501393,
+        "position": 12.207520891364902
+      },
+      {
+        "keys": [
+          "https://levnytt.se/multivitamin-komplett-guide/"
+        ],
+        "clicks": 1,
+        "impressions": 712,
+        "ctr": 0.0014044943820224719,
+        "position": 15.081460674157304
+      },
+      {
+        "keys": [
+          "https://levnytt.se/fiberrika-livsmedel"
+        ],
+        "clicks": 5,
+        "impressions": 643,
+        "ctr": 0.007776049766718507,
+        "position": 8.59253499222395
+      },
+      {
+        "keys": [
+          "https://levnytt.se/magnesium-d-vitamin-kombination"
+        ],
+        "clicks": 3,
+        "impressions": 428,
+        "ctr": 0.007009345794392523,
+        "position": 13.981308411214954
+      },
+      {
+        "keys": [
+          "https://levnytt.se/antioxidanter-bra-for"
+        ],
+        "clicks": 0,
+        "impressions": 405,
+        "ctr": 0,
+        "position": 63.876543209876544
+      },
+      {
+        "keys": [
+          "https://levnytt.se/antioxidanter-lista"
+        ],
+        "clicks": 0,
+        "impressions": 357,
+        "ctr": 0,
+        "position": 57.28291316526611
+      },
+      {
+        "keys": [
+          "https://levnytt.se/antioxidanter-kosttillskott"
+        ],
+        "clicks": 0,
+        "impressions": 319,
+        "ctr": 0,
+        "position": 58.63322884012539
+      },
+      {
+        "keys": [
+          "https://levnytt.se/nar-ska-man-ta-kosttillskott-timingguide"
+        ],
+        "clicks": 1,
+        "impressions": 275,
+        "ctr": 0.0036363636363636364,
+        "position": 17.592727272727274
+      },
+      {
+        "keys": [
+          "https://levnytt.se/c-vitamin"
+        ],
+        "clicks": 0,
+        "impressions": 248,
+        "ctr": 0,
+        "position": 78.28629032258064
+      },
+      {
+        "keys": [
+          "https://levnytt.se/haravfall"
+        ],
+        "clicks": 0,
+        "impressions": 215,
+        "ctr": 0,
+        "position": 54.948837209302326
+      },
+      {
+        "keys": [
+          "https://levnytt.se/neolife-chelated-zinc"
+        ],
+        "clicks": 0,
+        "impressions": 192,
+        "ctr": 0,
+        "position": 40.510416666666664
+      },
+      {
+        "keys": [
+          "https://levnytt.se/zink-immunforsvar-hud-testosteron"
+        ],
+        "clicks": 0,
+        "impressions": 175,
+        "ctr": 0,
+        "position": 20.285714285714285
+      },
+      {
+        "keys": [
+          "https://levnytt.se/nitrat"
+        ],
+        "clicks": 0,
+        "impressions": 174,
+        "ctr": 0,
+        "position": 43.5919540229885
+      },
+      {
+        "keys": [
+          "https://levnytt.se/omega-3-fran-mat-racker-kosten"
+        ],
+        "clicks": 0,
+        "impressions": 137,
+        "ctr": 0,
+        "position": 8.05839416058394
+      },
+      {
+        "keys": [
+          "https://levnytt.se/vad-ar-zink"
+        ],
+        "clicks": 0,
+        "impressions": 121,
+        "ctr": 0,
+        "position": 20.578512396694215
+      },
+      {
+        "keys": [
+          "https://levnytt.se/magnesium-komplett-guide"
+        ],
+        "clicks": 0,
+        "impressions": 112,
+        "ctr": 0,
+        "position": 25.330357142857142
+      },
+      {
+        "keys": [
+          "https://levnytt.se/vad-ar-vaxtsteroler"
+        ],
+        "clicks": 1,
+        "impressions": 109,
+        "ctr": 0.009174311926605505,
+        "position": 16.42201834862385
+      },
+      {
+        "keys": [
+          "https://levnytt.se/no/magnesium-komplett-guide"
+        ],
+        "clicks": 0,
+        "impressions": 109,
+        "ctr": 0,
+        "position": 73.65137614678899
+      },
+      {
+        "keys": [
+          "https://levnytt.se/finns-det-billigare-alternativ"
+        ],
+        "clicks": 0,
+        "impressions": 104,
+        "ctr": 0,
+        "position": 4.076923076923077
+      },
+      {
+        "keys": [
+          "https://levnytt.se/neolife-upbeet"
+        ],
+        "clicks": 0,
+        "impressions": 98,
+        "ctr": 0,
+        "position": 15.76530612244898
+      },
+      {
+        "keys": [
+          "https://levnytt.se/vad-ar-pyramidspel"
+        ],
+        "clicks": 1,
+        "impressions": 97,
+        "ctr": 0.010309278350515464,
+        "position": 16.938144329896907
+      },
+      {
+        "keys": [
+          "https://levnytt.se/mlm-foretag-skandaler-sverige-varlden"
+        ],
+        "clicks": 6,
+        "impressions": 93,
+        "ctr": 0.06451612903225806,
+        "position": 6.913978494623656
+      },
+      {
+        "keys": [
+          "https://levnytt.se/magnesiumglycinat-och-somn"
+        ],
+        "clicks": 0,
+        "impressions": 93,
+        "ctr": 0,
+        "position": 51.73118279569893
+      },
+      {
+        "keys": [
+          "https://levnytt.se/multivitamin-kvinnor-over-40"
+        ],
+        "clicks": 2,
+        "impressions": 86,
+        "ctr": 0.023255813953488372,
+        "position": 21.88372093023256
+      }
+    ],
+    "topQueries": [
+      {
+        "keys": [
+          "multivitamin"
+        ],
+        "clicks": 1,
+        "impressions": 679,
+        "ctr": 0.0014727540500736377,
+        "position": 14.500736377025037
+      },
+      {
+        "keys": [
+          "antioxidanter"
+        ],
+        "clicks": 0,
+        "impressions": 274,
+        "ctr": 0,
+        "position": 77.15328467153284
+      },
+      {
+        "keys": [
+          "vad är cellmembran"
+        ],
+        "clicks": 1,
+        "impressions": 230,
+        "ctr": 0.004347826086956522,
+        "position": 10.417391304347825
+      },
+      {
+        "keys": [
+          "d-vitamin"
+        ],
+        "clicks": 0,
+        "impressions": 154,
+        "ctr": 0,
+        "position": 78.62337662337663
+      },
+      {
+        "keys": [
+          "d vitamin magnesium"
+        ],
+        "clicks": 0,
+        "impressions": 122,
+        "ctr": 0,
+        "position": 15.51639344262295
+      },
+      {
+        "keys": [
+          "c vitamin"
+        ],
+        "clicks": 0,
+        "impressions": 100,
+        "ctr": 0,
+        "position": 78.88
+      },
+      {
+        "keys": [
+          "creatine"
+        ],
+        "clicks": 0,
+        "impressions": 99,
+        "ctr": 0,
+        "position": 17.505050505050505
+      },
+      {
+        "keys": [
+          "antioxidanter tillskott"
+        ],
+        "clicks": 0,
+        "impressions": 96,
+        "ctr": 0,
+        "position": 61.625
+      },
+      {
+        "keys": [
+          "betydelse av nyctalopi"
+        ],
+        "clicks": 0,
+        "impressions": 96,
+        "ctr": 0,
+        "position": 8.239583333333332
+      },
+      {
+        "keys": [
+          "d vitamin"
+        ],
+        "clicks": 0,
+        "impressions": 96,
+        "ctr": 0,
+        "position": 82.42708333333333
+      },
+      {
+        "keys": [
+          "antioxidanter kosttillskott"
+        ],
+        "clicks": 0,
+        "impressions": 88,
+        "ctr": 0,
+        "position": 62.92045454545455
+      },
+      {
+        "keys": [
+          "cellmembranet"
+        ],
+        "clicks": 0,
+        "impressions": 71,
+        "ctr": 0,
+        "position": 10.619718309859154
+      },
+      {
+        "keys": [
+          "bieffekter kreatin"
+        ],
+        "clicks": 0,
+        "impressions": 53,
+        "ctr": 0,
+        "position": 31.92452830188679
+      },
+      {
+        "keys": [
+          "cellmembran"
+        ],
+        "clicks": 0,
+        "impressions": 51,
+        "ctr": 0,
+        "position": 13.196078431372548
+      },
+      {
+        "keys": [
+          "behandling för nattblindhet"
+        ],
+        "clicks": 0,
+        "impressions": 48,
+        "ctr": 0,
+        "position": 22.666666666666668
+      },
+      {
+        "keys": [
+          "c-vitamin"
+        ],
+        "clicks": 0,
+        "impressions": 47,
+        "ctr": 0,
+        "position": 78.7872340425532
+      },
+      {
+        "keys": [
+          "cellmembran uppbyggnad"
+        ],
+        "clicks": 0,
+        "impressions": 46,
+        "ctr": 0,
+        "position": 12.23913043478261
+      },
+      {
+        "keys": [
+          "c vitamin mat"
+        ],
+        "clicks": 0,
+        "impressions": 45,
+        "ctr": 0,
+        "position": 82.91111111111111
+      },
+      {
+        "keys": [
+          "antioksidanter"
+        ],
+        "clicks": 0,
+        "impressions": 43,
+        "ctr": 0,
+        "position": 78.97674418604652
+      },
+      {
+        "keys": [
+          "behandling för nyctalopi"
+        ],
+        "clicks": 0,
+        "impressions": 39,
+        "ctr": 0,
+        "position": 22.384615384615383
+      },
+      {
+        "keys": [
+          "biverkningar kreatin"
+        ],
+        "clicks": 0,
+        "impressions": 33,
+        "ctr": 0,
+        "position": 32.93939393939394
+      },
+      {
+        "keys": [
+          "antioxidanter lista"
+        ],
+        "clicks": 0,
+        "impressions": 32,
+        "ctr": 0,
+        "position": 39.84375
+      },
+      {
+        "keys": [
+          "d vitamin och magnesium"
+        ],
+        "clicks": 0,
+        "impressions": 32,
+        "ctr": 0,
+        "position": 20.09375
+      },
+      {
+        "keys": [
+          "d vitamin sol"
+        ],
+        "clicks": 0,
+        "impressions": 32,
+        "ctr": 0,
+        "position": 55.09375
+      },
+      {
+        "keys": [
+          "antioxidant"
+        ],
+        "clicks": 0,
+        "impressions": 31,
+        "ctr": 0,
+        "position": 11.064516129032258
+      },
+      {
+        "keys": [
+          "biverkningar av kreatin"
+        ],
+        "clicks": 0,
+        "impressions": 27,
+        "ctr": 0,
+        "position": 43.148148148148145
+      },
+      {
+        "keys": [
+          "d vitamin bra för"
+        ],
+        "clicks": 0,
+        "impressions": 25,
+        "ctr": 0,
+        "position": 73.56
+      },
+      {
+        "keys": [
+          "d vitamin vinter"
+        ],
+        "clicks": 0,
+        "impressions": 24,
+        "ctr": 0,
+        "position": 33.166666666666664
+      },
+      {
+        "keys": [
+          "cellmembranets uppbyggnad"
+        ],
+        "clicks": 0,
+        "impressions": 23,
+        "ctr": 0,
+        "position": 18.26086956521739
+      },
+      {
+        "keys": [
+          "d vitamin höst"
+        ],
+        "clicks": 0,
+        "impressions": 22,
+        "ctr": 0,
+        "position": 18.363636363636363
+      },
+      {
+        "keys": [
+          "antioksidanter tilskudd"
+        ],
+        "clicks": 0,
+        "impressions": 19,
+        "ctr": 0,
+        "position": 28.210526315789473
+      },
+      {
+        "keys": [
+          "d-mannose"
+        ],
+        "clicks": 0,
+        "impressions": 18,
+        "ctr": 0,
+        "position": 80
+      },
+      {
+        "keys": [
+          "behandling håravfall"
+        ],
+        "clicks": 0,
+        "impressions": 16,
+        "ctr": 0,
+        "position": 60.25
+      },
+      {
+        "keys": [
+          "bromelain"
+        ],
+        "clicks": 0,
+        "impressions": 16,
+        "ctr": 0,
+        "position": 86.9375
+      },
+      {
+        "keys": [
+          "cellmembran funktion"
+        ],
+        "clicks": 0,
+        "impressions": 16,
+        "ctr": 0,
+        "position": 17.25
+      },
+      {
+        "keys": [
+          "antioxidanter livsmedelsverket"
+        ],
+        "clicks": 0,
+        "impressions": 15,
+        "ctr": 0,
+        "position": 41.53333333333333
+      },
+      {
+        "keys": [
+          "antioxidanter mat"
+        ],
+        "clicks": 0,
+        "impressions": 15,
+        "ctr": 0,
+        "position": 45.46666666666667
+      },
+      {
+        "keys": [
+          "d'vitamin"
+        ],
+        "clicks": 0,
+        "impressions": 14,
+        "ctr": 0,
+        "position": 44.714285714285715
+      },
+      {
+        "keys": [
+          "biotillgänglighet"
+        ],
+        "clicks": 0,
+        "impressions": 13,
+        "ctr": 0,
+        "position": 75.46153846153847
+      },
+      {
+        "keys": [
+          "d-asparaginsyra"
+        ],
+        "clicks": 0,
+        "impressions": 12,
+        "ctr": 0,
+        "position": 76.5
+      }
+    ]
+  }
+}
