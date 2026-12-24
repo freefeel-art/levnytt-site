@@ -74,14 +74,27 @@
 
   function trackNeoLifeClicks() {
     document.addEventListener('click', function (event) {
-      var link = event.target.closest && event.target.closest('a[href*="neolifeshop.com"]');
-      if (!link || !/41-830928/.test(link.href) || !navigator.sendBeacon) return;
+      var link = event.target.closest && event.target.closest('a[href*="neolifeshop.com"], a[href*="shopneolife.com"]');
+      if (!link || !/(41-830928|0410830928)/.test(link.href)) return;
+      var isReg = link.href.indexOf('registration') !== -1 || link.href.indexOf('enrollment') !== -1;
       var payload = {
-        cta_id: link.href.indexOf('registration') !== -1 ? 'levnytt-neolife-registration' : 'levnytt-neolife-shop',
+        cta_id: isReg ? 'levnytt-neolife-registration' : 'levnytt-neolife-shop',
         page_path: window.location.pathname,
         destination: link.href
       };
-      try { navigator.sendBeacon('/events/cta-click', new Blob([JSON.stringify(payload)], { type: 'application/json' })); } catch (error) { /* best effort */ }
+      var body = JSON.stringify(payload);
+      try {
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon('/events/cta-click', new Blob([body], { type: 'application/json' }));
+        } else if (window.fetch) {
+          window.fetch('/events/cta-click', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: body,
+            keepalive: true
+          }).catch(function () {});
+        }
+      } catch (error) { /* best effort */ }
     });
   }
 

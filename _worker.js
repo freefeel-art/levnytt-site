@@ -15,7 +15,7 @@ const EXIGO_GLOBAL_MARKETS = new Set([
   "SG", "SI", "ZA", "TZ", "TG", "UG", "US",
 ]);
 
-function handleNeoLifeGeoRedirect(request, url) {
+function handleNeoLifeGeoRedirect(request, env, ctx, url) {
   const rawType = (url.searchParams.get("type") || "distributor").toLowerCase();
   const type = rawType === "shop" || rawType === "member" ? rawType : "distributor";
 
@@ -38,6 +38,35 @@ function handleNeoLifeGeoRedirect(request, url) {
     }
   } else {
     target = `https://shopneolife.com/${SPONSOR_EXIGO}`;
+  }
+
+  // First-party server-side D1 click logging (non-blocking, privacy-first)
+  if (env.CTA_EVENTS_DB && typeof env.CTA_EVENTS_DB.prepare === "function") {
+    let pagePath = "/go/neolife";
+    const referer = request.headers.get("Referer");
+    if (referer) {
+      try {
+        const refUrl = new URL(referer);
+        if (refUrl.origin === url.origin && validPagePath(refUrl.pathname)) {
+          pagePath = refUrl.pathname;
+        }
+      } catch {
+        // ignore invalid referer
+      }
+    }
+    const ctaId = type === "shop" ? "levnytt-neolife-shop" : "levnytt-neolife-registration";
+    const writePromise = env.CTA_EVENTS_DB.prepare(
+      "INSERT INTO cta_click_events (event_id, observed_at, page_path, cta_id, destination) VALUES (?, ?, ?, ?, ?)"
+    ).bind(
+      crypto.randomUUID(),
+      new Date().toISOString(),
+      pagePath,
+      ctaId,
+      target
+    ).run().catch(() => {});
+    if (ctx && typeof ctx.waitUntil === "function") {
+      ctx.waitUntil(writePromise);
+    }
   }
 
   return new Response(null, {
@@ -77,6 +106,15 @@ function classifyNeoLifeDestination(ctaId, destination) {
   try {
     url = new URL(destination);
   } catch {
+    return null;
+  }
+  if (url.hostname === "shopneolife.com" && url.pathname.includes(SPONSOR_EXIGO)) {
+    if (ctaId === "levnytt-neolife-registration") {
+      return url.pathname.includes("enrollment") ? destination : null;
+    }
+    if (ctaId === "levnytt-neolife-shop") {
+      return !url.pathname.includes("enrollment") ? destination : null;
+    }
     return null;
   }
   if (!NEO_LIFE_HOSTS.includes(url.hostname)) return null;
@@ -144,7 +182,7 @@ async function recordCtaClick(request, env, url) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     // Canonicalize www.levnytt.se -> levnytt.se (previously served both as
@@ -158,7 +196,7 @@ export default {
 
     if (url.pathname === "/events/cta-click") return recordCtaClick(request, env, url);
     if (url.pathname === "/go/neolife" || url.pathname === "/go/neolife/") {
-      return handleNeoLifeGeoRedirect(request, url);
+      return handleNeoLifeGeoRedirect(request, env, ctx, url);
     }
     const country = request.cf?.country;
 
