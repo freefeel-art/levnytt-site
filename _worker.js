@@ -194,6 +194,18 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
+    // Redirect direct crawls of legacy /content/articles/* source paths to their
+    // canonical clean-slug URLs (internal _redirects 200-rewrites on /slug are
+    // unaffected because their incoming pathname does not start with /content/articles/).
+    if (url.pathname.startsWith("/content/articles/")) {
+      const trimmed = url.pathname.replace(/\/+$/, "").replace(/\.html$/i, "");
+      const slug = trimmed.split("/").filter(Boolean).pop() || "";
+      if (slug) {
+        const targetPath = slug === "sab-scientific-advisory-board" ? "/neolife-vetenskap" : `/${slug}`;
+        return Response.redirect(`https://levnytt.se${targetPath}`, 301);
+      }
+    }
+
     if (url.pathname === "/events/cta-click") return recordCtaClick(request, env, url);
     if (url.pathname === "/go/neolife" || url.pathname === "/go/neolife/") {
       return handleNeoLifeGeoRedirect(request, env, ctx, url);
