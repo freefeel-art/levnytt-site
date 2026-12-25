@@ -1,8 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <!-- LevNytt Author Avatar — Editorial Identity -->
-  <!-- Derived directly from lv-brand-mark.svg. No changes. -->
-  <circle cx="50" cy="50" r="48" fill="#1B4332" stroke="#E8C870" stroke-width="3"/>
-  <text x="50" y="65" text-anchor="middle"
-        font-family="'Playfair Display', Georgia, 'Times New Roman', serif"
-        font-size="46" font-weight="400" fill="#E8C870" letter-spacing="-3.5">LV</text>
+  <!-- LevNytt Author Avatar — Profit & Privilege Espresso & Gold Identity -->
+  <circle cx="50" cy="50" r="48" fill="#231B15" stroke="#D4A84B" stroke-width="3"/>
+  <text x="50" y="62" text-anchor="middle"
+        font-family="'Newsreader', Georgia, 'Times New Roman', serif"
+        font-size="38" font-weight="500" fill="#D4A84B" letter-spacing="-1.5">P&amp;P</text>
 </svg>

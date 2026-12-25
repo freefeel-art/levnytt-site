@@ -533,7 +533,87 @@
     border-radius: 50%; border: 1px solid var(--ln-gold-500); background: var(--ln-band); color: var(--ln-gold-500);
     font-family: var(--ln-font-display); font-weight: 500;
   }
+  .ln-author > img {
+    width: 3rem; height: 3rem; flex: 0 0 3rem; border-radius: 50%; object-fit: cover;
+    border: 1.5px solid var(--ln-gold-500); background: var(--ln-band);
+  }
   .ln-author :where(.author-label, .ia-author-label, .ed-name) { color: var(--ln-ink); font-weight: 700; }
+
+  /* Legacy inline SVG infographics & stat charts unified to Direction C espresso & gold */
+  .ln-article-body svg .st-title,
+  .ln-article-body svg .svt-title,
+  .ln-article-body svg .stat-title {
+    fill: var(--ln-ink); font-family: var(--ln-font-display); font-size: 20px; font-weight: 600;
+  }
+  .ln-article-body svg .st-num,
+  .ln-article-body svg .svt-num {
+    fill: #E8C574; font-family: var(--ln-font-display); font-size: 20px; font-weight: 600;
+  }
+  .ln-article-body svg .st-lab,
+  .ln-article-body svg .svt-lab {
+    fill: #FAF6EE; font-family: var(--ln-font-body); font-size: 10.5px; font-weight: 500;
+  }
+  .ln-article-body svg .st-src,
+  .ln-article-body svg .svt-src {
+    fill: #D5CCB9; font-family: var(--ln-font-mono); font-size: 9px;
+  }
+  .ln-article-body svg .stat-big {
+    fill: #E8C574; font-family: var(--ln-font-display); font-size: 28px; font-weight: 700;
+  }
+  .ln-article-body svg .stat-label {
+    fill: #FAF6EE; font-family: var(--ln-font-body); font-size: 12px;
+  }
+  .ln-article-body svg .stat-source {
+    fill: #D5CCB9; font-family: var(--ln-font-mono); font-size: 10px;
+  }
+  .ln-article-body svg .hero-bg { fill: #231B15; rx: 10px; }
+  .ln-article-body svg:has(.hero-bg) text {
+    fill: #EAE1D2; font-family: var(--ln-font-body); font-size: 15px;
+  }
+  .ln-article-body svg:has(.hero-kicker) {
+    background: linear-gradient(120deg, #231B15 0%, #2C221A 100%);
+    border: 1px solid rgba(212, 168, 75, .36); border-top: 3px solid #D4A84B;
+    border-radius: var(--ln-radius-md);
+  }
+  .ln-article-body svg .hero-accent { stroke: #D4A84B; stroke-width: 2; }
+  .ln-article-body svg .hero-kicker {
+    fill: #E8C574; font-family: var(--ln-font-mono); font-size: 13px; font-weight: 700;
+    letter-spacing: .14em; text-anchor: middle;
+  }
+  .ln-article-body svg .hero-title {
+    fill: #FAF6EE; font-family: var(--ln-font-display); font-size: 36px; font-weight: 600;
+    text-anchor: middle;
+  }
+  .ln-article-body svg .hero-subtitle {
+    fill: #E8C574; font-family: var(--ln-font-body); font-size: 18px; font-weight: 600;
+    text-anchor: middle;
+  }
+  .ln-article-body svg .hero-desc {
+    fill: #EAE1D2; font-family: var(--ln-font-body); font-size: 17px; text-anchor: middle;
+  }
+  .ln-article-body svg .hero-domain {
+    fill: #CBBFA9; font-family: var(--ln-font-mono); font-size: 12px; text-anchor: middle;
+  }
+  .ln-article-body svg .bt {
+    fill: var(--ln-ink); font-family: var(--ln-font-body); font-size: 13px; font-weight: 600;
+  }
+  .ln-article-body svg .bn {
+    fill: #FAF6EE; font-family: var(--ln-font-body); font-size: 11.5px; font-weight: 600;
+  }
+  .ln-article-body svg .bg-hog { fill: #3F5F43; }
+  .ln-article-body svg .bg-med { fill: #8E661C; }
+  .ln-article-body svg .bg-lag { fill: #8C3A27; }
+  .ln-article-body svg .mb { fill: #231B15; stroke: #B8862B; stroke-width: 1.5; }
+  .ln-article-body svg .mt {
+    fill: #FAF6EE; font-family: var(--ln-font-display); font-size: 15px; font-weight: 600;
+  }
+  .ln-article-body svg .ms {
+    fill: #E2D8C7; font-family: var(--ln-font-body); font-size: 12px;
+  }
+  .ln-article-body svg .ma { stroke: #B8862B; stroke-width: 2; marker-end: url(#arrow); }
+  .ln-article-body svg .mm {
+    fill: #8C6723; font-family: var(--ln-font-mono); font-size: 11px; font-weight: 700;
+  }
 
   .ln-evidence-label {
     display: inline-block; border-radius: 4px; background: var(--ln-evidence); color: white;
@@ -736,6 +816,42 @@
   .ln-family-home-editorial-hub .cluster-links a:hover { color: var(--ln-gold-600); }
   .ln-family-home-editorial-hub .cluster-card-more { margin-top: auto; padding-top: .25rem; font-size: .86rem; font-weight: 700; text-decoration: none; }
   .ln-family-home-editorial-hub .cluster-card-more:hover { text-decoration: underline; }
+
+  /* Norwegian hub (/no/) unified warm espresso hero & cards */
+  .ln-family-home-editorial-hub .no-hero {
+    padding: clamp(2rem, 4.5vw, 3.25rem) clamp(1.25rem, 4vw, 3rem);
+    border: 1px solid rgba(212, 168, 75, .32); border-top: 3px solid #D4A84B;
+    border-radius: var(--ln-radius-lg);
+    background: linear-gradient(115deg, #231B15 0%, #2C221A 100%);
+    color: #F8F4EC;
+    box-shadow: 0 12px 30px rgba(35, 27, 21, .14);
+  }
+  .ln-family-home-editorial-hub .no-hero p {
+    margin: 0; max-width: 44rem; color: #EAE1D2;
+    font-family: var(--ln-font-display); font-size: clamp(1.2rem, 1rem + .8vw, 1.6rem); line-height: 1.4;
+  }
+  .ln-family-home-editorial-hub .no-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--ln-space-5); margin-top: var(--ln-space-6);
+  }
+  .ln-family-home-editorial-hub .no-card {
+    display: grid; gap: .6rem; padding: var(--ln-space-5);
+    border: 1px solid var(--ln-line); border-top: 2px solid var(--ln-gold-500);
+    border-radius: var(--ln-radius-md); background: var(--ln-surface);
+    color: var(--ln-ink); text-decoration: none;
+  }
+  .ln-family-home-editorial-hub .no-card:hover { border-color: var(--ln-gold-500); text-decoration: none; }
+  .ln-family-home-editorial-hub .no-card .lang-label {
+    justify-self: start; padding: .15rem .5rem; border-radius: var(--ln-radius-sm);
+    background: var(--ln-band); color: var(--ln-gold-300);
+    font-family: var(--ln-font-mono); font-size: .64rem; font-weight: 700; letter-spacing: .12em;
+  }
+  .ln-family-home-editorial-hub .no-card h3 { margin: 0; font-family: var(--ln-font-display); color: var(--ln-ink); }
+  .ln-family-home-editorial-hub .no-card p { margin: 0; color: var(--ln-muted); font-size: .92rem; }
+  .ln-family-home-editorial-hub .no-back {
+    margin-top: var(--ln-space-6); padding-top: var(--ln-space-4); border-top: 1px solid var(--ln-line);
+    font-size: .94rem;
+  }
 
   /* Searchable article library */
   .ln-family-library-category-index > .ln-shell > article { width: 100%; }

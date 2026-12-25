@@ -195,10 +195,11 @@ def build_product_page(entity: dict[str, Any], image_rel: str | None, project_ro
 <meta property="og:image" content="https://levnytt.se{img}">
 <meta property="og:image:alt" content="{img_alt}">
 <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Karla:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
 <link rel="stylesheet" href="{style_url}">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"Product","name":"NeoLife {name}","description":"{short}","brand":{{"@type":"Brand","name":"NeoLife"}},"url":"https://levnytt.se/{slug}"}}</script>
 <meta name="levnytt-template" content="rebuild-product-category">
@@ -208,26 +209,29 @@ def build_product_page(entity: dict[str, Any], image_rel: str | None, project_ro
 <a class="ln-skip-link" href="#main-content">Hoppa till innehåll</a>
 <header class="ln-site-header">
   <div class="ln-shell ln-header-inner">
-    <a class="ln-brand" href="/" aria-label="LevNytt — Hem">
-      <img src="/assets/brand/header-logo.svg" alt="LevNytt" width="160" height="56">
+    <a class="ln-brand" href="/" aria-label="LevNytt - Hem">
+      <img class="ln-brand-emblem" src="/assets/brand/pp-emblem-128.webp" alt="" width="44" height="44" decoding="async">
+      <span class="ln-brand-text">
+        <span class="ln-brand-name">Lev<em>Nytt</em></span>
+        <span class="ln-brand-tag">AV PROFIT &amp; PRIVILEGE · NEOLIFE-KUNSKAP</span>
+      </span>
     </a>
-    <button class="ln-menu-toggle" type="button" aria-label="Öppna meny" aria-controls="ln-primary-nav" aria-expanded="false">Meny</button>
+    <button class="ln-menu-toggle" type="button" aria-label="Öppna meny" aria-controls="ln-primary-nav" aria-expanded="false"><span aria-hidden="true">☰</span> Meny</button>
     <button class="ln-menu-backdrop" type="button" tabindex="-1" aria-hidden="true"></button>
     <nav class="ln-primary-nav" id="ln-primary-nav" aria-label="Huvudnavigation">
-      <a href="/">Hem</a>
-      <a href="/om-oss">Om oss</a>
       <a href="/artiklar">Artiklar</a>
-      <a href="/neolife-historia">Historia</a>
-      <a href="/neolife-vetenskap">Vetenskap</a>
       <a href="/neolife-kosttillskott" aria-current="page">Produkter</a>
-      <a href="/neolife-affarsmojlighet">Affärsmöjlighet</a>
+      <a href="/neolife-vetenskap">Vetenskap</a>
       <a href="/finns-det-billigare-alternativ">Spara pengar</a>
+      <a href="/neolife-affarsmojlighet">Affärsmöjlighet</a>
+      <a href="/om-oss">Om oss</a>
       <span class="ln-nav-commercial-group">
         <a class="ln-nav-commercial" href="https://se.neolifeshop.com/i/shop.html?sponsor=41-830928" target="_blank" rel="nofollow sponsored noopener noreferrer">Handla NeoLife <span aria-hidden="true">→</span></a>
         <a class="ln-nav-disclosure" href="/om-oss">Oberoende distributör · Sponsor-ID 41-830928</a>
       </span>
     </nav>
   </div>
+  <div class="ln-gold-rule"></div>
 </header>
 <main id="main-content" class="ln-page ln-family-product-category"><div class="ln-shell"><nav class="ln-breadcrumbs" aria-label="Brödsmulor"><a href="/">LevNytt</a> <span aria-hidden="true">›</span> <span aria-current="page">NeoLife {name}</span></nav><article><header class="ln-article-header"><p class="ln-eyebrow">LevNytt · Produkter och konsumentkunskap</p><h1>NeoLife {name}</h1></header><div class="ln-article-body ln-flow"><div class="freshness-banner ln-meta">&#128300; <strong>Uppdaterad september 2026</strong> &mdash; aktuell produktfakta, verifierade källor.</div>
 
@@ -291,8 +295,8 @@ def build_product_page(entity: dict[str, Any], image_rel: str | None, project_ro
 <footer class="ln-site-footer">
   <div class="ln-shell ln-footer-grid">
     <div class="ln-footer-about">
-      <a class="ln-footer-brand" href="/" aria-label="LevNytt — Hem">
-        <img src="/assets/brand/footer-logo.svg" alt="LevNytt" width="128" height="45">
+      <a class="ln-footer-brand" href="/" aria-label="LevNytt - Hem">
+        <img class="ln-footer-logo-lockup" src="/assets/brand/levnytt-logo-horizontal-560.webp" alt="Profit &amp; Privilege LevNytt - Faktabaserad kunskap, oberoende konsumentguider" width="236" height="85" loading="lazy" decoding="async">
       </a>
       <p>Fakta före hype. Värde före pris. Förstå först. Bestäm sedan.</p>
     </div>

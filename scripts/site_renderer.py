@@ -702,6 +702,7 @@ def render_head(page: dict, body_html: str, root: Path) -> str:
             lines.append(f'<link rel="alternate" hreflang="{html_lib.escape(alternate["hreflang"], quote=True)}" href="{html_lib.escape(alternate["href"], quote=True)}">')
     lines += [
         '<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">',
+        '<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">',
         '<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">',
         '<link rel="preconnect" href="https://fonts.googleapis.com">',
         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>',
