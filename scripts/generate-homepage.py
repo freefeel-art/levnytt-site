@@ -370,6 +370,17 @@ def main():
         html,
     )
 
+    cta_pattern = re.compile(
+        r'<!--\s*HP:HERO-PRIMARY-CTA\s*-->(.*?)<!--\s*/HP:HERO-PRIMARY-CTA\s*-->',
+        re.DOTALL,
+    )
+    if cta_pattern.search(html):
+        cta_label = f"Bläddra i alla {len(articles)} guider →" if len(articles) > 0 else "Utforska alla guider →"
+        html = cta_pattern.sub(
+            f'<!-- HP:HERO-PRIMARY-CTA --><a class="btn-primary" href="/artiklar">{cta_label}</a><!-- /HP:HERO-PRIMARY-CTA -->',
+            html,
+        )
+
     # 5. Write
     with open(INDEX_FILE, "w", encoding="utf-8") as f:
         f.write(html)
