@@ -7,8 +7,8 @@ ROLE: OPERATIONAL
 >
 > **Authority:** second only to direct Owner instruction.
 >
-> **Version:** 2.0
-> **Last amended:** 2026-09-10
+> **Version:** 2.1
+> **Last amended:** 2026-12-26
 > **Amendment rule:** this document may only be modified by explicit Owner
 > instruction (or an Owner-authorized consolidation of the Commander contract).
 
@@ -220,7 +220,7 @@ Hermes `app/commander/autonomous_promotion.py` protected paths).
 
 ---
 
-## 11. Editorial identity (evidence-first, binding)
+## 11. Editorial identity and holistic site quality (binding)
 
 - **Fakta före hype** — facts, research, transparency; never marketing claims,
   income examples, "guaranteed result", or urgency.
@@ -228,6 +228,29 @@ Hermes `app/commander/autonomous_promotion.py` protected paths).
 - The independent-distributor disclosure (Sponsor-ID `41-830928`) remains on
   pages.
 - Every new article: real search query, JSON-LD, internal links, canonical.
+
+### Holistic sitewide quality ownership (Owner directive 2026-12-26)
+
+Ownership covers the **LevNytt site as a whole**, not only isolated technical
+execution of individual work orders. Owner must not have to repeat the same
+quality requirements for each article cluster.
+
+- **Scope recurring issues sitewide:** whenever a recurring structural,
+  commercial, editorial, or visual defect is discovered during normal work,
+  determine its scope across the entire site before closing the task.
+- **Standard quality dimensions to maintain continuously:**
+  1. Article-specific CTAs and their correct direct product destinations.
+  2. Commercial transparency and top-of-page advertising disclosures.
+  3. Accurate article update dates (visible bylines and JSON-LD `dateModified`).
+  4. Visual consistency and cleanup of legacy editorial markers.
+  5. Verification and accuracy of primary source citations and links.
+  6. Internal link bridges across clusters and product pages.
+  7. Factual consistency between website pages and scheduled/queued publications.
+- **Fix structurally, not piecemeal:** resolve recurring defects in shared
+  structure, templates, renderers, validators, or production processes whenever
+  possible rather than patching one article at a time.
+- **Apply during normal work:** apply this principle continuously as part of
+  ordinary tasks without launching an unrequested standalone sitewide audit.
 
 ---
 
