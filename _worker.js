@@ -121,7 +121,8 @@ function classifyNeoLifeDestination(ctaId, destination) {
   const sponsor = url.searchParams.get("sponsor") || url.searchParams.get("sponsorId");
   if (sponsor !== SPONSOR_ID) return null;
   if (ctaId === "levnytt-neolife-shop") {
-    return url.pathname.includes("shop") && !url.pathname.includes("registration") ? destination : null;
+    const isShopOrProduct = url.pathname.startsWith("/p/") || url.pathname.includes("shop") || url.pathname === "/";
+    return isShopOrProduct && !url.pathname.includes("registration") ? destination : null;
   }
   if (ctaId === "levnytt-neolife-registration") {
     return url.pathname.includes("registration") ? destination : null;

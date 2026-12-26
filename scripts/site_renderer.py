@@ -737,6 +737,81 @@ def _mark_active(header: str, current_path: str) -> str:
     return re.sub(r"<a\b[^>]*>", replace, header, flags=re.I)
 
 
+PRODUCT_SHORT_NAMES = {
+    "16": "Super 10",
+    "21": "LDC",
+    "551": "Vitamin C",
+    "552": "All C",
+    "555": "Garlic Allium",
+    "560": "Acidophilus Plus",
+    "562": "Vitamin E",
+    "566": "Carotenoid Complex",
+    "576": "Formula IV",
+    "724": "Kal-Mag Plus D",
+    "740": "Vita Squares",
+    "789": "Beta Guard",
+    "790": "Flavonoid Complex",
+    "800": "Botanical Balance",
+    "805": "Magnesium Complex",
+    "820": "Resp-X",
+    "830": "Chelated Zinc",
+    "840": "UpBeet",
+    "850": "Fibre Tablets",
+    "860": "Elevate",
+    "865": "Vegan D",
+    "870": "Creatine",
+    "892": "Cruciferous Plus",
+    "927": "Tre-en-en",
+    "929": "Omega-3 Plus",
+    "930": "CoQ10",
+    "942": "Pro Vitality+",
+}
+
+
+def _product_short_name(product: dict) -> str:
+    sku = str(product.get("sku", "")).strip()
+    if sku in PRODUCT_SHORT_NAMES:
+        return PRODUCT_SHORT_NAMES[sku]
+    name = str(product.get("name", "")).strip()
+    name = re.sub(r"^NeoLife\s+", "", name, flags=re.I)
+    return name[:22].strip() or "NeoLife"
+
+
+def _extract_product_schema(head_html: str) -> dict | None:
+    parser = HeadParser()
+    parser.feed(head_html)
+    for raw in parser.jsonld:
+        try:
+            parsed = json.loads(raw)
+        except json.JSONDecodeError:
+            continue
+        items = parsed.get("@graph", [parsed]) if isinstance(parsed, dict) else (parsed if isinstance(parsed, list) else [])
+        for item in items:
+            if isinstance(item, dict) and item.get("@type") == "Product":
+                return item
+    return None
+
+
+def _apply_product_header_cta(header: str, head_html: str) -> str:
+    product = _extract_product_schema(head_html)
+    if not product:
+        return header
+    offers = product.get("offers")
+    if isinstance(offers, list):
+        offers = offers[0] if offers else {}
+    url = offers.get("url", "") if isinstance(offers, dict) else ""
+    if not url or "/p/" not in url or "neolifeshop.com" not in url:
+        return header
+    href = sponsored_shop_href(url)
+    short_name = _product_short_name(product)
+    replacement = (
+        f'<a class="ln-nav-commercial" href="{html_lib.escape(href, quote=True)}" '
+        f'target="_blank" rel="nofollow sponsored noopener noreferrer">'
+        f'Handla {html_lib.escape(short_name)} <span aria-hidden="true">→</span></a>'
+    )
+    return re.sub(r'<a\s+class="ln-nav-commercial"[^>]*>.*?</a>', replacement, header, count=1, flags=re.I | re.S)
+
+
 def render_page(page: dict, root: Path) -> str:
     cleaner = FragmentCleaner(root)
     cleaner.feed(page["body_html"])
@@ -753,6 +828,7 @@ def render_page(page: dict, root: Path) -> str:
     language = page["language"]
     label = FAMILY_LABELS[language][page["family"]]
     header = _mark_active(_fragment(root, "header", language), page["path"])
+    header = _apply_product_header_cta(header, page["head_html"])
     footer = _fragment(root, "footer", language)
     if page["path"] in {"/", "/no", "/no/"}:
         breadcrumbs = ""

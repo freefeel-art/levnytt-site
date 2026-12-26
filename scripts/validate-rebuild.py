@@ -64,11 +64,41 @@ def check_page(data: dict, file: Path) -> dict:
         canonical = re.search(r'<link rel="canonical" href="([^"]+)"', source, re.I)
         if page_path != "/404" and not canonical:
             failures.append("canonical_missing")
+    product_schemas = []
     for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', source, re.I | re.S):
         try:
-            json.loads(raw)
+            parsed = json.loads(raw)
         except json.JSONDecodeError:
             failures.append("invalid_jsonld")
+            continue
+        items = parsed.get("@graph", [parsed]) if isinstance(parsed, dict) else (parsed if isinstance(parsed, list) else [])
+        for item in items:
+            if isinstance(item, dict) and item.get("@type") == "Product":
+                product_schemas.append(item)
+
+    if product_schemas:
+        main_match = re.search(r"<main\b[^>]*>(.*?)</main>", source, re.I | re.S)
+        main_html = main_match.group(1) if main_match else source
+        main_text = html.unescape(re.sub(r"<[^>]+>", " ", main_html))
+        header_match = re.search(r'<a\s+class="ln-nav-commercial"([^>]*)>(.*?)</a>', source, re.I | re.S)
+        header_href = ""
+        if header_match:
+            hm = re.search(r'href="([^"]+)"', header_match.group(1))
+            header_href = html.unescape(hm.group(1)) if hm else ""
+        for product in product_schemas:
+            offers = product.get("offers", {})
+            if isinstance(offers, list):
+                offers = offers[0] if offers else {}
+            offer_url = str(offers.get("url", "")) if isinstance(offers, dict) else ""
+            offer_price = str(offers.get("price", "")) if isinstance(offers, dict) else ""
+            if "/p/" not in offer_url or "41-830928" not in offer_url:
+                failures.append("product_offers_url_not_direct")
+            if not offer_price or not re.search(rf"\b{re.escape(offer_price)}\s*(?:kr|sek)\b", main_text, re.I):
+                failures.append("product_price_not_visible")
+            if not offer_url or offer_url not in html.unescape(main_html):
+                failures.append("product_direct_link_missing")
+            if not offer_url or header_href != offer_url:
+                failures.append("product_header_cta_not_direct")
     # The bootstrap data is the preservation baseline.  All meaningful source
     # words must remain present in the generated page; shell words are ignored.
     source_words = set(data.get("source_tokens", []))
@@ -89,6 +119,10 @@ def main() -> int:
     for page in dataset["pages"]:
         path = urlsplit(page["url"]).path.rstrip("/")
         file = args.root / ("index.html" if not path else f"{path.lstrip('/')}.html")
+        if not file.is_file() and page.get("source_file"):
+            candidate = args.root / page["source_file"]
+            if candidate.is_file():
+                file = candidate
         if not file.is_file():
             results.append({"path": page["path"], "family": page["family"], "failures": ["missing_generated_page"]})
             continue
