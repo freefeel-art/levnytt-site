@@ -97,9 +97,10 @@ SCIENCE_PAGE_CONTRACTS = [
 ]
 
 FORBIDDEN_PRICING_RE = re.compile(
-    r"(spara\s+20|20[–-]25\s*%|21[–-]25\s*%|219\s*kr/mån|220\s*kr/mån|208\s*kr/mån|brytpunkt|återförsäljarpris\s+\d|ÅF-pris\s+\d)",
+    r"(spara\s+20|20[–-]25\s*%|21[–-]25\s*%|alltid\s+20\s*%|219\s*kr/mån|220\s*kr/mån|208\s*kr/mån|återförsäljarpris\s+\d|ÅF-pris\s+\d)",
     re.I,
 )
+VFM_PRICE_NOTICE = "Priserna i videon gäller vid inspelningstillfället."
 FORBIDDEN_MEDICAL_RE = re.compile(
     r"\b(botar\s+(?:cancer|sjukdom|diabetes|artros)|läker\s+sjukdom|förebygger\s+cancer|garanterad\s+inkomst)\b",
     re.I,
@@ -189,11 +190,11 @@ def run_factual_qa() -> int:
         if (e.get("verified_label_facts") or {}).get("verification_status") == "verified_against_pricelist_only"
     )
 
-    # 2. Public data files must never expose distributor wholesale prices or % bypasses
+    # 2. Public data files must never expose distributor wholesale prices or fixed NeoLife discount claims
     public_data_checks = [
         ("content/products/prices.json", ["distributor_price", "savings_pct", "standing_order_packs"]),
         ("content/products/product-data.js", ["savings_pct", "distr:"]),
-        ("assets/js/savings-calculator.js", ["DISCOUNT_RATE"]),
+        ("assets/js/savings-calculator.js", ["DISCOUNT_RATE", "distributor_price", "217.5", "206.25", "524.7"]),
         ("llms.txt", ["219 SEK/month", "21.0-21.5%"]),
     ]
     for rel, banned in public_data_checks:
@@ -272,6 +273,8 @@ def run_factual_qa() -> int:
             failures.append({"file": rel, "category": "PROHIBITED_MEDICAL_CLAIM", "detail": f"Matched '{m.group(0)}'"})
         if FORBIDDEN_GLITCH_RE.search(txt):
             failures.append({"file": rel, "category": "TRANSLATION_GLITCH", "detail": "Found 'solurets' (mistranslated 'cellens')"})
+        if ("vfm-homecare-se-subs.mp4" in txt or "vfm-nutrition-se-subs.mp4" in txt) and VFM_PRICE_NOTICE not in txt:
+            failures.append({"file": rel, "category": "VFM_VIDEO_PRICE_NOTICE", "detail": "Embedded VFM video missing external Swedish recording-time price notice"})
         if rel not in verified_set and not rel.startswith("no/") and rel not in {"404.html", "index.html", "artiklar.html", "om-oss.html", "integritetspolicy.html", "var-metod.html", "levnytt-principer.html", "forsknings-faq.html", "den-fundersamma-mannen.html"}:
             backlog_articles.append(rel)
 

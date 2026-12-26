@@ -1,6 +1,6 @@
 # LevNytt — Content & Factual QA Report (Separate from Technical Validation)
 
-**Generated:** 2026-12-26T19:44:17+00:00 | **Status:** PASSED (`0` failures)
+**Generated:** 2026-12-26T20:23:29+00:00 | **Status:** PASSED (`0` failures)
 
 > **Governance Separation Rule:** Technical validation (`validate-rebuild.py`, `audit-production-ui.py`, `audit-production-links.py`) verifies HTML/CSS/JSON-LD/link structure ONLY. This report separately verifies factual accuracy against official Swedish product labels, the official SE 09.2026 customer pricelist, EU/SE statutory rules, and primary PubMed records.
 

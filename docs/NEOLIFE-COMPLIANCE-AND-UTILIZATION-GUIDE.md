@@ -92,6 +92,24 @@ Auditing all 134 Swedish product URLs in `se.neolifeshop.com/sitemap_products_sv
 
 > **Official Confirmation Channel (only when a genuine business need or explicit rule requires it):** NeoLife International AB (`kundservice@se.neolife.com`, `+46 (0)31-706 74 00`). Class D items are simply set aside until genuinely needed.
 
+### Section 2B: Public Pricing, Consumer Profitability Calculator, Stående order & VFM Videos (Verified 2026-12-26)
+
+To prevent both compliance breaches and overly restrictive self-censorship, LevNytt explicitly separates **verbatim NeoLife prohibitions**, **verbatim permissions**, and **interpretations**:
+
+- **Explicit Prohibitions (Rulebook SE 1263/SE 06-2023):**
+  1. **No public wholesale SEK prices (`ÅF-pris`) without login:** *"Endast rekommenderat kundpris får presenteras utan lösenord"* (Sec. B §21, p. 12). Never publish product-specific distributor prices in HTML, JavaScript, or JSON.
+  2. **No misleading or outdated pricing claims:** Sec. A §5 f) (p. 4), Sec. B §17 (60-day update duty, p. 12), Sec. B §26 (*"endast innehålla sanningsenlig information och inte vara vilseledande"*, p. 12), Sec. C §5 (Marknadsföringslagen, p. 15).
+  3. **No editing of official NeoLife files/videos:** Sec. B §20 (p. 12).
+  4. **Formal website approval clause:** *"Webbsidor, domännamn, sociala medier och allt annat material med anknytning till NeoLife måste också godkännas av ditt NeoLife-kontor"* (Sec. B b), p. 10).
+- **Explicit Permissions & Official Public Usage:**
+  1. **Recommended customer prices (`cust_pricelist-se.pdf`)** and **public Business Kits (`525 / 965 / 1 045 kr`)** (Sec. B §21 & §25, p. 12; `se.neolifeshop.com/i/registration.html?type=reseller`).
+  2. **Stating the existence of distributor pricing:** NeoLife's own official Swedish materials state *"köpa produkter direkt från NeoLife till återförsäljarpris"* (`compensation-plan-se.pdf` p. 4) and *"få dem till ett kraftigt rabatterat pris"* (`3-video-in-person-event-se.pdf` SE 10/2026, p. 8) — without publishing a fixed public `%` rate.
+  3. **Unmodified official NeoLife videos (Sec. B §19–§20):** `vfm-homecare-se-subs.mp4` (`18:19–18:59`, `33:16–33:55`, `34:44–35:15`) and `vfm-nutrition-se-subs.mp4` (`16:51–16:56`) contain 2019 recording-time distributor SEK overlays (`153,75 kr`, `151,25 kr`, `33,53 kr`). Never extract those outdated figures into calculators, never edit the videos, and always display the exact external Swedish notice outside every VFM embed: *"Priserna i videon gäller vid inspelningstillfället. För aktuella priser, se NeoLifes gällande prislista."*
+- **Own Interpretations & Consumer-First Calculator Rules:**
+  1. **Illustrative consumer calculator:** Rulebook SE contains no ban on user-input break-even calculators. Use user-entered monthly spend, a **user-adjustable `15–25 %` example slider** (explicitly disclaiming that NeoLife sets no fixed public `%`), real registration fees (`525 kr` year 1 / `500 kr` renewal), real DHL Servicepoint shipping (`60 kr` customer vs `125 kr` `< 250 PV` / `0 kr` `≥ 250 PV`), return-rights differences (`100 % nöjd-kund-returrätt` customer-only per Sec. A §6 a vs `30 d / 12 mån 90 % återköp` for distributors per Regler för återköp §1–§3), and an honest verdict when staying a regular customer is cheaper.
+  2. **`Stående order` excluded from consumer calculator:** Official Swedish public pages (`se.neolifeshop.com`, `cust_pricelist-se.pdf`, `product-catalog-se.pdf`) do not present `Stående order` to consumers; in `compensation-plan-se.pdf` (pp. 4, 6) and `distr-pricelist-se.pdf` (p. 6) it is an internal distributor 100+ PV/month qualification tool. Consumers can evaluate break-even honestly using ordinary single orders (`< 250 PV` vs `≥ 250 PV`) without needing `Stående order`.
+  3. **Pre-publish approval discipline:** When no written NeoLife Sweden approval (`godkännande`) covers a new commercial calculator or site release, prepare and test it cleanly on a staging branch for approval before pushing live to production.
+
 ---
 
 ## 3. NotebookLM Knowledge Base Enrichment Plan

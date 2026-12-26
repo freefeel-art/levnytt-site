@@ -1359,6 +1359,100 @@
   .calc-transparency-note p { margin: 0; }
   .calc-transparency-note strong { color: var(--ln-ink); font-variant-numeric: tabular-nums; }
 
+  .calc-controls-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ln-space-4); margin-bottom: var(--ln-space-4);
+  }
+  .calc-control-full { grid-column: 1 / -1; }
+  .calc-inline-number {
+    display: inline-flex; align-items: baseline; gap: .4rem;
+    border-bottom: 2px solid var(--ln-gold-500); padding-bottom: .15rem;
+  }
+  .calc-inline-number input {
+    width: 5.5rem; border: 0; background: transparent; padding: 0;
+    font-family: var(--ln-font-display); font-size: clamp(1.7rem, 1.4rem + .9vw, 2.2rem);
+    font-weight: 600; color: var(--ln-ink); text-align: right; font-variant-numeric: tabular-nums;
+  }
+  .calc-inline-number input:focus-visible { outline: 2px solid var(--ln-gold-500); outline-offset: 4px; border-radius: 4px; }
+  .calc-helper-text {
+    margin: .3rem 0 0; font-size: .82rem; line-height: 1.45; color: var(--ln-muted);
+  }
+
+  .calc-tier-fieldset {
+    border: 0; padding: 0; margin: 0; display: grid; gap: .55rem;
+  }
+  .calc-tier-fieldset legend {
+    font-size: .88rem; font-weight: 700; color: var(--ln-ink); margin-bottom: .2rem;
+  }
+  .calc-tier-group {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ln-space-3);
+  }
+  .calc-tier-option {
+    position: relative; display: flex; align-items: flex-start; gap: .6rem;
+    padding: .8rem .9rem; border-radius: var(--ln-radius-sm);
+    border: 1px solid var(--ln-line); background: var(--ln-paper); cursor: pointer;
+    transition: border-color .15s ease, background-color .15s ease;
+  }
+  .calc-tier-option:has(input:checked) {
+    border-color: var(--ln-gold-500); background: var(--ln-paper-deep);
+    box-shadow: inset 0 0 0 1px var(--ln-gold-500);
+  }
+  .calc-tier-option input { margin-top: .22rem; accent-color: var(--ln-gold-600); }
+  .calc-tier-title { display: block; font-size: .9rem; font-weight: 700; color: var(--ln-ink); }
+  .calc-tier-meta { display: block; font-size: .8rem; color: var(--ln-muted); line-height: 1.4; }
+
+  .calc-verdict {
+    margin-top: var(--ln-space-4); padding: var(--ln-space-4);
+    border-radius: var(--ln-radius-sm); border: 1px solid var(--ln-line);
+    border-left: 4px solid var(--ln-gold-500); background: var(--ln-paper);
+  }
+  .calc-verdict.is-distributor { border-left-color: #3F5F43; background: #F4F8F4; }
+  .calc-verdict.is-renewal { border-left-color: var(--ln-gold-600); background: #FBF7EC; }
+  .calc-verdict.is-customer { border-left-color: #8C3B2B; background: #FDF5F3; }
+  .calc-verdict-title { margin: 0 0 .3rem; font-size: .98rem; font-weight: 700; color: var(--ln-ink); }
+  .calc-verdict p { margin: 0; font-size: .88rem; line-height: 1.55; color: var(--ln-muted); }
+
+  .calc-pv-hint {
+    margin-top: var(--ln-space-3); padding: .75rem .9rem;
+    border-radius: var(--ln-radius-sm); border: 1px solid #D7C89E;
+    background: #FBF6E6; font-size: .84rem; line-height: 1.5; color: #5C4410;
+  }
+
+  .calc-breakdown-row {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--ln-space-3); margin-top: var(--ln-space-3);
+  }
+  .calc-mini-stat {
+    padding: .75rem .85rem; border-radius: var(--ln-radius-sm);
+    border: 1px solid var(--ln-line); background: var(--ln-paper);
+    display: grid; gap: .2rem;
+  }
+  .calc-mini-label { font-size: .76rem; color: var(--ln-muted); line-height: 1.35; }
+  .calc-mini-val { font-family: var(--ln-font-mono); font-size: .95rem; font-weight: 700; color: var(--ln-ink); }
+
+  .calc-returns-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--ln-space-3); margin-top: var(--ln-space-4);
+  }
+  .calc-returns-item {
+    padding: .9rem 1rem; border-radius: var(--ln-radius-sm);
+    border: 1px solid var(--ln-line); background: var(--ln-paper);
+    font-size: .84rem; line-height: 1.5; color: var(--ln-muted);
+  }
+  .calc-returns-item strong { color: var(--ln-ink); display: block; margin-bottom: .25rem; }
+
+  .ln-video-price-note {
+    margin-top: .65rem; padding: .6rem .85rem;
+    border-radius: var(--ln-radius-sm); border: 1px solid var(--ln-line);
+    border-left: 3px solid var(--ln-gold-500); background: var(--ln-paper-deep);
+    font-size: .84rem; line-height: 1.45; color: var(--ln-muted);
+  }
+
+  @media (max-width: 56rem) {
+    .calc-controls-grid, .calc-tier-group, .calc-returns-grid { grid-template-columns: 1fr; }
+    .calc-breakdown-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
   /* Three choices cards */
   .option-card { display: flex; flex-direction: column; gap: var(--ln-space-3); padding: 1.2rem 1.1rem; }
   .option-icon {
