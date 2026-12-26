@@ -6,6 +6,7 @@
 **Verified Backoffice Pricing & Terms:** `docs/neolife-backoffice-facts.md`
 
 > **Core LevNytt Principles:** *Mat först. Kunskap före försäljning. Consult, Don't Sell. Value Before Profit.*  
+> **Operating Policy (Owner directive 2026-12-26):** Use the official NeoLife Resource Library independently within its documented rights and NeoLife Sweden's active rules. **Class A and Class B** assets are used autonomously under their documented conditions. **Class C** assets are never published. **Class D** assets are set aside for now. Separate written permission or confirmation is requested **only** when a genuine business need requires it or active rules explicitly mandate it — caution must never become an artificial blocker to compliant commercial work.  
 > **Scope of this document:** Permanent operational rules and utilization strategy for Agy, Codex, and LevNytt production pipelines when working with NeoLife Sweden official materials. No parallel control system is created; existing LevNytt policies (`commander/PRODUCT-CONTENT-POLICY.md`, `docs/LEVNYTT-EDITORIAL-SYSTEM.md`, `commander/PINTEREST-STRATEGY.md`, `docs/neolife-backoffice-facts.md`) reference this guide as the single source of truth for NeoLife material rights and compliance.
 
 ---
@@ -89,8 +90,7 @@ Auditing all 134 Swedish product URLs in `se.neolifeshop.com/sitemap_products_sv
 | **10. Independent distributor identification & commercial disclosure?** | Homepage must clearly state **`OBEROENDE NeoLife-ÅTERFÖRSÄLJARE`** + **distributor's full name** (`Jarmo Halonen`) + **contact information** (Sec. B §6, Summary #5). Social media used for marketing must clearly show sender is a business/sole trader (Sec. B §7). GDPR/privacy notice required on website even if no personal data is collected (Sec. B §16). | Marknadsföringslagen §9 (reklamidentifiering: clear `Reklam` / commercial intent before reading) + Konsumentverket + DSS ethical code. | **Mandatory on LevNytt.se & all social channels.** *Audit note:* Current `levnytt.se/index.html` shows `Oberoende distributör · Sponsor-ID 41-830928` and contact info, but `Jarmo Halonen` is only in an image `alt` attribute — recommend adding visible `Oberoende NeoLife-återförsäljare: Jarmo Halonen` on homepage in a future authorized site sprint. |
 | **11. Independent website, domain, SEO/SEM & social media restrictions?** | **Domain:** Must NOT contain `NeoLife`, `GNLD`, `Nutriance`, `Golden`, or any product name/confusingly similar string (`levnytt.se` is **100 % compliant**! Sec. B §5). **Look & feel:** Must not mimic official NeoLife site (Sec. B §5). **SEO:** Search engine registration & linking explicitly **allowed** (Sec. B §15). **Exclusivity:** NeoLife distributor website must NOT promote, link to, or advertise **non-NeoLife products/services**, competing opportunities, political or religious organizations (Sec. B §12–§14). **60-day update duty:** Product/marketing updates must be reflected within **60 days** of NeoLife notice (Sec. B §17). **Prices:** *"Endast rekommenderat kundpris får presenteras utan lösenord"* (Sec. B §21). **Pre-approval:** Website, domain & social channels must be submitted to NeoLife Sweden for approval (Sec. B (b)). | Marknadsföringslagen, GDPR, Distansavtalslagen, e-commerce disclosure rules. | `levnytt.se` domain & isolation from OLSP/MLMROD/CG already align strongly. **Two compliance items to confirm with NeoLife SE (Class D):** (a) formal website/social channel approval, (b) public display of exact distributor wholesale prices (`ÅF-pris`) vs customer price + approximate percentage savings, and (c) link to parent brand `profitandprivilege.com`. |
 
-### Official Confirmation Channel for All Class-D Items
-- **Primary Contact (NeoLife Sweden):** NeoLife International AB, Hulda Mellgrens Gata 3, 421 32 Västra Frölunda · E-post: **`kundservice@se.neolife.com`** · Tel: **`+46 (0)31-706 74 00`** (Note: Rulebook §14 also recommends consulting Sponsor / World Team / President's Team for routine distributor questions, while Section B explicitly specifies **"ditt NeoLife-kontor"** for website, material, trademark, and approval requests).
+> **Official Confirmation Channel (only when a genuine business need or explicit rule requires it):** NeoLife International AB (`kundservice@se.neolife.com`, `+46 (0)31-706 74 00`). Class D items are simply set aside until genuinely needed.
 
 ---
 
@@ -114,7 +114,7 @@ Auditing all 134 Swedish product URLs in `se.neolifeshop.com/sitemap_products_sv
 | **Exact package sizes & dosages** | **YES — 100 %** | All 52 `label.pdf` + 51 `Snabba fakta` + `cust_pricelist-se.pdf` (09.2026) | Sync into `content/products/entities/*/sv.json` in future authorized sprint |
 | **Golden Swedish dilution instructions** | **YES — 100 %** | `Super10/label.pdf` (`1:10`, `1:3`, `0,5–1,0 kapsyl / 4 l`), `LDC/label.pdf` (`1:5`), `Soft/label.pdf` (`1–2 kapsyler konc.` / `1:2` -> `3–6 kapsyler`), `G-One/label.pdf` + `home-care-brochure-11-2019-se.pdf` + 4 Golden `Snabba fakta` | Already verified; eliminates all ambiguity from prior NotebookLM raw reports |
 | **CLP markings & UFI codes** | **YES (from labels)** | **Super 10** (`R1124.DFL.01`): *Varning*, H319, UFI `CCSJ-43DN-X00F-1WVQ`; **LDC** (`R0521.BBL.05`): *Varning*, H315+H319, UFI `C5DS-W16Q-W00A-K0SA`; **G1**: *Varning*, H315+H319; **Soft**: EUH208 (MCI/MI allergen) | **Gap:** Verify `Soft` physical label (Lilial check); add CLP Art. 48 summaries on Golden pages |
-| **Safety Data Sheets (SDS)** | **NO (0 published)** | Not present in MyOffice SE or `se.neolifeshop.com` | **Owner action:** Request current Swedish SDS for Super 10, LDC, G1, Soft from `kundservice@se.neolife.com` |
+| **Safety Data Sheets (SDS)** | **NO (0 published)** | Not present in MyOffice SE or `se.neolifeshop.com` | Class D (set aside until B2B/customer need requires requesting Swedish SDS from `kundservice@se.neolife.com`; online consumer disclosure relies on CLP Art. 48 label warnings directly on pages) |
 | **Sweden-approved product claims** | **YES** | 51 Swedish `Snabba fakta` + 52 Swedish `label.pdf` + 13 Swedish customer flyers | Always cross-check against EU Reg 432/2012 & Livsmedelsverket |
 
 ### Lawful Enrichment Policy for NotebookLM
@@ -179,15 +179,128 @@ Auditing all 134 Swedish product URLs in `se.neolifeshop.com/sitemap_products_sv
 
 ---
 
-## 5. Ready-to-Send Confirmation Checklist for Owner (`kundservice@se.neolife.com`)
+## 5. Operational Rollout Plan (A: NotebookLM Source Pack & C: Live Site + Calendar Execution)
 
-Before relying on any **Class D** right, Owner may send one concise inquiry to `kundservice@se.neolife.com` (referencing Sponsor-ID `41-830928`) requesting:
-1. **Formal approval** of `https://levnytt.se` and LevNytt's Swedish Facebook, Instagram, and Pinterest accounts per Rulebook Section B (b).
-2. **Current Swedish Safety Data Sheets (`Säkerhetsdatablad` / SDS)** for `Super 10`, `LDC`, `G1`, and `Soft`.
-3. **Current Swedish label confirmation** for `Golden Soft` (confirming whether `butylfenyl metylpropional` / Lilial has been removed from current production batches) and **complete INCI list** for `Nutriance Insta-Lift Eye Gel`.
-4. **Written clarification on 5 usage rights:**
-   - (a) Whether exact distributor prices (`ÅF-pris`) may be compared publicly alongside customer prices in educational break-even guides, or only customer prices + approximate percentage discount (Rulebook Sec. B §21).
-   - (b) Whether official NeoLife PDFs (`Snabba fakta`, `Produktkatalog`, `News You Can Use`) may be uploaded as private internal reference sources in AI research tools (e.g. NotebookLM) solely to ensure factual accuracy.
-   - (c) Whether official `neolifemedia.com` videos/images may be cropped, subtitled in Swedish, or natively uploaded to FB/IG Reels (and whether LevNytt's own small attribution frame is allowed alongside — not on top of — official visuals).
-   - (d) Whether an official **NeoLife / Nutriance / Golden Brand Guidelines & Independent Distributor Logo Kit** is available for approved Swedish websites.
-   - (e) Whether the four 2025 Swedish `Upptäck NeoLife` Zoom Clips are approved for public social media/website embedding or only 1-to-1 link sharing.
+### A. Copy-Ready NotebookLM Source Update Pack (Zero Class C / Zero Class D)
+
+#### A1. Remove Wrong-Market & Duplicate Sources from Current 95-Source Notebook
+Remove these **7** sources from `LevNytt – NeoLife: Kunskap, produkter och vardagsvanor`:
+1. `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/fi/product/Super10/label.pdf?utm_source=chatgpt.com` *(Finland)*
+2. `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/gb/product/CarotenoidComplex/label.pdf?utm_source=chatgpt.com#page=3` *(UK)*
+3. `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/si/product/MagnesiumComplex/label.pdf?utm_source=chatgpt.com` *(Slovenia)*
+4. `https://www.neolifeshop.it/gnld/assets/upload/prodotti/VeganD_SE.pdf?utm_source=chatgpt.com#page=3` *(Italy third-party mirror)*
+5. `product-catalog-fi.pdf` *(Finland catalog — wrong market)*
+6. `label.pdf` *(unnamed legacy Drive upload — replaced by canonical named URLs below)*
+7. `label (1).pdf` *(unnamed legacy Drive upload — replaced by canonical named URLs below)*
+*(Optional hygiene: replace `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/SalmonOilPlus/label.pdf?utm_source=chatgpt.com#page=1` with the clean URL without UTM/fragment.)*
+
+#### A2. Direct Swedish Replacements for Removed Sources
+- Super 10 (SE): `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/Super10/label.pdf`
+- Carotenoid Complex (SE): `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/CarotenoidComplex/label.pdf`
+- Magnesium Complex (SE): `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/MagnesiumComplex/label.pdf`
+- Vegan D (SE): `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/VeganD/label.pdf`
+- Omega-3 Plus (clean SE URL): `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/SalmonOilPlus/label.pdf`
+
+#### A3. All 50 Clean Public Official Product Label PDFs by Category (Verified HTTP 200, Class A — Soft [D] & Insta-Lift [incomplete INCI] Excluded)
+
+**Kosttillskott (30):**
+- Acidophilus Plus: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/AcidophilusPlus/label.pdf`
+- All C: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/AllC/label.pdf`
+- Aloe Vera Plus: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/AloeVeraPlus/label.pdf`
+- Betaguard: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/BetaGuard/label.pdf`
+- Bio-Tone: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/BioTone/label.pdf`
+- Botanical Balance: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/BotanicalBalance/label.pdf`
+- Carotenoid Complex: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/CarotenoidComplex/label.pdf`
+- Chelated Zinc: `https://s3.us-west-1.amazonaws.com/static.neolife.com/market/se/product/ChelatedZink/label.pdf`
+- CoQ10: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/CoQ10/label.pdf`
+- Creatine: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/Creatine/label.pdf`
+- Cruciferous Plus: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/CruciferousPlus/label.pdf`
+- Elevate: `https://s3.dualstack.us-west-1.amazonaws.com/static.neolife.com/market/se/product/Elevate/label.pdf`
+- Fibre Tablets: `https://s3.us-west-1.amazonaws.com/static.neolife.com/market/se/product/FibreTablets/label.pdf`
+- Flavonoid Complex: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/Flavonoid/label.pdf`
+- Formula IV: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/FormulaIV/label.pdf`
+- Formula IV Plus: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/FormulaIVPlus/label.pdf`
+- Garlic Allium Complex: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/GarlicAllium/label.pdf`
+- Kal-Mag Plus D: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/KalMagPlusVitaminD/label.pdf`
+- Magnesium Complex: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/MagnesiumComplex/label.pdf`
+- Multi: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/Multi/label.pdf`
+- Omega-3 Plus: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/SalmonOilPlus/label.pdf`
+- Pro Vitality+: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/ProVitalityPlus/label.pdf`
+- Resp-X: `https://s3.us-west-1.amazonaws.com/static.neolife.com/market/se/product/RespX/label.pdf`
+- Sustained Release Vitamin C: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/VitaminCSustainedRelease/label.pdf`
+- Tre: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/Tre/label.pdf`
+- Tre-en-en: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/TreEnEn/label.pdf`
+- UpBeet: `https://s3.us-west-1.amazonaws.com/static.neolife.com/market/se/product/UpBeet/label.pdf`
+- Vegan D: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/VeganD/label.pdf`
+- Vita-Squares: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/VitaSquares/label.pdf`
+- Wheat Germ Oil with Vitamin E: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/WheatGermOil/label.pdf`
+
+**Viktkontroll (3):**
+- NeoLifeBar Frukt & Nötter: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/NeoLifeBar/label.pdf`
+- NeoLifeShake: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/NeoLifeShake/label.pdf`
+- NeoLifeTea: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/NeoLifeTea/label.pdf`
+
+**Golden Rengöring / Home Care (3):**
+- Super 10: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/Super10/label.pdf`
+- LDC: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/LDC/label.pdf`
+- G1: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/G-One/label.pdf`
+
+**Nutriance Personlig vård / Hår & Kropp (6 — full INCI verified):**
+- Aloe Vera Gel: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/AloeVeraGel/label.pdf`
+- Refreshing Bath & Shower Gel: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/BathAndShowerGel/label.pdf`
+- Enriching Conditioner: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/Conditioner/label.pdf`
+- Moisturizing Hand & Body Lotion: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/HandAndBodyLotion/label.pdf`
+- Mild Revitalizing Shampoo: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/MildShampoo/label.pdf`
+- Rich Revitalizing Shampoo: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/RichShampoo/label.pdf`
+
+**Nutriance Certified Organic / Hudvård (8 — full EU INCI + SV designation verified):**
+- Balancing Tonic: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/BalancingTonic/label.pdf`
+- Cleansing Gel: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/gb/product/CleansingGel/label.pdf`
+- Cleansing Milk: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/gb/product/CleansingMilk/label.pdf`
+- Hydrating Serum: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/gb/product/HydratingSerum/label.pdf`
+- Moisturizing Cream: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/gb/product/MoisturizingCream/label.pdf`
+- Rejuvenating Rich Cream: `https://s3.us-west-1.amazonaws.com/static.neolife.com/market/se/product/RejuvenatingRichCream/label.pdf`
+- Ultra Hydrating Serum: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/gb/product/UltraHydratingSerum/label.pdf`
+- Ultra Moisturizing Cream: `https://s3-us-west-1.amazonaws.com/static.neolife.com/market/gb/product/UltraMoisturizingCream/label.pdf`
+
+#### A4. Other Documented Public Sources Safe for NotebookLM (Zero Class C / Zero Class D)
+- **Third-party organic certificate:** `https://neolifemedia.com/ne/market/uk/salestools/nutrianceorganic/Certificate_COSMOS_2027.pdf` (Ecocert COSMOS v4, valid until 2028-03-31)
+- **Public Swedish statutory & consumer authority references:**
+  - EU Regulation 432/2012 (SV): `https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX:32012R0432`
+  - Livsmedelsverket D-vitamin: `https://www.livsmedelsverket.se/livsmedel-och-innehall/naringsamnen/vitaminer-och-antioxidanter/d-vitamin`
+  - Livsmedelsverket Zink: `https://www.livsmedelsverket.se/livsmedel-och-innehall/naringsamne/salt-och-mineraler1/zink/`
+  - Livsmedelsverket Magnesium: `https://www.livsmedelsverket.se/livsmedel-och-innehall/naringsamne/salt-och-mineraler1/magnesium`
+  - Livsmedelsverket Fibrer: `https://www.livsmedelsverket.se/livsmedel-och-innehall/naringsamne/kolhydrater/fibrer`
+  - Livsmedelsverket Linfrö: `https://www.livsmedelsverket.se/livsmedel-och-innehall/oonskade-amnen/vaxtgifter/cyanogena-glykosider-och-vatecyanid/linfro/`
+  - Läkemedelsverket Kosmetika & INCI: `https://www.lakemedelsverket.se/sv/kosmetika`
+  - Kemikalieinspektionen E-handel & CLP art. 48: `https://www.kemi.se/lagar-och-regler/lagstiftningar-inom-kemikalieomradet/eu-gemensam-lagstiftning/clp-forordningen`
+  - Direct Selling Sweden Etiska regler: `https://directsellingsweden.se/etiska-regler/`
+  - Public `se.neolifeshop.com` consumer terms: `https://se.neolifeshop.com/i/af-shop-slutkund/kundtjanst/angerratt.html` & `https://se.neolifeshop.com/i/af-shop-slutkund/kundtjanst/information-47/frakt-leverans.html`
+
+---
+
+### C. Live-Site Compliance Findings & Commercial Deployment Plan (Ready for Next Authorized Sprint)
+
+#### C1. Verified Compliance Fixes Needed on Live `levnytt.se` Pages (Audited 2026-12-26)
+1. **P0 — `neolife-hallbarhet.html` (Factual & Konsumentverket *Miljöpåståenden* defect):** Currently claims Golden Home Care is *"fosfatfritt"*. Official `Super10/label.pdf` (`R1124.DFL.01`) lists `< 5 % fosfater`, `15–30 % alifatiska kolväten`, and `EDTA`. Only **G1** is phosphate-free (`Utan fosfat`). Must restrict phosphate-free wording strictly to G1 and qualify environmental claims per Konsumentverket rules.
+2. **P0 — `personlig-vard.html` (Factual & EU Cosmetics 1223/2009 / 655/2013 defect):** Hero summary badges show `17 Aktiva produkter (SE)` alongside **`Paraben- & sulfatfri`** while the same page lists `Mild Revitalizing Shampoo`, `Rich Revitalizing Shampoo`, and `Refreshing Bath & Shower Gel`, whose official Swedish `label.pdf` files contain **`SODIUM LAURETH SULFATE` (SLES)**. Must scope *"COSMOS Organic, paraben- och sulfatfri"* strictly to the 9 Nutriance Certified Organic skincare products.
+3. **P0 — `super-10.html` & `golden-home-care.html` (CLP Art. 48 & Rulebook Sec. A §5d gap):** Both pages lack official CLP hazard warnings (`Varning`, H319 / H315, P-phrases) and UFI codes (`Super 10`: `CCSJ-43DN-X00F-1WVQ`; `LDC`: `C5DS-W16Q-W00A-K0SA`) as well as direct `label.pdf` links.
+4. **P1 — `index.html` (Rulebook Sec. B §6 & Summary #5 identification gap):** Visible text currently reads `Oberoende distributör · Sponsor-ID 41-830928` without displaying `Jarmo Halonen` (currently only inside an image `alt` attribute). Add visible `Oberoende NeoLife-återförsäljare: Jarmo Halonen` on the homepage.
+5. **P1 — `ekologisk-hudvard-cosmos-guide.html` & `personlig-vard.html` (Trust asset update):** Add verified reference & link to `Certificate_COSMOS_2027.pdf` (Ecocert Greenlife SAS `N° 173386/12/202612080856`, valid until `2028-03-31`) covering the exact 9 certified products.
+6. **P2 — Advisory note on 12 pages displaying exact `ÅF-pris` figures (`finns-det-billigare-alternativ.html`, `lonar-sig-525-kr-registrering-neolife.html`, `super-10.html`, `neolife-affarsmojlighet.html`, `neolife-sverige-arlig-genomgang.html`, `kreatin*.html`, `d-vitamin-och-k2.html`, `magnesiumformer-vilken-valja.html`, `nar-och-hur-ska-man-ta-omega-3.html`, `zink-biverkningar-koppar.html`):** Rulebook Sec. B §21 states *"Endast rekommenderat kundpris får presenteras utan lösenord."* Owner decision for future sprint: keep transparent customer-price + percentage savings (`~21 %` / `~25 %`) or retain current SEK break-even illustrations.
+
+#### C2. Official Asset Rollout on Existing Product Pages & Calendar (Reuse-First)
+- **All 38 existing NeoLife product/pillar pages (currently `0/38` have `label.pdf` links):** Add a standardized *"Officiell produktetikett (PDF)"* link block pointing to the verified Class A `label.pdf` URL from `neolife-official-resource-registry.json`, plus matching Class A `till kund` flyer link where available (`Creatine`, `Elevate`, `Golden`, `Vegan D`, `Magnesium Complex`, `Chelated Zinc`, `Bio-Tone`, `Pro Vitality+`, `NeoLifeShake`, `NeoLifeBar`, `NeoLifeTea`).
+- **Official Class A Swedish Videos (zero new video production needed):** Embed unmodified on matching product/pillar pages:
+  - `vfm-nutrition-se-subs.mp4` → `finns-det-billigare-alternativ.html` / `neolife-pro-vitality.html`
+  - `nutriance-organic-intro-se.mp4` → `personlig-vard.html`
+  - `https://youtu.be/cwHyGwzsJko` (*D-vitaminforsvar: NeoLife Vegan D*) → `neolife-vegan-d.html`
+  - `coq10-se.mp4` → `neolife-coq10.html`
+  - `resp-x-se.mp4` → `neolife-resp-x.html`
+  - `jm-provitality.mp4` → `neolife-pro-vitality.html`
+  - `gnld-cares.mp4` → `neolife-historia.html` / `neolife-hallbarhet.html`
+  - `https://youtu.be/9Lr77-kcdRE` / `https://youtu.be/Y-5nppqchdM` → `neolife-affarsmojlighet.html`
+- **Existing Publishing Calendar (`26.12.–26.1.` — 102 scheduled posts preserved untouched):**
+  - **Immediate (26.12.–26.1.):** Pair scheduled posts with a ready 1-to-1 comment/DM response map using Class A Swedish `label.pdf` + `till kund` PDFs (e.g., `28.12. Super 10` → `Super10/label.pdf` + `home-care-brochure-11-2019-se.pdf`; `29.12. Kreatin` → `Creatine/label.pdf` + `creatine-flyer-se.pdf`; `30.12. Sinkki` → `ChelatedZink/label.pdf` + `chelated-zink-cust-se.pdf`; `31.12. D/K2` → `VeganD/label.pdf` + `vegan-d-cust-01-2021-se.pdf`; `02.01. Magnesium` → `MagnesiumComplex/label.pdf` + `magnesium-complex-customer-08-2019-se.pdf`; `05.01. Omega-3` → `SalmonOilPlus/label.pdf`).
+  - **Wave 2 (Instagram from `19.1.2027`; Facebook & Pinterest from `27.1.2027`):** Reuse unmodified Class A `Produktbilder Facebook` / `Instagram` ZIP images + Class A Swedish product video links + `Dela affärsmöjligheten` social pack (`setting-the-scene-insta-fb-se.mp4` / ZIP) instead of producing new graphics from scratch, maintaining 80/20 consumer-education balance (`News You Can Use` peer-reviewed bibliographies for *Dagens kunskap*) and `Reklam` + `Oberoende NeoLife-återförsäljare` disclosure on every commercial post.
+- **Note on Class D items:** Set aside for now (`Soft/label.pdf` Lilial check, `Insta-Lift` carton INCI, Golden SDS, standalone NeoLife logos, bulk cloud-AI upload of proprietary MyOffice PDFs, `Upptäck NeoLife` Zoom Clips, and editing/logo-overlaying official assets). Only request confirmation from `kundservice@se.neolife.com` if a concrete commercial task specifically requires one of them.
