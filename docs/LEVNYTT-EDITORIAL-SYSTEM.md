@@ -34,3 +34,13 @@ Write calm, direct Swedish. Prefer definitions, conditions, and sourceable facts
 ## Editorial primitives
 
 The Informational Article v1 shell provides eyebrow, byline, punchline, takeaways, callout, method note, responsive table, internal-link cluster, FAQ, author block, disclosure, and CTA primitives. Use only the primitives that support the page contract.
+
+## NeoLife compliance & statutory boundaries (binding)
+
+All LevNytt pages and distributed content must satisfy **both** NeoLife Sweden's Rulebook (`rulebook-se.pdf`, 06-2023) and Swedish/EU law (strictest rule wins; full matrix in `docs/NEOLIFE-COMPLIANCE-AND-UTILIZATION-GUIDE.md`):
+
+- **Independent distributor identification (Rulebook Sec. B §5–§7 & Summary #5):** The site must clearly identify itself as belonging to an **`Oberoende NeoLife-återförsäljare`** with full name (`Jarmo Halonen`), contact details, and a privacy/GDPR notice (Sec. B §16). Never mimic NeoLife's official site layout or include NeoLife trademarks in domain names.
+- **Commercial transparency (Marknadsföringslagen & DSS/SELDIA):** Mark commercial posts and NeoLife-linked promotions clearly (`Reklam` + `Oberoende NeoLife-återförsäljare`). Never mix non-NeoLife commercial products, competing business opportunities, or political/religious organizations onto LevNytt (Rulebook Sec. B §12–§14).
+- **Evidence separation:** Manufacturer documentation (Swedish `label.pdf` & `Snabba fakta`) is primary for product specifications; independent authorities (Livsmedelsverket, EFSA, Kemikalieinspektionen, Konsumentverket, peer-reviewed studies) remain the foundation of consumer education.
+- **Claims, testimonials & opportunity:** No medical/disease claims, no before/after photos, no unverified customer quotes without written consent (Rulebook Sec. B §9–§10), and no income promises or recruitment-only framing (Sec. B §11, §24–§25, Sec. C §5; always include NeoLife's non-guarantee disclaimer when explaining the compensation plan).
+- **Official asset rights (A/B/C/D):** Follow `docs/databank/NEOLIFE-OFFICIAL-RESOURCE-REGISTRY.md`. Never edit, crop, subtitle, or stamp LevNytt logos onto official NeoLife files without written permission (`kundservice@se.neolife.com`), and never publish Class C internal distributor materials.

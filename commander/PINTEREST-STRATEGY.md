@@ -36,6 +36,12 @@ Pin points at a LevNytt-owned page; the site is the conversion asset.
 - Destination, image, product code/name must agree (deterministic validation).
 - No invented product facts, benefits or health claims; Swedish; factual.
 - No verbatim NeoLife marketing copy.
+- **NeoLife official media & compliance rules** (see `docs/NEOLIFE-COMPLIANCE-AND-UTILIZATION-GUIDE.md` & `docs/databank/NEOLIFE-OFFICIAL-RESOURCE-REGISTRY.md`):
+  - Approved **Class A** official product images (`product-images-facebook.zip` / `product-images-instagram.zip`) may be used **unmodified**; never edit, crop with text additions, or overlay LevNytt's LV Mark onto official NeoLife assets without written approval from `kundservice@se.neolife.com`.
+  - Never use standalone NeoLife/Nutriance/Golden logos without written permission (Class D) and never publish Class C internal distributor assets (Applause, incentives, distributor-only decks/webinars).
+  - Every commercial Pin/social post promoting NeoLife products or membership must clearly state `Reklam` and identify the sender as `Oberoende NeoLife-återförsäljare` (Marknadsföringslagen, Konsumentverket, Rulebook Sec. B §7).
+  - Strictly forbidden on all social channels: disease treatment/prevention claims, before/after photos, job-offer framing, income guarantees, or posting own sponsor links in comments on NeoLife's official social pages.
+  - Golden Home Care promotional Pins/posts must respect CLP Art. 48 hazard transparency and verified Swedish dilution ratios (`Super10/label.pdf`, `LDC/label.pdf`).
 - Deduplicate by (destination_url, image, title) in the LevNytt publication
   ledger so a scheduled cycle never republishes the same Pin.
 - A second Pin for the same destination is allowed only when it is a genuinely

@@ -147,3 +147,15 @@
 2. **`content/products/prices.json` — SYNKATTU (P1):** Kaikki 58 tuotetta (ml. uusi Creatine `870`) + 3 Stående order -pakettia + rekisteröinti- ja rahtihinnat synkattu virallisesta 09.2026-hinnastosta.
 3. **`/finns-det-billigare-alternativ` — TARKENNETTU (P2):** Lisätty rahtiero (`60 kr` vs. `125 kr` vs. `0 kr` Stående order / ≥ 250 PV), ~25 % pakettisäästö ja `/go/neolife`-linkki.
 4. **`_redirects` — LISÄTTY (P2):** `/spara-pengar` → `/finns-det-billigare-alternativ` (301) ja `/affarsmojlighet` → `/neolife-affarsmojlighet` (301).
+
+---
+
+## 7. Virallinen materiaalipankki, tuotetiketit & käyttöoikeusrekisteri (Varmennettu 26.12.2026)
+
+- **MyOffice Resource Library (`https://myoffice.neolife.com/resources/resourcelist`, `Country = Sweden`):** kartoitettu kokonaisuudessaan (`17` kategoriaa, `227` riviä), ml. `51` ruotsinkielistä `Snabba fakta` -tuotekorttia, `23` `News You Can Use` -tiedekirjettä, `20` `Lifestyle Magazine` -numeroa, `41` videota, `21` tuotebroschyyria (`produktblad` vs. `produktblad till kund`), viralliset `Produktbilder Facebook` / `Instagram` -kuvapaketit, `Produktkatalog` (päivitetty `23.12.2026`), `Regelboken` (`1263/SE 06-2023`), `Sammanfattning Internet` (`11-2021`) sekä uusi **Ecocert COSMOS Version 4 -sertifikaatti** (`N° 173386/12/202612080856`, myönnetty `8.12.2026`, **voimassa `31.3.2028` asti**, kattaa kaikki `9` Nutriance Certified Organic -tuotetta).
+- **Viralliset ruotsalaiset tuote-etiketit (`se.neolifeshop.com` → `static.neolife.com/.../label.pdf`):** varmennettu **`52 / 52` HTTP 200** (`46` `/market/se/` + `6` `/market/gb/` EU Nutriance Organic -etikettiä, joissa ruotsinkielinen tuotenimi ja täydellinen EU INCI). Kattaa kaikki ravintolisät, painonhallintatuotteet, Golden-puhdistusaineiden laimennukset/CLP-varoitukset/UFI-koodit (`Super 10` `UFI: CCSJ-43DN-X00F-1WVQ`, `LDC` `UFI: C5DS-W16Q-W00A-K0SA`, `G1` Varning H315/H319, `Soft` EUH208 — *Softin PDF-revisio tarkistettava fyysisestä pullosta Lilial-maininnan vuoksi*) sekä `14 / 15` Nutriance-tuotteen INCI-listat (*Insta-Lift Eye Gel* -putkiloetiketti ei sisällä ulkopakkauksen INCI-listaa; Nutriance-shampoot ja suihkugeeli sisältävät SLES-tensidiä).
+- **Puuttuvat asiakirjat (ei MyOfficessa eikä `se.neolifeshop.com`:ssa):** Golden-tuotteiden **käyttöturvallisuustiedotteet (`Säkerhetsdatablad` / SDS)** sekä virallinen **brändi-/logopaketti** → pyydettävä osoitteesta `kundservice@se.neolife.com`.
+- **Kanoniset ohjaus- ja rekisteritiedostot (Agy & Codex):**
+  - Täydellinen `A/B/C/D`-materiaalirekisteri: `docs/databank/NEOLIFE-OFFICIAL-RESOURCE-REGISTRY.md`
+  - Koneluettava rekisteri: `research/product-db/neolife-official-resource-registry.json`
+  - Käyttöoikeus-, lakisääteisyys-, NotebookLM- ja kaupallinen hyödyntämisopas: `docs/NEOLIFE-COMPLIANCE-AND-UTILIZATION-GUIDE.md`
