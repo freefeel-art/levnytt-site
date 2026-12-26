@@ -83,5 +83,18 @@
   "entity_version": 1,
   "official_resources": {
     "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/KalMagPlusVitaminD/label.pdf"
+  },
+  "verified_label_facts": {
+    "customer_price_sek": 248,
+    "pricelist_source": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026)",
+    "label_pdf_url": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/KalMagPlusVitaminD/label.pdf",
+    "label_revision": "R0424.CCA.05",
+    "verified_at": "2026-12-26",
+    "verification_status": "verified_against_se_label_and_pricelist",
+    "packaging_sv": "180 tabletter (126 g)",
+    "dosage_sv": "3 tabletter dagligen",
+    "key_nutrients": {
+      "Per 3 tabletter": "Kalcium 450 mg (56 % NRV), Magnesium 225 mg (60 % NRV), Vitamin D3 5 µg (100 % NRV)"
+    }
   }
 }

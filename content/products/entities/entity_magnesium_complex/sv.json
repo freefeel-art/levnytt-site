@@ -29,7 +29,7 @@
     }
   ],
   "usage": {
-    "dosage": "1-2 tabletter dagligen",
+    "dosage": "2 tabletter dagligen",
     "method": "i samband med måltid",
     "timing": "kväll (främjar avslappning)",
     "duration": "30-60 dagar (60 tabletter)"
@@ -77,5 +77,18 @@
   "official_resources": {
     "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/MagnesiumComplex/label.pdf",
     "customer_flyer_pdf": "https://neolifemedia.com/ne/market/se/productinformation/flyersbrochures/magnesium-complex-customer-08-2019-se.pdf"
+  },
+  "verified_label_facts": {
+    "customer_price_sek": 233,
+    "pricelist_source": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026)",
+    "label_pdf_url": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/MagnesiumComplex/label.pdf",
+    "label_revision": "R0524.CCA.07",
+    "verified_at": "2026-12-26",
+    "verification_status": "verified_against_se_label_and_pricelist",
+    "packaging_sv": "60 tabletter (46 g)",
+    "dosage_sv": "2 tabletter dagligen",
+    "key_nutrients": {
+      "Per 2 tabletter": "Magnesium 300 mg (80 % NRV) från magnesiumbisglycinat, magnesiumhydroxid och magnesiumsalter av citronsyra; rödbeta 20 mg, grönkål 20 mg, korsblommig blandning (rädisa, grönkål, broccoli) 10 mg"
+    }
   }
 }

@@ -30,7 +30,7 @@
     }
   ],
   "usage": {
-    "dosage": "1-2 kapslar dagligen",
+    "dosage": "1 kapsel dagligen vid måltid",
     "method": "i samband med måltid (innehåller fett för absorption)",
     "timing": "valfri tid",
     "duration": "50-100 dagar (100 kapslar)"
@@ -76,5 +76,19 @@
   "entity_version": 1,
   "official_resources": {
     "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/WheatGermOil/label.pdf"
+  },
+  "verified_label_facts": {
+    "customer_price_sek": 399,
+    "pricelist_source": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026)",
+    "label_pdf_url": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/WheatGermOil/label.pdf",
+    "label_revision": "R1124.CCL.03",
+    "verified_at": "2026-12-26",
+    "verification_status": "verified_against_se_label_and_pricelist",
+    "packaging_sv": "100 kapslar (110 g)",
+    "dosage_sv": "1 kapsel dagligen vid måltid",
+    "key_nutrients": {
+      "Vetegroddsolja": "683 mg",
+      "Vitamin E": "10 mg α-TE (83 % DRI)"
+    }
   }
 }

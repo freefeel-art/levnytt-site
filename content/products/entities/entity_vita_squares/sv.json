@@ -28,7 +28,7 @@
     }
   ],
   "usage": {
-    "dosage": "Enligt anvisning på förpackningen (åldersanpassat)",
+    "dosage": "3 tuggtabletter dagligen",
     "method": "tuggas",
     "timing": "valfri tid",
     "duration": "180 tuggtabletter",
@@ -70,5 +70,18 @@
   "entity_version": 1,
   "official_resources": {
     "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/VitaSquares/label.pdf"
+  },
+  "verified_label_facts": {
+    "customer_price_sek": 366,
+    "pricelist_source": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026)",
+    "label_pdf_url": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/VitaSquares/label.pdf",
+    "label_revision": "R1023.CCL.03",
+    "verified_at": "2026-12-26",
+    "verification_status": "verified_against_se_label_and_pricelist",
+    "packaging_sv": "180 tuggtabletter",
+    "dosage_sv": "3 tuggtabletter dagligen",
+    "key_nutrients": {
+      "Per 3 tabletter": "400 µg A, 5 µg D3, 6 mg E, 45 mg C, B-vitaminer, folsyra 75 µg, kolin, zink, järn + Tre-en-en"
+    }
   }
 }

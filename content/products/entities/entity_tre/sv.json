@@ -18,7 +18,7 @@
   "short_description": "Växtbaserad dryck på 750 ml — från NeoLifes växtsortiment.",
   "summary": "NeoLife Tre är en växtbaserad dryck på 750 ml från NeoLifes sortiment. En flytande produkt för den som vill ha ett växtbaserat komplement.",
   "usage": {
-    "dosage": "Enligt anvisning på förpackningen",
+    "dosage": "30 ml, 1–2 gånger dagligen (serveras kyld)",
     "method": "drickes",
     "timing": "valfri tid"
   },
@@ -41,5 +41,19 @@
   "entity_version": 1,
   "official_resources": {
     "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/Tre/label.pdf"
+  },
+  "verified_label_facts": {
+    "customer_price_sek": 506,
+    "pricelist_source": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026)",
+    "label_pdf_url": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/Tre/label.pdf",
+    "label_revision": "R0224.BCS.05",
+    "verified_at": "2026-12-26",
+    "verification_status": "verified_against_se_label_and_pricelist",
+    "packaging_sv": "750 ml",
+    "dosage_sv": "30 ml, 1–2 gånger dagligen (serveras kyld)",
+    "key_nutrients": {
+      "Per 30 / 60 ml": "Tre fruktblandning 3 / 6 g, bärblandning 3 / 6 g, punikalagin 26 / 52 mg, EGCG 3,9 / 7,8 mg, alfa-liponsyra 20 / 40 mg, resveratrol 500 / 1 000 µg"
+    },
+    "warnings_sv": "Bör inte intas av gravida, ammande eller barn under 18 år. Bör inte intas på fastande mage eller samma dag som andra grönt te-produkter. Konsumera inte 800 mg eller mer EGCG per dag."
   }
 }

@@ -33,7 +33,7 @@
     }
   ],
   "usage": {
-    "dosage": "1 tablett dagligen (10-20 mcg enligt Livsmedelsverket)",
+    "dosage": "1 tablett dagligen",
     "method": "sväljes hel",
     "timing": "i samband med måltid (fett förbättrar absorption)",
     "duration": "120 dagar (120 tabletter)",
@@ -82,5 +82,18 @@
     "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/VeganD/label.pdf",
     "customer_flyer_pdf": "https://neolifemedia.com/ne/market/se/productinformation/flyersbrochures/vegan-d-cust-01-2021-se.pdf",
     "official_video": "https://youtu.be/cwHyGwzsJko"
+  },
+  "verified_label_facts": {
+    "customer_price_sek": 216,
+    "pricelist_source": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026)",
+    "label_pdf_url": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/VeganD/label.pdf",
+    "label_revision": "R0224.CCA.01",
+    "verified_at": "2026-12-26",
+    "verification_status": "verified_against_se_label_and_pricelist",
+    "packaging_sv": "120 tabletter (24 g)",
+    "dosage_sv": "1 tablett dagligen",
+    "key_nutrients": {
+      "Per 1 tablett": "Vitamin D 10 µg (200 % DRI) — vegansk D3 (lavextrakt Cladonia rangiferina) och D2 (svampextrakt Agaricus bisporus / ergokalciferol)"
+    }
   }
 }

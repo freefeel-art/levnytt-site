@@ -55,7 +55,7 @@
     }
   ],
   "usage": {
-    "dosage": "3 kapslar dagligen",
+    "dosage": "3 kapslar dagligen vid måltid",
     "method": "i samband med måltid",
     "timing": "valfri tid",
     "duration": "30 dagar (90 kapslar)",
@@ -117,5 +117,19 @@
   "entity_version": 1,
   "official_resources": {
     "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/SalmonOilPlus/label.pdf"
+  },
+  "verified_label_facts": {
+    "customer_price_sek": 434,
+    "pricelist_source": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026)",
+    "label_pdf_url": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/SalmonOilPlus/label.pdf",
+    "label_revision": "R0826.CCL.02",
+    "verified_at": "2026-12-26",
+    "verification_status": "verified_against_se_label_and_pricelist",
+    "packaging_sv": "90 kapslar",
+    "dosage_sv": "3 kapslar dagligen vid måltid",
+    "key_nutrients": {
+      "Per 3 kapslar": "Omega-3 totalt 1 069 mg: EPA 460 mg, DHA 480 mg, DPA 50 mg, övriga 5 omega-3-fettsyror 80 mg"
+    },
+    "warnings_sv": "Ej rekommenderat för personer vars blodkoagulation av någon anledning är nedsatt."
   }
 }

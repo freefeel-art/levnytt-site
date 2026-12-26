@@ -36,7 +36,7 @@
     }
   ],
   "usage": {
-    "dosage": "1-2 tabletter dagligen",
+    "dosage": "1 tablett dagligen",
     "method": "i samband med måltid",
     "timing": "valfri tid",
     "duration": "30-60 dagar (60 tabletter)"
@@ -76,5 +76,18 @@
   "entity_version": 1,
   "official_resources": {
     "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/CruciferousPlus/label.pdf"
+  },
+  "verified_label_facts": {
+    "customer_price_sek": 310,
+    "pricelist_source": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026)",
+    "label_pdf_url": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/CruciferousPlus/label.pdf",
+    "label_revision": "R0724.CCA.05",
+    "verified_at": "2026-12-26",
+    "verification_status": "verified_against_se_label_and_pricelist",
+    "packaging_sv": "60 tabletter",
+    "dosage_sv": "1 tablett dagligen",
+    "key_nutrients": {
+      "Per 1 tablett": "Vitamin E 3 mg (25 % DRI) samt extrakt från korsblommiga växter (broccoli, grönkål, rädisa, senap, vattenkrasse), sojaextrakt, apelsinoljepulver och lakritsextrakt"
+    }
   }
 }

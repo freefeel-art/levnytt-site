@@ -64,7 +64,7 @@
     }
   ],
   "usage": {
-    "dosage": "Enligt anvisning på förpackningen",
+    "dosage": "1–3 kapslar dagligen vid måltid",
     "method": "i samband med måltid",
     "timing": "valfri tid",
     "duration": "120 kapslar per förpackning"
@@ -113,5 +113,18 @@
   "entity_version": 1,
   "official_resources": {
     "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/TreEnEn/label.pdf"
+  },
+  "verified_label_facts": {
+    "customer_price_sek": 562,
+    "pricelist_source": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026)",
+    "label_pdf_url": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/TreEnEn/label.pdf",
+    "label_revision": "R1023.CCL.08",
+    "verified_at": "2026-12-26",
+    "verification_status": "verified_against_se_label_and_pricelist",
+    "packaging_sv": "120 kapslar",
+    "dosage_sv": "1–3 kapslar dagligen vid måltid",
+    "key_nutrients": {
+      "Per 1 / 3 kapslar": "Riskliolja (31,04 %), sojabönolja (23,32 %), vetegroddsolja (15,52 %); totalt fett 0,676 / 2,028 g, linolsyra 0,216 / 0,648 g"
+    }
   }
 }

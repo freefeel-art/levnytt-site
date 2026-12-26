@@ -35,7 +35,7 @@
     }
   ],
   "usage": {
-    "dosage": "1-2 tabletter dagligen",
+    "dosage": "2 tabletter dagligen",
     "method": "i samband med måltid",
     "timing": "valfri tid",
     "duration": "30-60 dagar (60 tabletter)"
@@ -80,5 +80,20 @@
   "entity_version": 1,
   "official_resources": {
     "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/GarlicAllium/label.pdf"
+  },
+  "verified_label_facts": {
+    "customer_price_sek": 242,
+    "pricelist_source": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026)",
+    "label_pdf_url": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/GarlicAllium/label.pdf",
+    "label_revision": "R1023.XCP.02",
+    "verified_at": "2026-12-26",
+    "verification_status": "verified_against_se_label_and_pricelist",
+    "packaging_sv": "60 tabletter (25 g)",
+    "dosage_sv": "2 tabletter dagligen",
+    "key_nutrients": {
+      "Vitlök": "motsvarar 1 800 mg/dagsdos",
+      "Lök": "motsvarar 900 mg/dagsdos",
+      "Allicin": "2,1 mg/tablett (4,2 mg/dagsdos)"
+    }
   }
 }

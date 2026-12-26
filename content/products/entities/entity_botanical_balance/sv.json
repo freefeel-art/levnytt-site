@@ -37,7 +37,7 @@
     }
   ],
   "usage": {
-    "dosage": "Enligt anvisning på förpackningen",
+    "dosage": "4 tabletter dagligen (2 tabletter 2 ggr/dag före de två största måltiderna)",
     "method": "i samband med måltid",
     "timing": "valfri tid",
     "duration": "120 tabletter per förpackning"
@@ -81,5 +81,18 @@
   "entity_version": 1,
   "official_resources": {
     "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/BotanicalBalance/label.pdf"
+  },
+  "verified_label_facts": {
+    "customer_price_sek": 711,
+    "pricelist_source": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026)",
+    "label_pdf_url": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/BotanicalBalance/label.pdf",
+    "label_revision": "R1024.CCA.05",
+    "verified_at": "2026-12-26",
+    "verification_status": "verified_against_se_label_and_pricelist",
+    "packaging_sv": "120 tabletter",
+    "dosage_sv": "4 tabletter dagligen (2 tabletter 2 ggr/dag före de två största måltiderna)",
+    "key_nutrients": {
+      "Per 4 tabletter": "Krom 40 µg (100 % DRI), kanelextrakt (Cinnamomum cassia) 1 000 mg, kurkumin 200 mg, gurkmejaextrakt 200 mg, alfa-liponsyra 50 mg"
+    }
   }
 }

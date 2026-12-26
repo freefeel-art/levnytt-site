@@ -30,7 +30,7 @@
     }
   ],
   "usage": {
-    "dosage": "1-2 kapslar dagligen",
+    "dosage": "2 kapslar dagligen",
     "method": "i samband med måltid som innehåller fett",
     "timing": "valfri tid",
     "duration": "30-60 dagar (60 kapslar)",
@@ -77,5 +77,18 @@
   "official_resources": {
     "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/CoQ10/label.pdf",
     "official_video": "https://www.neolifemedia.com/ne/market/se/video/product/coq10-se.mp4"
+  },
+  "verified_label_facts": {
+    "customer_price_sek": 604,
+    "pricelist_source": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026)",
+    "label_pdf_url": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/CoQ10/label.pdf",
+    "label_revision": "R0424.CCA.01",
+    "verified_at": "2026-12-26",
+    "verification_status": "verified_against_se_label_and_pricelist",
+    "packaging_sv": "60 kapslar",
+    "dosage_sv": "2 kapslar dagligen",
+    "key_nutrients": {
+      "Per 2 kapslar": "Koenzym Q10 (ubikinon) 100 mg, riskliolja 506 mg, fytosterolkoncentrat 100 mg, L-cystein 50 mg, druvskalsextrakt (30 % polyfenoler) 40 mg, druvskalsextrakt (10 % resveratrol) 10 mg"
+    }
   }
 }

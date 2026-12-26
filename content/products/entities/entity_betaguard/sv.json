@@ -37,7 +37,7 @@
     }
   ],
   "usage": {
-    "dosage": "1-2 tabletter dagligen",
+    "dosage": "3 tabletter dagligen",
     "method": "i samband med måltid",
     "timing": "valfri tid",
     "duration": "45-90 dagar (90 tabletter)"
@@ -79,5 +79,18 @@
   "entity_version": 1,
   "official_resources": {
     "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/BetaGuard/label.pdf"
+  },
+  "verified_label_facts": {
+    "customer_price_sek": 365,
+    "pricelist_source": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026)",
+    "label_pdf_url": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/BetaGuard/label.pdf",
+    "label_revision": "R0524.CCA.06",
+    "verified_at": "2026-12-26",
+    "verification_status": "verified_against_se_label_and_pricelist",
+    "packaging_sv": "90 tabletter (79 g)",
+    "dosage_sv": "3 tabletter dagligen",
+    "key_nutrients": {
+      "Per 3 tabletter": "Totala karotenoider 5,4 mg, Vitamin C 60 mg (75 %), Vitamin E 12 mg (100 %), B6 1,41 mg (100 %), Magnesium 100 mg (27 %), Zink 10 mg (100 %), Selen 55 µg (100 %), Krom 40 µg (100 %), Jod 60 µg (40 %)"
+    }
   }
 }

@@ -66,7 +66,7 @@
   ],
   "label_code": "R0424.CCA.03",
   "usage": {
-    "dosage": "4 tabletter dagligen (den rekommenderade dagliga dosen får inte överskridas)",
+    "dosage": "4 tabletter dagligen med ett glas vatten före måltid",
     "method": "tas med ett glas vatten",
     "timing": "dagligen med vatten",
     "duration": "30 dagar (120 tabletter, nettovikt 95,6 g)"
@@ -101,5 +101,18 @@
   "entity_version": 1,
   "official_resources": {
     "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/FibreTablets/label.pdf"
+  },
+  "verified_label_facts": {
+    "customer_price_sek": 251,
+    "pricelist_source": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026)",
+    "label_pdf_url": "https://s3.us-west-1.amazonaws.com/static.neolife.com/market/se/product/FibreTablets/label.pdf",
+    "label_revision": "R0424.CCA.03",
+    "verified_at": "2026-12-26",
+    "verification_status": "verified_against_se_label_and_pricelist",
+    "packaging_sv": "120 tabletter (95,6 g)",
+    "dosage_sv": "4 tabletter dagligen med ett glas vatten före måltid",
+    "key_nutrients": {
+      "Per 4 tabletter": "Risklifiber 1 156,4 mg, havrefiber 399,2 mg, gummi arabicum 244,8 mg, sojafiber 112,8 mg, äppelpektin 91,2 mg, kornmjöl 53,2 mg, apelsinfiber 38,4 mg"
+    }
   }
 }

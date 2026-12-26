@@ -44,7 +44,7 @@
     }
   ],
   "usage": {
-    "dosage": "1 sticka dagligen",
+    "dosage": "1 sticka (5,2 g) blandas i 240 ml vatten; drick omedelbart",
     "method": "blandas i vatten",
     "timing": "dag tid (undvik kväll)",
     "duration": "30 dagar (30 stickor)",
@@ -86,5 +86,19 @@
   "official_resources": {
     "label_pdf": "https://s3.dualstack.us-west-1.amazonaws.com/static.neolife.com/market/se/product/Elevate/label.pdf",
     "customer_flyer_pdf": "https://neolifemedia.com/ne/market/se/productinformation/flyersbrochures/elevate-flyer-se.pdf"
+  },
+  "verified_label_facts": {
+    "customer_price_sek": 661,
+    "pricelist_source": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026)",
+    "label_pdf_url": "https://s3.dualstack.us-west-1.amazonaws.com/static.neolife.com/market/se/product/Elevate/label.pdf",
+    "label_revision": "R0725.CBO.01",
+    "verified_at": "2026-12-26",
+    "verification_status": "verified_against_se_label_and_pricelist",
+    "packaging_sv": "30 stickor à 5,2 g (156 g)",
+    "dosage_sv": "1 sticka (5,2 g) blandas i 240 ml vatten; drick omedelbart",
+    "key_nutrients": {
+      "Per 1 sticka": "Koffein (från grönt te) 120 mg, L-theanin 100 mg, cikoriainulin 1 045 mg, L-taurin 215 mg, kolin 200 mg, Vitamin C 230 mg (287 % NRV), Vitamin D 10 µg (200 % NRV), B6 1,6 mg (114 %), folsyra 240 µg (120 %)"
+    },
+    "warnings_sv": "Innehåller koffein (120 mg per portion). Rekommenderas inte för barn, gravida eller ammande."
   }
 }

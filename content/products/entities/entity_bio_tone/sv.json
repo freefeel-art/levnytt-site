@@ -18,7 +18,7 @@
   "short_description": "Matsmältningsenzympreparat — 120 tabletter. Inte aktivt marknadsförd.",
   "summary": "NeoLife Bio-Tone är ett matsmältningsenzympreparat. Produkten finns i prislistan men är inte aktivt marknadsförd av LevNytt.",
   "usage": {
-    "dosage": "Enligt anvisning på förpackningen",
+    "dosage": "4 tabletter på kvällen vid sänggående",
     "method": "i samband med måltid",
     "timing": "före eller under måltid"
   },
@@ -42,5 +42,18 @@
   "official_resources": {
     "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/BioTone/label.pdf",
     "customer_flyer_pdf": "https://neolifemedia.com/ne/market/se/productinformation/flyersbrochures/bio-tone-cust-02-2020-se.pdf"
+  },
+  "verified_label_facts": {
+    "customer_price_sek": 543,
+    "pricelist_source": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026)",
+    "label_pdf_url": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/BioTone/label.pdf",
+    "label_revision": "R0524.CCA.01",
+    "verified_at": "2026-12-26",
+    "verification_status": "verified_against_se_label_and_pricelist",
+    "packaging_sv": "120 tabletter (89 g)",
+    "dosage_sv": "4 tabletter på kvällen vid sänggående",
+    "key_nutrients": {
+      "Per 4 tabletter": "L-arginin 744 mg, L-ornitin 345 mg, L-tyrosin 300 mg, inositol 140 mg, kolin 58 mg"
+    }
   }
 }

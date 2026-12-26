@@ -38,7 +38,7 @@
     }
   ],
   "usage": {
-    "dosage": "Enligt anvisning på förpackningen",
+    "dosage": "1 tablett dagligen",
     "method": "sväljes hel",
     "timing": "valfri tid",
     "duration": "90 tabletter per förpackning",
@@ -85,5 +85,18 @@
   "official_resources": {
     "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/RespX/label.pdf",
     "official_video": "https://www.neolifemedia.com/ne/market/se/video/product/resp-x-se.mp4"
+  },
+  "verified_label_facts": {
+    "customer_price_sek": 271,
+    "pricelist_source": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026)",
+    "label_pdf_url": "https://s3.us-west-1.amazonaws.com/static.neolife.com/market/se/product/RespX/label.pdf",
+    "label_revision": "R0624.CCA.01",
+    "verified_at": "2026-12-26",
+    "verification_status": "verified_against_se_label_and_pricelist",
+    "packaging_sv": "90 tabletter (74 g)",
+    "dosage_sv": "1 tablett dagligen",
+    "key_nutrients": {
+      "Per 1 tablett": "Pepparrot 200 mg, timjan 100 mg, bockhornsklöver 100 mg, blålusern 50 mg, spansk peppar 30 mg, isop 30 mg, bipollen 30 mg, rödalm 10 mg, yerba santa 10 mg, melass 10 mg"
+    }
   }
 }

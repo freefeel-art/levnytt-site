@@ -24,7 +24,7 @@
     }
   ],
   "usage": {
-    "dosage": "Enligt anvisning på förpackningen",
+    "dosage": "50–100 ml dagligen (förvaras i kylskåp efter öppnande)",
     "method": "drickes",
     "timing": "valfri tid"
   },
@@ -47,5 +47,18 @@
   "entity_version": 1,
   "official_resources": {
     "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/AloeVeraPlus/label.pdf"
+  },
+  "verified_label_facts": {
+    "customer_price_sek": 231,
+    "pricelist_source": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026)",
+    "label_pdf_url": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/AloeVeraPlus/label.pdf",
+    "label_revision": "R1223.BFL.14",
+    "verified_at": "2026-12-26",
+    "verification_status": "verified_against_se_label_and_pricelist",
+    "packaging_sv": "1 l",
+    "dosage_sv": "50–100 ml dagligen (förvaras i kylskåp efter öppnande)",
+    "key_nutrients": {
+      "Per 100 ml": "117 kJ (28 kcal), kolhydrat 6,8 g (varav sockerarter 6,5 g)"
+    }
   }
 }

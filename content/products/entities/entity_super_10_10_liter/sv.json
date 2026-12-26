@@ -35,5 +35,11 @@
     ],
     "ufi": "CCSJ-43DN-X00F-1WVQ",
     "phosphate_free": false
+  },
+  "verified_label_facts": {
+    "customer_price_sek": 2053,
+    "pricelist_source": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026)",
+    "verified_at": "2026-12-26",
+    "verification_status": "verified_against_pricelist_only"
   }
 }

@@ -53,5 +53,11 @@
   ],
   "last_verified": "2026-12-26",
   "entity_version": 1,
-  "compliance_hold": "Class D: officiell svensk label.pdf anger butylphenyl methylpropional (Lilial) som är förbjudet i EU kosmetika/begränsat; pausad från aktiv marknadsföring tills etikettstatus klargjorts."
+  "compliance_hold": "Class D: officiell svensk label.pdf anger butylphenyl methylpropional (Lilial) som är förbjudet i EU kosmetika/begränsat; pausad från aktiv marknadsföring tills etikettstatus klargjorts.",
+  "verified_label_facts": {
+    "customer_price_sek": 263,
+    "pricelist_source": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026)",
+    "verified_at": "2026-12-26",
+    "verification_status": "verified_against_pricelist_only"
+  }
 }

@@ -36,5 +36,11 @@
     ],
     "ufi": "C5DS-W16Q-W00A-K0SA",
     "phosphate_free": true
+  },
+  "verified_label_facts": {
+    "customer_price_sek": 1124,
+    "pricelist_source": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026)",
+    "verified_at": "2026-12-26",
+    "verification_status": "verified_against_pricelist_only"
   }
 }

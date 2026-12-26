@@ -23,9 +23,24 @@
     "verified_at": "2026-09-24T17:08:20.924292+00:00"
   },
   "summary": "Produktfakta behöver kompletteras från verifierade officiella källor.",
-  "usage": {},
+  "usage": {
+    "dosage": "1 påse (42 g) blandas med 240 ml lättmjölk eller vatten"
+  },
   "official_resources": {
     "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/NeoLifeShake/label.pdf",
     "sample_card_pdf": "https://neolifemedia.com/ne/market/se/salestools/nutritionals/neolifeshake-sample-card-a5-se.pdf"
+  },
+  "verified_label_facts": {
+    "customer_price_sek": 776,
+    "pricelist_source": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026)",
+    "label_pdf_url": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/NeoLifeShake/label.pdf",
+    "label_revision": "R0524.XCP.03",
+    "verified_at": "2026-12-26",
+    "verification_status": "verified_against_se_label_and_pricelist",
+    "packaging_sv": "15 påsar à 42 g",
+    "dosage_sv": "1 påse (42 g) blandas med 240 ml lättmjölk eller vatten",
+    "key_nutrients": {
+      "Per portion med 240 ml lättmjölk": "237 kcal, kostfiber 5,07 g, komplett protein (soja/mjölk), 25 vitaminer och mineraler"
+    }
   }
 }

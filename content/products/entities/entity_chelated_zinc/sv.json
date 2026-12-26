@@ -72,5 +72,18 @@
   "official_resources": {
     "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/ChelatedZink/label.pdf",
     "customer_flyer_pdf": "https://neolifemedia.com/ne/market/se/productinformation/flyersbrochures/chelated-zink-cust-se.pdf"
+  },
+  "verified_label_facts": {
+    "customer_price_sek": 219,
+    "pricelist_source": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026)",
+    "label_pdf_url": "https://s3.us-west-1.amazonaws.com/static.neolife.com/market/se/product/ChelatedZink/label.pdf",
+    "label_revision": "R0520.CCA.06",
+    "verified_at": "2026-12-26",
+    "verification_status": "verified_against_se_label_and_pricelist",
+    "packaging_sv": "90 tabletter (65,5 g)",
+    "dosage_sv": "1 tablett dagligen",
+    "key_nutrients": {
+      "Per 1 tablett": "Zink 15 mg (150 % DRI) kelaterat med glycin (zinkbisglycinat) och metionin (zinkmono-L-metioninsulfat)"
+    }
   }
 }

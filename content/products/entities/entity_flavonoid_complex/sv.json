@@ -38,7 +38,7 @@
     }
   ],
   "usage": {
-    "dosage": "1-2 tabletter dagligen",
+    "dosage": "2 tabletter dagligen",
     "method": "i samband med måltid",
     "timing": "valfri tid",
     "duration": "30-60 dagar (60 tabletter)"
@@ -83,5 +83,19 @@
   "entity_version": 1,
   "official_resources": {
     "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/Flavonoid/label.pdf"
+  },
+  "verified_label_facts": {
+    "customer_price_sek": 293,
+    "pricelist_source": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026)",
+    "label_pdf_url": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/Flavonoid/label.pdf",
+    "label_revision": "R0124.CCA.01",
+    "verified_at": "2026-12-26",
+    "verification_status": "verified_against_se_label_and_pricelist",
+    "packaging_sv": "60 tabletter (45 g)",
+    "dosage_sv": "2 tabletter dagligen",
+    "key_nutrients": {
+      "Per 2 tabletter": "Vitamin C 60 mg (75 % NRV), grönt te-extrakt 80 mg (varav 2,8 mg EGCG), koffein 3,2 mg"
+    },
+    "warnings_sv": "Bör inte intas på fastande mage. Konsumera inte 800 mg eller mer (-)-epigallokatekin-3-gallat (EGCG) per dag. Innehåller koffein (3,2 mg per dagsdos)."
   }
 }

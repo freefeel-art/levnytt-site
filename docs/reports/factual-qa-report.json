@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-26T19:44:17+00:00",
+  "report_type": "CONTENT_AND_FACTUAL_QA_SEPARATE_FROM_TECHNICAL_VALIDATION",
+  "sources_of_truth": {
+    "product_labels": "Official Swedish label.pdf files (51 verified Class A/B) synced into content/products/entities/*/sv.json",
+    "customer_pricelist": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026) synced into content/products/prices.json",
+    "science_and_sab": "Primary PubMed PMIDs (8147336, 9062542, 9477390, 7867970, 8129302, 21307302), FASEB 2008 22:1094.2, and official NeoLife SAB / university records"
+  },
+  "entity_verification_coverage": {
+    "total_entities": 70,
+    "verified_against_se_label_and_pricelist": 53,
+    "verified_against_pricelist_only": 15,
+    "unverified_or_bundle": 2
+  },
+  "page_verification_coverage": {
+    "total_public_html_scanned_for_critical_rules": 191,
+    "product_and_science_pages_fact_checked_against_ssot": 32,
+    "remaining_general_articles_pending_gradual_primary_study_review": 150
+  },
+  "passed": true,
+  "failure_count": 0,
+  "failures": [],
+  "verified_pages": [
+    {
+      "file": "neolife-acidophilus-plus.html",
+      "tier": "verified_against_se_label_and_pricelist",
+      "code": 560
+    },
+    {
+      "file": "neolife-all-c.html",
+      "tier": "verified_against_se_label_and_pricelist",
+      "code": 552
+    },
+    {
+      "file": "neolife-betaguard.html",
+      "tier": "verified_against_se_label_and_pricelist",
+      "code": 789
+    },
+    {
+      "file": "neolife-botanical-balance.html",
+      "tier": "verified_against_se_label_and_pricelist",
+      "code": 800
+    },
+    {
+      "file": "neolife-carotenoid-complex.html",
+      "tier": "verified_against_se_label_and_pricelist",
+      "code": 566
+    },
+    {
+      "file": "neolife-chelated-zinc.html",
+      "tier": "verified_against_se_label_and_pricelist",
+      "code": 830
+    },
+    {
+      "file": "neolife-coq10.html",
+      "tier": "verified_against_se_label_and_pricelist",
+      "code": 930
+    },
+    {
+      "file": "neolife-cruciferous-plus.html",
+      "tier": "verified_against_se_label_and_pricelist",
+      "code": 892
+    },
+    {
+      "file": "neolife-elevate.html",
+      "tier": "verified_against_se_label_and_pricelist",
+      "code": 860
+    },
+    {
+      "file": "neolife-fibre-tablets/index.html",
+      "tier": "verified_against_se_label_and_pricelist",
+      "code": 850
+    },
+    {
+      "file": "neolife-flavonoid-complex.html",
+      "tier": "verified_against_se_label_and_pricelist",
+      "code": 790
+    },
+    {
+      "file": "neolife-formula-iv.html",
+      "tier": "verified_against_se_label_and_pricelist",
+      "code": 576
+    },
+    {
+      "file": "neolife-garlic-allium-complex.html",
+      "tier": "verified_against_se_label_and_pricelist",
+      "code": 555
+    },
+    {
+      "file": "neolife-kalmag-plus-d.html",
+      "tier": "verified_against_se_label_and_pricelist",
+      "code": 724
+    },
+    {
+      "file": "neolife-magnesium-complex.html",
+      "tier": "verified_against_se_label_and_pricelist",
+      "code": 805
+    },
+    {
+      "file": "neolife-omega-3-plus.html",
+      "tier": "verified_against_se_label_and_pricelist",
+      "code": 929
+    },
+    {
+      "file": "neolife-pro-vitality.html",
+      "tier": "verified_against_se_label_and_pricelist",
+      "code": 942
+    },
+    {
+      "file": "neolife-resp-x.html",
+      "tier": "verified_against_se_label_and_pricelist",
+      "code": 820
+    },
+    {
+      "file": "neolife-sustained-vitamin-c/index.html",
+      "tier": "verified_against_se_label_and_pricelist",
+      "code": 551
+    },
+    {
+      "file": "neolife-tre-en-en.html",
+      "tier": "verified_against_se_label_and_pricelist",
+      "code": 927
+    },
+    {
+      "file": "neolife-upbeet.html",
+      "tier": "verified_against_se_label_and_pricelist",
+      "code": 840
+    },
+    {
+      "file": "neolife-vegan-d.html",
+      "tier": "verified_against_se_label_and_pricelist",
+      "code": 865
+    },
+    {
+      "file": "neolife-vita-squares.html",
+      "tier": "verified_against_se_label_and_pricelist",
+      "code": 740
+    },
+    {
+      "file": "neolife-vitamin-e.html",
+      "tier": "verified_against_se_label_and_pricelist",
+      "code": 562
+    },
+    {
+      "file": "super-10.html",
+      "tier": "verified_against_se_label_and_pricelist",
+      "code": 16
+    },
+    {
+      "file": "golden-home-care.html",
+      "tier": "verified_against_se_label_and_pricelist",
+      "code": 21
+    },
+    {
+      "file": "personlig-vard.html",
+      "tier": "verified_against_se_label_and_pricelist",
+      "code": 362
+    },
+    {
+      "file": "neolife-viktkontroll.html",
+      "tier": "verified_against_se_label_and_pricelist",
+      "code": 915
+    },
+    {
+      "file": "neolife-shake-bar-tea.html",
+      "tier": "verified_against_se_label_and_pricelist",
+      "code": 915
+    },
+    {
+      "file": "neolife-vetenskap.html",
+      "tier": "verified_against_primary_pubmed_and_sab"
+    },
+    {
+      "file": "neolife-historia.html",
+      "tier": "verified_against_primary_pubmed_and_sab"
+    },
+    {
+      "file": "neolife-hallbarhet.html",
+      "tier": "verified_against_primary_pubmed_and_sab"
+    }
+  ]
+}

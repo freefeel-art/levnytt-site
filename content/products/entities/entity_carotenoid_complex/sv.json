@@ -60,7 +60,7 @@
     }
   ],
   "usage": {
-    "dosage": "1 kapsel dagligen",
+    "dosage": "1–3 kapslar dagligen",
     "method": "i samband med måltid",
     "timing": "valfri tid",
     "duration": "90 dagar (90 kapslar)"
@@ -117,5 +117,18 @@
   "entity_version": 1,
   "official_resources": {
     "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/CarotenoidComplex/label.pdf"
+  },
+  "verified_label_facts": {
+    "customer_price_sek": 758,
+    "pricelist_source": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026)",
+    "label_pdf_url": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/CarotenoidComplex/label.pdf",
+    "label_revision": "R0324.CCA.01",
+    "verified_at": "2026-12-26",
+    "verification_status": "verified_against_se_label_and_pricelist",
+    "packaging_sv": "90 kapslar",
+    "dosage_sv": "1–3 kapslar dagligen",
+    "key_nutrients": {
+      "Per 1 / 3 kapslar": "Vitamin E 6 / 18 mg (50 / 150 % NRV), β-karoten 1,5 / 4,5 mg, α-karoten 0,56 / 1,68 mg, lykopen 0,35 / 1,05 mg, lutein 0,14 / 0,42 mg"
+    }
   }
 }

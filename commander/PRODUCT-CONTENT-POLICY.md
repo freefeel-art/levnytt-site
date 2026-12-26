@@ -47,3 +47,19 @@ product's page never satisfies coverage for a different NeoLife product.
   - **Golden Home Care (CLP Reg 1272/2008 Art. 48 + Rulebook Sec. A §5d):** Always disclose label hazard warnings, signal word (*Varning*), H-phrases, dilution ratios, and UFI on product pages/ads (linking an SDS alone does not satisfy CLP Art. 48).
   - **Nutriance / Cosmetics (EU 1223/2009):** Verify INCI directly from official `label.pdf` (e.g. Nutriance shampoos/shower gel contain SLES — never claim sulfate-free); apply COSMOS Organic (`Certificate_COSMOS_2027.pdf`, valid until 2028-03-31) strictly to the 9 certified Nutriance Organic products.
 - **60-day update duty (Rulebook Sec. B §17):** Reflect NeoLife product, label, or catalog changes within 60 days of official notice.
+
+## Permanent Source-Grounded Factual QA Gate (Separate from Technical Validation)
+
+Technical validation (`scripts/validate-rebuild.py`, `scripts/audit-production-ui.py`, `scripts/audit-production-links.py`) checks HTML, CSS, metadata, JSON-LD syntax, and link contracts only. It **never** certifies factual accuracy. Every product or science release must also pass the separate Factual QA Gate:
+
+```bash
+python3 content/products/scripts/validate_product_references.py --factual-qa
+```
+
+Binding source-of-truth hierarchy and verification rules:
+1. **Official Swedish product labels (`label.pdf`)** are the primary SSOT for packaging, dosage, composition, INCI, and warnings — synced into `content/products/entities/<canonical_id>/sv.json` (`verified_label_facts`).
+2. **Official Swedish Customer Pricelist (`cust_pricelist-se.pdf`)** is the primary SSOT for all public prices (`content/products/prices.json`). Per Rulebook Sec. B §21, only recommended customer prices and public registration/shipping terms may be published without login — no wholesale distributor prices and no percentage-discount bypass calculators.
+3. **EU/SE statutory law** (EU 1924/2006 & 432/2012, EU 1223/2009, CLP 1272/2008 Art. 48, Konsumentverket, Livsmedelsverket) governs all commercial claims and mandatory label warnings (CLP, EGCG ≥800 mg/day, caffeine, anticoagulant/pregnancy warnings).
+4. **Primary scientific publications & 3-tier evidence separation:** Separate *(1) general nutrition science*, *(2) ingredient-level research*, and *(3) finished NeoLife-product studies* (with exact journals, PMIDs, sample sizes, methods, and honest context — evaluating studies on methodology and documentation rather than dismissing manufacturer funding).
+5. **Unverified facts are never published as facts** (`UNKNOWN` / `NOT VERIFIED`).
+6. **Separate reporting:** Always report **Technical Validation** (`validate-rebuild.py` / UI / links) and **Content & Factual QA** (`docs/reports/factual-qa-report.json` & `.md`, including explicit coverage vs gradual backlog) separately.

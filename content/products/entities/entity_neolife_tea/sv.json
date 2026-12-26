@@ -42,7 +42,7 @@
     }
   ],
   "usage": {
-    "dosage": "1-2 koppar dagligen",
+    "dosage": "½ sticka (1,8 g) i 240 ml varmt eller kallt vatten, 1–2 portioner dagligen",
     "method": "bryggs med hett vatten",
     "timing": "valfri tid",
     "duration": "30 portioner per förpackning"
@@ -78,5 +78,19 @@
   "official_resources": {
     "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/NeoLifeTea/label.pdf",
     "sample_card_pdf": "https://neolifemedia.com/ne/market/se/salestools/nutritionals/neolifetea-sample-card-a5-se.pdf"
+  },
+  "verified_label_facts": {
+    "customer_price_sek": 427,
+    "pricelist_source": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026)",
+    "label_pdf_url": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/NeoLifeTea/label.pdf",
+    "label_revision": "current_2026_no_rev_code",
+    "verified_at": "2026-12-26",
+    "verification_status": "verified_against_se_label_and_pricelist",
+    "packaging_sv": "15 stickor à 3,6 g (= 30 portioner, 54 g)",
+    "dosage_sv": "½ sticka (1,8 g) i 240 ml varmt eller kallt vatten, 1–2 portioner dagligen",
+    "key_nutrients": {
+      "Per portion (1,8 g)": "Koffein 85 mg, grönt/svart/vitt te-extrakt, Panax ginseng, Codonopsis pilosula, rosenrot"
+    },
+    "warnings_sv": "Innehåller koffein (85 mg/portion). Bör inte intas av gravida, ammande eller barn under 18 år. Bör inte intas på fastande mage eller om du samma dag intar andra grönt te-produkter. Konsumera inte 800 mg eller mer EGCG per dag."
   }
 }

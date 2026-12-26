@@ -51,7 +51,7 @@
     }
   ],
   "usage": {
-    "dosage": "1 sachet dagligen",
+    "dosage": "1 dospåse (4 kapslar) dagligen vid måltid",
     "method": "i samband med måltid",
     "timing": "valfri tid",
     "duration": "30 dagar (30 sachéer)",
@@ -116,5 +116,19 @@
     "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/ProVitalityPlus/label.pdf",
     "sample_card_pdf": "https://neolifemedia.com/ne/market/se/salestools/nutritionals/provitality-sample-card-a5-se.pdf",
     "official_video": "https://www.neolifemedia.com/ne/market/se/video/product/jm-provitality.mp4"
+  },
+  "verified_label_facts": {
+    "customer_price_sek": 666,
+    "pricelist_source": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026)",
+    "label_pdf_url": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/ProVitalityPlus/label.pdf",
+    "label_revision": "current_2026_no_rev_code",
+    "verified_at": "2026-12-26",
+    "verification_status": "verified_against_se_label_and_pricelist",
+    "packaging_sv": "30 dospåsar (4 kapslar per påse)",
+    "dosage_sv": "1 dospåse (4 kapslar) dagligen vid måltid",
+    "key_nutrients": {
+      "Per dospåse": "1 Tre-en-en + 1 Carotenoid Complex + 1 Omega-3 Plus + 1 Essential Vitamin & Mineral Complex (bl.a. 10 µg D-vit 200 % DRI, 24 µg K-vit, 400 µg folsyra 200 % DRI)"
+    },
+    "warnings_sv": "Omega-3 rekommenderas ej för personer som av någon anledning har försämrad blodkoagulation."
   }
 }

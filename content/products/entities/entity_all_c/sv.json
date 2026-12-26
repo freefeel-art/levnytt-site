@@ -33,7 +33,7 @@
     }
   ],
   "usage": {
-    "dosage": "1-2 tuggtabletter dagligen",
+    "dosage": "1 tablett dagligen",
     "method": "tuggas eller sväljes",
     "timing": "valfri tid",
     "duration": "60-120 dagar (120 tabletter)",
@@ -81,5 +81,18 @@
   "entity_version": 1,
   "official_resources": {
     "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/AllC/label.pdf"
+  },
+  "verified_label_facts": {
+    "customer_price_sek": 267,
+    "pricelist_source": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026)",
+    "label_pdf_url": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/AllC/label.pdf",
+    "label_revision": "R0324.CCA.03",
+    "verified_at": "2026-12-26",
+    "verification_status": "verified_against_se_label_and_pricelist",
+    "packaging_sv": "120 tuggtabletter (102 g)",
+    "dosage_sv": "1 tablett dagligen",
+    "key_nutrients": {
+      "Vitamin C": "50 mg (62 % DRI)"
+    }
   }
 }

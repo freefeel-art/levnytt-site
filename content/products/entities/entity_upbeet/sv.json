@@ -36,7 +36,7 @@
     }
   ],
   "usage": {
-    "dosage": "1 sticka dagligen",
+    "dosage": "1 sticka (3,8 g) blandas i 180 ml kallt vatten; drick omedelbart",
     "method": "blandas i vatten",
     "timing": "30-60 min före träning för uthållighetseffekt",
     "duration": "30 dagar (30 portioner)"
@@ -80,5 +80,19 @@
   "entity_version": 1,
   "official_resources": {
     "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/UpBeet/label.pdf"
+  },
+  "verified_label_facts": {
+    "customer_price_sek": 818,
+    "pricelist_source": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026)",
+    "label_pdf_url": "https://s3.us-west-1.amazonaws.com/static.neolife.com/market/se/product/UpBeet/label.pdf",
+    "label_revision": "current_2026_no_rev_code",
+    "verified_at": "2026-12-26",
+    "verification_status": "verified_against_se_label_and_pricelist",
+    "packaging_sv": "30 stickor à 3,8 g (114 g)",
+    "dosage_sv": "1 sticka (3,8 g) blandas i 180 ml kallt vatten; drick omedelbart",
+    "key_nutrients": {
+      "Per 1 sticka": "Rödbetsrotpulver (Beta vulgaris) 2 600 mg (68,78 %), grönkål, granatäpple, apelsin"
+    },
+    "warnings_sv": "Avsedd för vuxna från 18 år."
   }
 }

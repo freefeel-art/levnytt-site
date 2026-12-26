@@ -25,7 +25,7 @@
   "short_description": "Koncentrerat disk-, handtvål- och lättrengöringsmedel — 1 liter ger upp till 6 liter färdigt medel.",
   "summary": "NeoLife LDC (Light Duty Cleaner) är ett koncentrerat rengöringsmedel som fungerar som diskmedel, handtvål och allrengöring. Fosfatfritt och biologiskt nedbrytbart sedan 1960-talet. En liter koncentrat ger upp till 6 liter färdigt medel.",
   "usage": {
-    "dosage": "1:5 utspädning för disk och handtvål",
+    "dosage": "1:5 (1 del koncentrat + 5 delar vatten = 6 l brukslösning)",
     "method": "späds i vatten",
     "timing": "vid behov"
   },
@@ -98,5 +98,16 @@
     ],
     "ufi": "C5DS-W16Q-W00A-K0SA",
     "phosphate_free": true
+  },
+  "verified_label_facts": {
+    "customer_price_sek": 276,
+    "pricelist_source": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026)",
+    "label_pdf_url": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/LDC/label.pdf",
+    "label_revision": "R0521.BBL.05",
+    "verified_at": "2026-12-26",
+    "verification_status": "verified_against_se_label_and_pricelist",
+    "packaging_sv": "1 l koncentrat",
+    "dosage_sv": "1:5 (1 del koncentrat + 5 delar vatten = 6 l brukslösning)",
+    "warnings_sv": "CLP Varning: H315 Irriterar huden (koncentrat), H319 Orsakar allvarlig ögonirritation. UFI: C5DS-W16Q-W00A-K0SA. Fosfatfritt."
   }
 }

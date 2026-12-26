@@ -19,7 +19,7 @@
   "short_description": "Enklare multivitamin- och mineralpreparat — 60 tabletter. Ersatt av Formula IV.",
   "summary": "NeoLife Multi är ett enklare multivitamin- och mineralpreparat. Produkten är inte aktivt marknadsförd av LevNytt — Formula IV och Formula IV Plus rekommenderas som bredare och mer biotillgängliga alternativ.",
   "usage": {
-    "dosage": "Enligt anvisning på förpackningen",
+    "dosage": "1 tablett dagligen",
     "method": "i samband med måltid",
     "timing": "valfri tid"
   },
@@ -45,5 +45,18 @@
   "entity_version": 1,
   "official_resources": {
     "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/Multi/label.pdf"
+  },
+  "verified_label_facts": {
+    "customer_price_sek": 256,
+    "pricelist_source": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026)",
+    "label_pdf_url": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/Multi/label.pdf",
+    "label_revision": "R0422.CCA.01",
+    "verified_at": "2026-12-26",
+    "verification_status": "verified_against_se_label_and_pricelist",
+    "packaging_sv": "60 tabletter",
+    "dosage_sv": "1 tablett dagligen",
+    "key_nutrients": {
+      "Multivitamin & mineral": "750 µg A, 3,75 µg D, 7,5 mg E, 45 mg C, 10 mg zink, 1 mg koppar, 12,5 µg selen, 112,5 µg jod"
+    }
   }
 }

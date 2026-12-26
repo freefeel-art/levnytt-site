@@ -46,7 +46,7 @@
     }
   ],
   "usage": {
-    "dosage": "1 kapsel dagligen",
+    "dosage": "1 kapsel dagligen vid måltid (sväljes hel)",
     "method": "sväljes hel",
     "timing": "valfri tid",
     "duration": "60 dagar (60 kapslar)"
@@ -87,5 +87,18 @@
   "entity_version": 1,
   "official_resources": {
     "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/AcidophilusPlus/label.pdf"
+  },
+  "verified_label_facts": {
+    "customer_price_sek": 520,
+    "pricelist_source": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026)",
+    "label_pdf_url": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/AcidophilusPlus/label.pdf",
+    "label_revision": "R0524.CCA.03",
+    "verified_at": "2026-12-26",
+    "verification_status": "verified_against_se_label_and_pricelist",
+    "packaging_sv": "60 kapslar (14 g)",
+    "dosage_sv": "1 kapsel dagligen vid måltid (sväljes hel)",
+    "key_nutrients": {
+      "Mjölksyrabakterier": "5 miljarder CFU per kapsel (5 stammar)"
+    }
   }
 }

@@ -61,5 +61,13 @@
     "valid_until": "2028-03-31",
     "certificate_pdf": "https://neolifemedia.com/ne/market/uk/salestools/nutrianceorganic/Certificate_COSMOS_2027.pdf",
     "sulfate_free": true
+  },
+  "verified_label_facts": {
+    "customer_price_sek": 330,
+    "pricelist_source": "NeoLife Kundprislista SE 09.2026 (1683SE 09.2026)",
+    "label_pdf_url": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/BalancingTonic/label.pdf",
+    "label_revision": "R0125.XCP.06",
+    "verified_at": "2026-12-26",
+    "verification_status": "verified_against_se_label_and_pricelist"
   }
 }
