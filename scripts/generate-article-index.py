@@ -54,8 +54,9 @@ CATEGORY_MAP = [
      "Hälsa, nutrition och evidensbaserade livsstilsråd.",
      ["kollagen", "kreatin", "melatonin", "sömn", "klimakterium",
       "viktuppgång", "viktkontroll", "trött", "hälsa", "livsstil",
-      "retinol", "hudvård", "hudtecken", "niacinamid", "näringsbrist",
-      "naringsbrist", "c-vitamin.serum", "ar.jag.trott"]),
+      "retinol", "hudvård", "hudvard", "hudtecken", "niacinamid",
+      "aloe.vera", "schampo", "harvard", "personlig.vard", "cosmos",
+      "näringsbrist", "naringsbrist", "c-vitamin.serum", "ar.jag.trott"]),
 
     ("goldenhomecare", "Golden Home Care", "GOLDEN HOME CARE",
      "Hållbara rengöringsprodukter från NeoLife Golden Home Care.",
