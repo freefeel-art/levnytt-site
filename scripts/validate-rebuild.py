@@ -54,10 +54,15 @@ def check_page(data: dict, file: Path) -> dict:
             if not internal and attrs.get("target") == "_blank" and not {"noopener", "noreferrer"}.issubset(rel):
                 failures.append("external_link_missing_safe_rel")
             if "neolifeshop.com" in (split.hostname or ""):
-                if "41-830928" not in href:
-                    failures.append("sponsor_id_missing")
-                if not {"nofollow", "sponsored"}.issubset(rel):
-                    failures.append("commercial_rel_missing")
+                is_privacy_legal_ref = (
+                    data.get("path") == "/integritetspolicy"
+                    and href.rstrip("/") == "https://se.neolifeshop.com"
+                )
+                if not is_privacy_legal_ref:
+                    if "41-830928" not in href:
+                        failures.append("sponsor_id_missing")
+                    if not {"nofollow", "sponsored"}.issubset(rel):
+                        failures.append("commercial_rel_missing")
     if source.count("<head>") != 1 or source.count("</head>") != 1:
         failures.append("invalid_head_structure")
     if page_path := data.get("path"):
