@@ -20,43 +20,51 @@
     "mättnad",
     "tarmhälsa"
   ],
-  "short_description": "Blandning av lösliga och olösliga fibrer från frukt, grönsaker och spannmål — 120 tabletter, 2 g fiber per portion.",
-  "summary": "NeoLife Fibre Tablets innehåller en blandning av lösliga och olösliga fibrer från frukt-, grönsaks- och spannmålskällor. 4 tabletter ger 2 g kostfiber. Lösliga fibrer kan bidra till sänkt kolesterol och stabilare blodsocker. Olösliga fibrer stödjer tarmfunktion.",
+  "short_description": "Blandning av deklarerade fiberkällor (riskli, havre, kornmjöl, gummi arabicum, soja, äppelpektin, apelsin) – 120 tabletter (95,6 g), 2 096 mg per dagsdos om 4 tabletter. Innehåller havre, korn (gluten) och soja.",
+  "summary": "NeoLife Fibre Tablets (etikett R0424.CCA.03) innehåller per rekommenderad dagsdos om 4 tabletter totalt 2 096 mg (ca 2,1 g) deklarerade fiberkällor (risklifiber 1 156,4 mg, havrefiber 399,2 mg, kornmjöl 53,2 mg, gummi arabicum 244,8 mg, sojafiber 112,8 mg, äppelpektin 91,2 mg, apelsinfiber 38,4 mg). Etiketten redovisar ingen separat analyserad totalrad för ren kostfiber. Allergener: havre, korn (gluten) och soja.",
   "ingredients": [
-    {
-      "name": "Blandning av frukt-, grönsaks- och spannmålsfibrer",
-      "amount": "2",
-      "unit": "g per portion (4 tabletter)"
-    }
+    {"name": "Risklifiber (Oryza sativa)", "amount": "1156.4", "unit": "mg per 4 tabletter"},
+    {"name": "Havrefiber (Avena sativa)", "amount": "399.2", "unit": "mg per 4 tabletter"},
+    {"name": "Kornmjöl (Hordeum vulgare)", "amount": "53.2", "unit": "mg per 4 tabletter"},
+    {"name": "Gummi arabicum", "amount": "244.8", "unit": "mg per 4 tabletter"},
+    {"name": "Sojafiber (Glycine max)", "amount": "112.8", "unit": "mg per 4 tabletter"},
+    {"name": "Äppelpektin (Malus domestica)", "amount": "91.2", "unit": "mg per 4 tabletter"},
+    {"name": "Apelsinfiber (Citrus sinensis)", "amount": "38.4", "unit": "mg per 4 tabletter"}
   ],
+  "allergens": ["havre", "korn (gluten)", "soja"],
+  "label_code": "R0424.CCA.03",
   "usage": {
-    "dosage": "4 tabletter per portion, 1-2 portioner dagligen",
-    "method": "sväljes med ett fullt glas vatten",
-    "timing": "före måltid för mättnadseffekt",
-    "duration": "60-120 dagar (120 tabletter)"
+    "dosage": "4 tabletter dagligen (den rekommenderade dagliga dosen får inte överskridas)",
+    "method": "tas med ett glas vatten",
+    "timing": "dagligen med vatten",
+    "duration": "30 dagar (120 tabletter, nettovikt 95,6 g)"
   },
   "packaging": {
     "size": 120,
     "unit": "tabletter",
-    "label": "120 tabletter"
+    "net_weight_g": 95.6,
+    "label": "120 tabletter (95,6 g)"
   },
   "price_database_ref": {
     "code": 850,
     "database": "docs/databank/LEVNYTT-PRICE-DATABASE.md",
     "section": "1. KOSTTILLSKOTT"
   },
-  "shop_path": "/i/shop/nutrition/fibre-tablets.html",
+  "shop_path": "/p/kosttillskott/fibre-tablets-9001.html",
   "media": {
     "og_image": "https://levnytt.se/assets/brand/og-brand.png",
-    "hero_image": "https://levnytt.se/assets/brand/og-brand.png"
+    "hero_image": "https://levnytt.se/images/products/fibre-tablets.webp"
   },
   "related_article_slugs": [
-    "neolife-fibre-tablets"
+    "neolife-fibre-tablets",
+    "kostfiber-komplett-guide",
+    "fiberrika-livsmedel",
+    "vad-ar-kostfiber"
   ],
   "faq_references": [
     "Hur mycket fiber behöver man per dag?",
     "Vad är skillnaden mellan lösliga och olösliga fibrer?"
   ],
-  "last_verified": "2026-06-30",
+  "last_verified": "2026-12-26",
   "entity_version": 1
 }
