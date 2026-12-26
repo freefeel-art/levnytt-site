@@ -53,8 +53,8 @@
   },
   "shop_path": "/i/shop/nutrition/upbeet.html",
   "media": {
-    "og_image": "https://levnytt.se/assets/brand/og-brand.png",
-    "hero_image": "https://levnytt.se/assets/brand/og-brand.png"
+    "og_image": "https://levnytt.se/images/products/upbeet.webp",
+    "hero_image": "https://levnytt.se/images/products/upbeet.webp"
   },
   "related_product_ids": [
     "entity_elevate"
@@ -76,6 +76,9 @@
       "label": "J Appl Physiol 2009: Rödbetsjuice och uthållighet — Exeter-studien"
     }
   ],
-  "last_verified": "2026-06-30",
-  "entity_version": 1
+  "last_verified": "2026-12-26",
+  "entity_version": 1,
+  "official_resources": {
+    "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/UpBeet/label.pdf"
+  }
 }

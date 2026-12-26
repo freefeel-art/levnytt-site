@@ -107,8 +107,8 @@
   },
   "shop_path": "/i/shop/weight-management/neolifeshake.html",
   "media": {
-    "og_image": "https://levnytt.se/assets/brand/og-brand.png",
-    "hero_image": "https://levnytt.se/assets/brand/og-brand.png"
+    "og_image": "https://levnytt.se/images/products/neolifeshake.webp",
+    "hero_image": "https://levnytt.se/images/products/neolifeshake.webp"
   },
   "related_product_ids": [
     "entity_neolife_bar",
@@ -128,6 +128,10 @@
       "label": "EFSA: Krom och normal blodsockernivå"
     }
   ],
-  "last_verified": "2026-06-30",
-  "entity_version": 1
+  "last_verified": "2026-12-26",
+  "entity_version": 1,
+  "official_resources": {
+    "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/NeoLifeShake/label.pdf",
+    "sample_card_pdf": "https://neolifemedia.com/ne/market/se/salestools/nutritionals/neolifeshake-sample-card-a5-se.pdf"
+  }
 }

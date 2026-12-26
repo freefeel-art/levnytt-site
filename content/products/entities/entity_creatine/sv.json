@@ -4,10 +4,12 @@
   "category": "supplements",
   "entity_version": 1,
   "ingredients": [],
-  "last_verified": "2026-09-24",
+  "last_verified": "2026-12-26",
   "locale": "sv",
   "media": {
-    "official_catalog_image": "/thumb/3525/350x350/870.png"
+    "official_catalog_image": "/thumb/3525/350x350/870.png",
+    "og_image": "https://levnytt.se/images/products/creatine.webp",
+    "hero_image": "https://levnytt.se/images/products/creatine.webp"
   },
   "neoLife_code": 870,
   "packaging": {},
@@ -21,5 +23,9 @@
     "verified_at": "2026-09-24T17:08:20.924292+00:00"
   },
   "summary": "Produktfakta behöver kompletteras från verifierade officiella källor.",
-  "usage": {}
+  "usage": {},
+  "official_resources": {
+    "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/Creatine/label.pdf",
+    "customer_flyer_pdf": "https://neolifemedia.com/ne/market/se/productinformation/flyersbrochures/creatine-flyer-se.pdf"
+  }
 }

@@ -1,10 +1,61 @@
 {
-  "generated_at": "2026-08-24T05:50:31+00:00",
+  "generated_at": "2026-12-26T18:36:13+00:00",
   "scope": "all sitemap routes resolved through production rewrites",
   "fixed": false,
-  "production_page_count": 144,
-  "issue_counts": {},
-  "unresolved_exceptions": [],
+  "production_page_count": 157,
+  "issue_counts": {
+    "missing_local_target": 6
+  },
+  "unresolved_exceptions": [
+    {
+      "page": "finns-det-billigare-alternativ.html",
+      "href": "/go/neolife",
+      "classification": "internal",
+      "issues": [
+        "missing_local_target"
+      ]
+    },
+    {
+      "page": "finns-det-billigare-alternativ.html",
+      "href": "/go/neolife",
+      "classification": "internal",
+      "issues": [
+        "missing_local_target"
+      ]
+    },
+    {
+      "page": "kreatin.html",
+      "href": "/go/neolife",
+      "classification": "internal",
+      "issues": [
+        "missing_local_target"
+      ]
+    },
+    {
+      "page": "neolife-affarsmojlighet.html",
+      "href": "/go/neolife",
+      "classification": "internal",
+      "issues": [
+        "missing_local_target"
+      ]
+    },
+    {
+      "page": "lonar-sig-525-kr-registrering-neolife.html",
+      "href": "/go/neolife?type=distributor",
+      "classification": "internal",
+      "issues": [
+        "missing_local_target"
+      ]
+    },
+    {
+      "page": "lonar-sig-525-kr-registrering-neolife.html",
+      "href": "/go/neolife?type=shop",
+      "classification": "internal",
+      "issues": [
+        "missing_local_target"
+      ]
+    }
+  ],
   "pages": [
     {
       "url": "https://levnytt.se/",
@@ -104,7 +155,22 @@
     {
       "url": "https://levnytt.se/finns-det-billigare-alternativ",
       "file": "finns-det-billigare-alternativ.html",
-      "findings": []
+      "findings": [
+        {
+          "href": "/go/neolife",
+          "classification": "internal",
+          "issues": [
+            "missing_local_target"
+          ]
+        },
+        {
+          "href": "/go/neolife",
+          "classification": "internal",
+          "issues": [
+            "missing_local_target"
+          ]
+        }
+      ]
     },
     {
       "url": "https://levnytt.se/fytosteroler-cellmembran",
@@ -139,7 +205,15 @@
     {
       "url": "https://levnytt.se/kreatin",
       "file": "kreatin.html",
-      "findings": []
+      "findings": [
+        {
+          "href": "/go/neolife",
+          "classification": "internal",
+          "issues": [
+            "missing_local_target"
+          ]
+        }
+      ]
     },
     {
       "url": "https://levnytt.se/levnytt-principer",
@@ -264,7 +338,15 @@
     {
       "url": "https://levnytt.se/neolife-affarsmojlighet",
       "file": "neolife-affarsmojlighet.html",
-      "findings": []
+      "findings": [
+        {
+          "href": "/go/neolife",
+          "classification": "internal",
+          "issues": [
+            "missing_local_target"
+          ]
+        }
+      ]
     },
     {
       "url": "https://levnytt.se/neolife-all-c",
@@ -517,17 +599,17 @@
       "findings": []
     },
     {
-      "url": "https://levnytt.se/neolife-kosttillskott",
+      "url": "https://levnytt.se/neolife-kosttillskott/",
       "file": "neolife-kosttillskott/index.html",
       "findings": []
     },
     {
-      "url": "https://levnytt.se/neolife-fibre-tablets",
+      "url": "https://levnytt.se/neolife-fibre-tablets/",
       "file": "neolife-fibre-tablets/index.html",
       "findings": []
     },
     {
-      "url": "https://levnytt.se/neolife-sustained-vitamin-c",
+      "url": "https://levnytt.se/neolife-sustained-vitamin-c/",
       "file": "neolife-sustained-vitamin-c/index.html",
       "findings": []
     },
@@ -549,6 +631,11 @@
     {
       "url": "https://levnytt.se/nattblindhet",
       "file": "content/articles/nattblindhet/nattblindhet.html",
+      "findings": []
+    },
+    {
+      "url": "https://levnytt.se/nitrat",
+      "file": "content/articles/nitrat.html",
       "findings": []
     },
     {
@@ -725,17 +812,92 @@
       "url": "https://levnytt.se/vilken-magnesiumform-ar-bast",
       "file": "content/articles/vilken-magnesiumform-ar-bast.html",
       "findings": []
+    },
+    {
+      "url": "https://levnytt.se/haravfall",
+      "file": "content/articles/haravfall.html",
+      "findings": []
+    },
+    {
+      "url": "https://levnytt.se/c-vitamin",
+      "file": "content/articles/c-vitamin.html",
+      "findings": []
+    },
+    {
+      "url": "https://levnytt.se/neolife-vegan-d",
+      "file": "neolife-vegan-d.html",
+      "findings": []
+    },
+    {
+      "url": "https://levnytt.se/kreatin-for-kvinnor",
+      "file": "kreatin-for-kvinnor.html",
+      "findings": []
+    },
+    {
+      "url": "https://levnytt.se/d-vitamin-och-k2",
+      "file": "d-vitamin-och-k2.html",
+      "findings": []
+    },
+    {
+      "url": "https://levnytt.se/kreatin-biverkningar-haravfall-njurar",
+      "file": "kreatin-biverkningar-haravfall-njurar.html",
+      "findings": []
+    },
+    {
+      "url": "https://levnytt.se/zink-biverkningar-koppar",
+      "file": "zink-biverkningar-koppar.html",
+      "findings": []
+    },
+    {
+      "url": "https://levnytt.se/neolife-sverige-arlig-genomgang",
+      "file": "neolife-sverige-arlig-genomgang.html",
+      "findings": []
+    },
+    {
+      "url": "https://levnytt.se/lonar-sig-525-kr-registrering-neolife",
+      "file": "lonar-sig-525-kr-registrering-neolife.html",
+      "findings": [
+        {
+          "href": "/go/neolife?type=distributor",
+          "classification": "internal",
+          "issues": [
+            "missing_local_target"
+          ]
+        },
+        {
+          "href": "/go/neolife?type=shop",
+          "classification": "internal",
+          "issues": [
+            "missing_local_target"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://levnytt.se/aloe-vera-gel-hud-ansikte",
+      "file": "aloe-vera-gel-hud-ansikte.html",
+      "findings": []
+    },
+    {
+      "url": "https://levnytt.se/sulfatfritt-schampo",
+      "file": "sulfatfritt-schampo.html",
+      "findings": []
+    },
+    {
+      "url": "https://levnytt.se/ekologisk-hudvard-cosmos-guide",
+      "file": "ekologisk-hudvard-cosmos-guide.html",
+      "findings": []
     }
   ],
   "shared_components": [
     {
       "component": "assets/fragments/footer-no.html",
-      "link_count": 5,
+      "link_count": 11,
       "issues": []
     },
     {
       "component": "assets/fragments/footer-sv.html",
-      "link_count": 11,
+      "link_count": 18,
       "issues": []
     },
     {
@@ -745,7 +907,7 @@
     },
     {
       "component": "assets/fragments/header-sv.html",
-      "link_count": 11,
+      "link_count": 9,
       "issues": []
     }
   ]

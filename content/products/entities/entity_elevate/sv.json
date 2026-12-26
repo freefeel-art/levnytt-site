@@ -62,8 +62,8 @@
   },
   "shop_path": "/i/shop/nutrition/elevate.html",
   "media": {
-    "og_image": "https://levnytt.se/assets/brand/og-brand.png",
-    "hero_image": "https://levnytt.se/assets/brand/og-brand.png"
+    "og_image": "https://levnytt.se/images/products/elevate.webp",
+    "hero_image": "https://levnytt.se/images/products/elevate.webp"
   },
   "related_product_ids": [
     "entity_upbeet"
@@ -81,6 +81,10 @@
       "label": "Suntheanine + koffein: 10 kliniska studier — förbättrad kognition med reducerade biverkningar"
     }
   ],
-  "last_verified": "2026-06-30",
-  "entity_version": 1
+  "last_verified": "2026-12-26",
+  "entity_version": 1,
+  "official_resources": {
+    "label_pdf": "https://s3.dualstack.us-west-1.amazonaws.com/static.neolife.com/market/se/product/Elevate/label.pdf",
+    "customer_flyer_pdf": "https://neolifemedia.com/ne/market/se/productinformation/flyersbrochures/elevate-flyer-se.pdf"
+  }
 }

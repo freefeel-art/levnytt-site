@@ -5140,5 +5140,36 @@
       "recommended_levnytt_use": "Konsumentinformation om ångerrätt, frakt och köpvillkor på LevNytt.se.",
       "duplicate_listing_in_myoffice": false
     }
-  ]
+  ],
+  "rollout_status": {
+    "updated_at": "2026-12-26",
+    "policy": "Autonomous Class A/B utilization without unnecessary NeoLife permission inquiries (Owner directive 2026-12-26); Class C internal-only; Class D set aside.",
+    "site_compliance_fixes": {
+      "header_footer_independent_distributor_id": "Propagated across all 190 rebuilt HTML files (including index.html): Oberoende NeoLife-återförsäljare: Jarmo Halonen · Sponsor-ID 41-830928",
+      "clp_art48_warnings": [
+        "super-10.html",
+        "golden-home-care.html",
+        "neolife-hallbarhet.html",
+        "finns-det-billigare-alternativ.html"
+      ],
+      "phosphate_biodegradable_corrected": [
+        "neolife-hallbarhet.html",
+        "golden-home-care.html",
+        "super-10.html",
+        "neolife-historia.html",
+        "content/articles/ar-miljovanliga-rengoringsmedel-lika-effektiva.html",
+        "artiklar.html"
+      ],
+      "cosmos_and_sles_scoped": [
+        "personlig-vard.html",
+        "ekologisk-hudvard-cosmos-guide.html"
+      ],
+      "public_pricing_sec_b_21_sanitized": "0 wholesale distributor SEK prices or percentage-discount bypasses remaining across all 195 HTML files, llms.txt, content/products/prices.json, content/products/product-data.js, and assets/js/savings-calculator.js"
+    },
+    "official_materials_deployed": {
+      "unique_verified_http200_official_urls": 58,
+      "product_entities_enriched": 58,
+      "scheduled_social_posts_fixed_and_verified": 20
+    }
+  }
 }

@@ -42,21 +42,21 @@ ITEMS = [
         'board': 'neolife_historia',
         'kicker': '30 ÅRS PERSPEKTIV · KUND VS 525 KR',
         'card_title': 'Lönar sig 525 kr registrering - eller är vanlig kund bättre?',
-        'takeaway': 'Under ca 220 kr/mån är vanlig kund billigare. Vid regelbundna köp ger 525 kr ca 21-25 % rabatt, 0 kr säljkrav och en öppen dörr om du själv vill.',
-        'source': 'Källa: LevNytt.se · NeoLife SE prislista 09.2026',
+        'takeaway': 'Vid enstaka köp är vanligt kundkonto (0 kr avgift, 60 kr frakt) enklast. Vid regelbundna köp ger 525 kr år 1 fri frakt på Stående order, 0 kr säljkrav och en öppen dörr om du själv vill.',
+        'source': 'Källa: LevNytt.se · NeoLife SE kundprislista & villkor 09.2026',
         'fb_caption': (
             'Efter 30 år i branschen kan man säga det rakt ut: nätverksmarknadsföring är en av de mest missförstådda '
             '(och ofta också sämst utförda) affärsmodellerna som finns.\n\n'
             'Många tvekar kring NeoLifes registreringsavgift på 525 kr år 1 för att de tror att det medför säljkrav, lager eller månadstvång. '
             'Fakta enligt de svenska villkoren:\n'
-            '- Under ca 220 kr/mån i inköp? Handla som vanlig kund (0 kr årsavgift, 60 kr DHL-frakt).\n'
-            '- Regelbundna köp? 525 kr (ca 44 kr/mån) ger ca 21-25 % rabatt, fri frakt på Stående order och 0 kr i försäljnings- eller köpkrav.\n'
+            '- Enstaka köp? Handla som vanlig kund (0 kr årsavgift, 60 kr DHL-frakt, 100 % nöjd-kund-returrätt).\n'
+            '- Regelbundna köp? Registrering kostar 525 kr år 1 (förnyelse 500 kr/år), ger fri frakt på Stående order, tillgång till återförsäljarprislistan i inloggat läge och 0 kr i försäljnings- eller köpkrav.\n'
             '- Samtidigt öppnar det dörren till helt nya möjligheter om och när du själv vill, med 30 dagars ångerrätt.\n\n'
-            'Läs hela genomgången med verifierade siffror och räkneexempel:\n{url}\n\n'
-            'Oberoende NeoLife-distributör (Sponsor-ID 41-830928). Inga inkomstlöften. Förstå först, bestäm sedan.'
+            'Läs hela genomgången med verifierade svenska villkor:\n{url}\n\n'
+            'Oberoende NeoLife-återförsäljare: Jarmo Halonen (Sponsor-ID 41-830928). Inga inkomstlöften. Förstå först, bestäm sedan.'
         ),
-        'pin_title': '525 kr NeoLife registrering vs vanlig kund: ärlig kalkyl',
-        'pin_desc': 'Efter 30 år i branschen: exakta svenska siffror (09.2026) för 525 kr registrering vs vanlig kund. Rabatt, frakt, ångerrätt och 0 kr säljkrav.',
+        'pin_title': '525 kr NeoLife registrering vs vanlig kund: ärlig genomgång',
+        'pin_desc': 'Efter 30 år i branschen: svenska villkor (09.2026) för 525 kr registrering vs vanlig kund. Kundvillkor, frakt, ångerrätt och 0 kr säljkrav.',
     },
     {
         'slot': 2,
@@ -153,20 +153,20 @@ ITEMS = [
         'board': 'stadning',
         'kicker': 'KONSUMENTGRANSKNING · NEOLIFE / GNLD',
         'card_title': 'NeoLife (GNLD) i Sverige: Super 10, priser & MLM-kritik',
-        'takeaway': 'Super 10 (262 kr kund) ger 23,82 kr/liter vid 1:10-spädning. Vi redovisar både verifierade svenska priser 09.2026, FTC:s MLM-data och när du INTE bör bli medlem.',
+        'takeaway': 'Super 10 (262 kr kund) ger 23,82 kr/liter vid 1:10-spädning (CLP-varning: ögonirritation). Vi redovisar svenska kundpriser 09.2026, FTC:s MLM-data och när vanligt kundkonto räcker.',
         'source': 'Källa: LevNytt.se · SE 09.2026 & FTC 2024',
         'fb_caption': (
             'Söker du på NeoLife eller det äldre namnet GNLD på svenska forum möts du av två helt olika bilder: '
             'kunder som använt Super 10 i årtionden, och skarp kritik mot MLM-branschen.\n\n'
             'Vi har samlat allt på ett ställe utan säljprat:\n'
-            '- Verifierade svenska priser (SE 09.2026): Super 10 ger 23,82 kr/liter vid 1:10-spädning (kundpris).\n'
-            '- Ärlig brytpunkt: under ca 220 kr/månad i inköp lönar sig INTE årsavgiften på 525 kr.\n'
+            '- Rekommenderat kundpris (SE 09.2026): Super 10 ger 23,82 kr/liter vid 1:10-spädning (följ alltid etikettens CLP-varning för ögonirritation).\n'
+            '- Tydliga svenska villkor: vid enstaka köp är vanligt kundkonto (0 kr årsavgift, 60 kr frakt) enklast; registrering (525 kr år 1) riktar sig till regelbundna köpare.\n'
             '- Öppen redovisning av FTC:s 2024-data, ångerrätt (30 dagar) och 90 % återköpsgaranti.\n\n'
             'Läs hela genomgången:\n{url}\n\n'
-            'Oberoende NeoLife-distributör (Sponsor-ID 41-830928). Fakta före hype.'
+            'Oberoende NeoLife-återförsäljare: Jarmo Halonen (Sponsor-ID 41-830928). Fakta före hype.'
         ),
-        'pin_title': 'NeoLife (GNLD) i Sverige: Super 10 literpris, priser & MLM-fakta',
-        'pin_desc': 'Ärlig svensk genomgång av NeoLife (GNLD): verifierade priser 09.2026, Super 10 (23,82 kr/l), brytpunkt för medlemskap och öppen FTC-fakta.',
+        'pin_title': 'NeoLife (GNLD) i Sverige: Super 10 literpris, kundpriser & MLM-fakta',
+        'pin_desc': 'Ärlig svensk genomgång av NeoLife (GNLD): kundpriser 09.2026, Super 10 (23,82 kr/l, CLP-varning ögonirritation), kund- och registreringsvillkor samt öppen FTC-fakta.',
     },
 ]
 

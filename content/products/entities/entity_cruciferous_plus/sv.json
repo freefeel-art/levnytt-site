@@ -53,8 +53,8 @@
   },
   "shop_path": "/i/shop/nutrition/cruciferous-plus.html",
   "media": {
-    "og_image": "https://levnytt.se/assets/brand/og-brand.png",
-    "hero_image": "https://levnytt.se/assets/brand/og-brand.png"
+    "og_image": "https://levnytt.se/images/products/cruciferous-plus.webp",
+    "hero_image": "https://levnytt.se/images/products/cruciferous-plus.webp"
   },
   "related_product_ids": [
     "entity_flavonoid_complex"
@@ -72,6 +72,9 @@
       "label": "J Nutr Biochem 2015: Sulforafan och Nrf2-signalvägen"
     }
   ],
-  "last_verified": "2026-06-30",
-  "entity_version": 1
+  "last_verified": "2026-12-26",
+  "entity_version": 1,
+  "official_resources": {
+    "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/CruciferousPlus/label.pdf"
+  }
 }

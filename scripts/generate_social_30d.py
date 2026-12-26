@@ -504,52 +504,52 @@ BATCH_C = [
     {
         'slug': 'finns-det-billigare-alternativ',
         'board': 'kosttillskott',
-        'kicker': 'ÄRLIG MATEMATIK · BRYTPUNKT',
-        'headline': 'När lönar sig INTE ett medlemskap?',
-        'stat_big': '< 220 kr / mån',
-        'stat_sub': 'Handlar du för under ca 220 kr/mån täcker 20 % rabatt inte årsavgiften på 525 kr år 1',
+        'kicker': 'ÄRLIG GENOMGÅNG · KUND VS REGISTRERING',
+        'headline': 'När räcker vanligt kundkonto utan årsavgift?',
+        'stat_big': '0 kr årsavgift',
+        'stat_sub': 'Handlar du sällan eller bara vill testa? Vanligt kundkonto har 0 kr avgift och 60 kr DHL-frakt',
         'bullets': [
-            'Registrering år 1 kostar 525 kr (förnyelse 500 kr/år). Vid 250 kr/mån blir bruttot 600 kr/år.',
-            'För små eller sällsynta köp är vanligt kundköp utan årsavgift ofta enklare och billigare.',
-            'Medlemsrabatt lönar sig först vid regelbunden konsumtion du ändå tänkt göra.',
+            'Som vanlig kund betalar du rekommenderat kundpris, 0 kr årsavgift och 60 kr frakt (DHL Servicepoint).',
+            'Återförsäljarregistrering kostar 525 kr år 1 (förnyelse 500 kr/år) och ger 0 kr frakt på Stående order.',
+            'Registrerade återförsäljare ser återförsäljarprislistan i inloggat läge, helt utan säljkrav.',
         ],
         'source': 'Öppen kalkyl · LevNytt.se/finns-det-billigare-alternativ',
         'fb_caption': (
-            'De flesta säljare säger att medlemskap alltid lönar sig. Matematiken säger något annat.\n\n'
-            'År 1 kostar registreringen 525 kr (förnyelse 500 kr/år). Med cirka 20 % rabatt går du ungefär jämnt ut '
-            'kring 220 kr/månad i inköp. Handlar du mindre än så? Då är det oftast bättre att handla som vanlig kund '
-            'utan årsavgift.\n\n'
-            'Dra i reglaget och se ditt eget nettoresultat i vår sparkalkylator:\n{url}\n\n'
-            'Oberoende NeoLife-distributör (Sponsor-ID 41-830928). Vi förklarar, du bestämmer.'
+            'De flesta säljare säger att medlemskap alltid lönar sig. Verkligheten beror på hur ofta du beställer.\n\n'
+            'För enstaka köp är vanligt kundkonto enklast: 0 kr årsavgift, 60 kr DHL-frakt och 100 % nöjd-kund-returrätt. '
+            'Återförsäljarregistrering kostar 525 kr år 1 (förnyelse 500 kr/år), ger 0 kr frakt på Stående order och tillgång '
+            'till återförsäljarprislistan i inloggat läge utan säljkrav.\n\n'
+            'Jämför literpris och årlig fraktkostnad i vår öppna kalkylator:\n{url}\n\n'
+            'Oberoende NeoLife-återförsäljare: Jarmo Halonen (Sponsor-ID 41-830928). Vi förklarar, du bestämmer.'
         ),
-        'pin_title': 'Ärlig kalkyl: när lönar sig INTE NeoLife-medlemskap?',
-        'pin_desc': 'Vid inköp under ca 220 kr/mån täcker rabatten inte årsavgiften på 525 kr. Räkna ut din egen brytpunkt i LevNytts kalkylator.',
-        'keywords': 'neolife, medlemskap, brytpunkt, kalkylator, spara pengar, pris',
+        'pin_title': 'Ärlig kalkyl: när räcker vanligt NeoLife-kundkonto?',
+        'pin_desc': 'Jämför vanligt kundkonto (0 kr årsavgift, 60 kr frakt) med återförsäljarregistrering (525 kr år 1, 0 kr frakt på Stående order) på LevNytt.',
+        'keywords': 'neolife, kund, registrering, frakt, kalkylator, konsumentguide',
     },
     {
         'slug': 'finns-det-billigare-alternativ',
         'board': 'kosttillskott',
-        'kicker': 'SPARKALKYLATOR · NETTOBESPARING',
-        'headline': 'Räkneexempel: 1 000 kr/månad i hushållsinköp',
-        'stat_big': '+1 875 kr / år',
-        'stat_sub': 'Netto år 1 (2 400 kr bruttosparande minus 525 kr startavgift) · +1 900 kr/år vid förnyelse',
+        'kicker': 'KOSTNAD PER DAG · KUNDPRIS SE 09.2026',
+        'headline': 'Vad kostar NeoLife per dag eller färdig liter?',
+        'stat_big': '22,20 kr / dag',
+        'stat_sub': 'Rekommenderat kundpris: Pro Vitality+ 22,20 kr/dag · Super 10 (1:10) 23,82 kr/l · Creatine 4,74 kr/port.',
         'bullets': [
-            'Bruttorabatt ca 20 % på 1 000 kr/mån = 200 kr/månad (2 400 kr/år).',
-            'Efter avdrag för 525 kr registreringsavgift år 1 återstår 1 875 kr netto.',
-            'Inga försäljningskrav och inget tvång på att rekrytera andra.',
+            'Jämför alltid kostnad per dagsdos eller färdig brukslösning istället för burkpriset.',
+            'Super 10 (262 kr/l, 1:10) ger 23,82 kr/liter (CLP-varning: orsakar allvarlig ögonirritation).',
+            'Officiell svensk kundprislista och produktetiketter finns länkade öppet på LevNytt.se.',
         ],
-        'source': 'Verifierade svenska avgifter (09.2026) · LevNytt.se/finns-det-billigare-alternativ',
+        'source': 'Officiell svensk kundprislista SE 09.2026 · LevNytt.se/finns-det-billigare-alternativ',
         'fb_caption': (
-            'Vad blir den verkliga nettobesparingen om ett hushåll ändå handlar för 1 000 kr/månad?\n\n'
-            '- Bruttorabatt (~20 %): 200 kr/mån = 2 400 kr/år\n'
-            '- Minus startavgift år 1 (525 kr): +1 875 kr netto\n'
-            '- Från år 2 (förnyelse 500 kr/år): +1 900 kr netto\n\n'
-            'Kontrollera siffrorna för just din nivå i sparkalkylatorn (utan inloggning):\n{url}\n\n'
-            'Oberoende NeoLife-distributör (Sponsor-ID 41-830928). Inga försäljningskrav.'
+            'Vad kostar NeoLife egentligen per dag eller färdig liter enligt officiell svensk kundprislista (SE 09.2026)?\n\n'
+            '- Pro Vitality+ (30 dagsdoser, 666 kr): 22,20 kr/dag\n'
+            '- Super 10 (1 l, 262 kr, spädd 1:10): 23,82 kr/liter (följ alltid etikettens CLP-varning för ögonirritation)\n'
+            '- NeoLife Creatine (309 g, 417 kr): 4,74 kr/portion\n\n'
+            'Jämför själv i vår öppna literpris- och fraktkalkylator (utan inloggning):\n{url}\n\n'
+            'Oberoende NeoLife-återförsäljare: Jarmo Halonen (Sponsor-ID 41-830928). Inga försäljningskrav.'
         ),
-        'pin_title': 'Räkneexempel 1 000 kr/mån: nettobesparing efter årsavgift',
-        'pin_desc': 'Se exakt hur 20 % rabatt minus 525 kr startavgift ger 1 875 kr netto år 1 och 1 900 kr från år 2 vid 1 000 kr/mån.',
-        'keywords': 'spara pengar, hushållsekonomi, neolife, kalkylator, rabatt',
+        'pin_title': 'Kostnad per dag och färdig liter: NeoLife SE 09.2026',
+        'pin_desc': 'Se rekommenderat kundpris per dag och färdig liter (SE 09.2026) samt årlig fraktjämförelse i LevNytts öppna kalkylator.',
+        'keywords': 'kostnad per dag, literpris, neolife, kalkylator, hushållsekonomi',
     },
     {
         'slug': 'finns-det-billigare-alternativ',
@@ -578,26 +578,27 @@ BATCH_C = [
     {
         'slug': 'finns-det-billigare-alternativ',
         'board': 'kosttillskott',
-        'kicker': 'SPARKALKYLATOR · RÄKNEEXEMPEL',
-        'headline': '500 kr/månad: lönar sig rabatten redan första året?',
-        'stat_big': '+675 kr / år',
-        'stat_sub': 'Netto år 1 (1 200 kr bruttosparande minus 525 kr) · +700 kr/år vid förnyelse',
+        'kicker': 'FRAKTKALKYL · KUND VS STÅENDE ORDER',
+        'headline': 'Vad kostar frakten på 12 beställningar per år?',
+        'stat_big': '720 kr vs 0 kr',
+        'stat_sub': 'Kundfrakt DHL Servicepoint: 60 kr/order (720 kr/år vid 12 ordrar) · Stående order: 0 kr frakt',
         'bullets': [
-            '500 kr/månad i ordinarie kundpris ger ca 100 kr/mån i rabatt (1 200 kr/år).',
-            'Även efter avdrag för 525 kr årsavgift blir nettoresultatet +675 kr första året.',
-            'Tänk alltid på fraktkostnader per beställning när du jämför dina totala utgifter.',
+            'Vid 12 årliga kundköp via DHL Servicepoint blir frakten 720 kr/år (125 kr/order vid hemleverans).',
+            'Med registrering (525 kr år 1, förnyelse 500 kr/år) har Stående order och order från 250 PV 0 kr frakt.',
+            'Enstaka återförsäljarorder under 250 PV kostar 125 kr frakt, så jämför ditt verkliga köpmönster.',
         ],
         'source': 'Transparens · LevNytt.se/finns-det-billigare-alternativ',
         'fb_caption': (
-            'Måste man handla för tusentals kronor för att medlemsrabatt ska gå plus?\n\n'
-            'Vid 500 kr/månad i kundpris ger 20 % rabatt 1 200 kr/år brutto. Efter avdrag för 525 kr startavgift '
-            'återstår +675 kr netto år 1 (+700 kr/år från år 2). Kom ihåg att även väga in fraktvillkoren för ditt köpmönster.\n\n'
-            'Prova din egen månadsnivå i sparkalkylatorn:\n{url}\n\n'
-            'Oberoende NeoLife-distributör (Sponsor-ID 41-830928).'
+            'Hur påverkar frakt och beställningsfrekvens din årskostnad?\n\n'
+            'Vid 12 kundbeställningar per år (60 kr/order via DHL Servicepoint) blir frakten 720 kr/år. '
+            'Med återförsäljarregistrering (525 kr år 1, förnyelse 500 kr/år) har Stående order och order från 250 PV 0 kr i frakt, '
+            'plus tillgång till återförsäljarprislistan i inloggat läge utan säljkrav.\n\n'
+            'Prova din egen beställningsfrekvens i frakt- och literpriskalkylatorn:\n{url}\n\n'
+            'Oberoende NeoLife-återförsäljare: Jarmo Halonen (Sponsor-ID 41-830928).'
         ),
-        'pin_title': 'Räkneexempel 500 kr/mån: +675 kr netto första året',
-        'pin_desc': 'Genomskinlig beräkning av 20 % rabatt minus 525 kr årsavgift vid 500 kr i månatliga inköp.',
-        'keywords': 'spara pengar, kalkylator, budget, neolife, rabatt',
+        'pin_title': 'Fraktkalkyl: 12 kundordrar (720 kr/år) vs Stående order (0 kr)',
+        'pin_desc': 'Jämför årlig kundfrakt (60 kr/order via DHL) mot 0 kr frakt på Stående order och 525 kr startavgift i LevNytts kalkylator.',
+        'keywords': 'frakt, kalkylator, budget, neolife, stående order',
     },
     {
         'slug': 'finns-det-billigare-alternativ',
@@ -625,74 +626,76 @@ BATCH_C = [
     {
         'slug': 'finns-det-billigare-alternativ',
         'board': 'kosttillskott',
-        'kicker': 'SPARKALKYLATOR · FAMILJEEXEMPEL',
-        'headline': '1 500 kr/månad för ett hushåll: vad blir nettot?',
-        'stat_big': '+3 075 kr / år',
-        'stat_sub': 'Netto år 1 (3 600 kr bruttosparande minus 525 kr) · +3 100 kr/år från år 2',
+        'kicker': 'SVENSKA VILLKOR · GARANTIER & AVTAL',
+        'headline': 'Tre trygghetsregler du bör känna till innan du väljer',
+        'stat_big': '14 d · 30 d · 12 mån',
+        'stat_sub': '100 % nöjd-kund-returrätt för kunder · 30 dagars ångerrätt och 90 % återköp för återförsäljare',
         'bullets': [
-            'När två vuxna eller en familj samlar rengöring och kosttillskott blir rabattskillnaden tydlig.',
-            'Årsavgiften (525 kr år 1 / 500 kr förnyelse) är fast oavsett inköpsvolym.',
-            'Stående order ger dessutom fri frakt och cirka 25 % rabatt enligt gällande villkor.',
+            'Kunder har 14 dagars lagstadgad ångerrätt plus NeoLifes 100 % nöjd-kund-returrätt utan årsavgift.',
+            'Nya återförsäljare (525 kr år 1 / 500 kr förnyelse) har 30 dagars full ångerrätt och 12 mån. 90 % återköp.',
+            'Återförsäljarprislistan visas i inloggat läge eller vid personlig kontakt enligt NeoLifes regelverk.',
         ],
         'source': 'Verifierade svenska villkor (09.2026) · LevNytt.se/finns-det-billigare-alternativ',
         'fb_caption': (
-            'För ett hushåll som regelbundet köper både kosttillskott och rengöring (1 500 kr/mån i kundpris) '
-            'ger 20 % rabatt 3 600 kr/år brutto, alltså +3 075 kr netto år 1 efter startavgiften på 525 kr.\n\n'
-            'Se alla villkor, fraktregler och din egen kalkyl utan registreringskrav:\n{url}\n\n'
-            'Oberoende NeoLife-distributör (Sponsor-ID 41-830928).'
+            'Innan man väljer mellan vanligt kundkonto och återförsäljarregistrering är trygghetsvillkoren lika viktiga som priset:\n\n'
+            '- Kund: 0 kr årsavgift, 60 kr DHL-frakt, 14 dagars ångerrätt och NeoLifes 100 % nöjd-kund-returrätt.\n'
+            '- Återförsäljare: 525 kr år 1 (förnyelse 500 kr/år), 0 kr frakt på Stående order, 30 dagars ångerrätt och 12 månaders 90 % återköpsgaranti.\n'
+            '- Inga krav på försäljning eller minimibeställning.\n\n'
+            'Se alla villkor, kundpriser per användning och fraktkalkylator utan inloggning:\n{url}\n\n'
+            'Oberoende NeoLife-återförsäljare: Jarmo Halonen (Sponsor-ID 41-830928).'
         ),
-        'pin_title': 'Hushållskalkyl 1 500 kr/mån: +3 075 kr netto år 1',
-        'pin_desc': 'Räkna på hushållets årsbesparing efter fast årsavgift i LevNytts kostnadsfria sparkalkylator.',
-        'keywords': 'familjebudget, spara pengar, kosttillskott, neolife, kalkylator',
+        'pin_title': 'NeoLife i Sverige: ångerrätt, garantier och avgifter i korthet',
+        'pin_desc': 'Öppen sammanställning av kundkonto vs återförsäljare: 525 kr startavgift, fraktregler, 30 dagars ångerrätt och 90 % återköp.',
+        'keywords': 'neolife villkor, ångerrätt, garantier, konsumentguide, kalkylator',
     },
     {
         'slug': 'finns-det-billigare-alternativ',
         'board': 'historia',
         'kicker': 'KONSUMENTVAL · INGA SÄLJKRAV',
-        'headline': 'De flesta blir medlemmar för rabatten, inte för att sälja',
+        'headline': 'De flesta registrerar sig för eget bruk, inte för att sälja',
         'stat_big': '0 kr säljkrav',
         'stat_sub': 'Ingen minimibeställning, inget lagerkrav och 30 dagars ångerrätt',
         'bullets': [
-            'Du väljer själv om du bara vill handla för eget bruk till återförsäljarpris.',
+            'Du väljer själv om du bara vill handla för eget bruk med återförsäljarvillkor.',
             'Jämför alltid vanlig kund (0 kr årsavgift, 60 kr DHL-frakt) mot återförsäljare innan du bestämmer dig.',
-            'Alla avgifter och villkor redovisas öppet innan du klickar vidare.',
+            'Alla avgifter, fraktregler och returrätt redovisas öppet innan du klickar vidare.',
         ],
         'source': 'Öppen genomgång · LevNytt.se/finns-det-billigare-alternativ',
         'fb_caption': (
             'Många tror att "återförsäljare" betyder att man måste sälja till vänner eller bygga ett lager.\n\n'
-            'I praktiken registrerar sig de flesta enbart som förmånskunder för rabatten på produkter de redan använder, '
+            'I praktiken registrerar sig de flesta enbart för egna regelbundna inköp och fri frakt via Stående order, '
             'helt utan minimibeställning eller försäljningskrav.\n\n'
-            'Jämför kundpris och medlemspris öppet i vår sparkalkylator:\n{url}\n\n'
-            'Oberoende NeoLife-distributör (Sponsor-ID 41-830928). Inga inkomstlöften.'
+            'Jämför kundkonto och återförsäljarvillkor öppet i vår guide:\n{url}\n\n'
+            'Oberoende NeoLife-återförsäljare: Jarmo Halonen (Sponsor-ID 41-830928). Inga inkomstlöften.'
         ),
-        'pin_title': 'Kund vs återförsäljare: jämför rabatt, frakt och villkor',
-        'pin_desc': 'Öppen jämförelse av kundköp och återförsäljarpris utan säljkrav eller minimibeställning. Räkna själv på LevNytt.',
-        'keywords': 'neolife, kund, återförsäljare, rabatt, konsumentguide',
+        'pin_title': 'Kund vs återförsäljare: jämför avgifter, frakt och villkor',
+        'pin_desc': 'Öppen jämförelse av kundkonto och återförsäljarvillkor utan säljkrav eller minimibeställning på LevNytt.',
+        'keywords': 'neolife, kund, återförsäljare, villkor, konsumentguide',
     },
     {
         'slug': 'finns-det-billigare-alternativ',
         'board': 'stadning',
-        'kicker': 'SPARKALKYLATOR · TESTA SJÄLV',
-        'headline': 'Räkna ut ditt verkliga pris på 30 sekunder',
+        'kicker': 'KALKYLATOR · TESTA SJÄLV',
+        'headline': 'Räkna ut verkligt literpris och årsfrakt på 30 sekunder',
         'stat_big': '2 kalkylatorer',
-        'stat_sub': 'Kalkylator 1: LDC & Super 10 per liter · Kalkylator 2: Medlemskapets nettobesparing',
+        'stat_sub': 'Kalkylator 1: LDC & Super 10 per färdig liter · Kalkylator 2: Årlig fraktjämförelse',
         'bullets': [
             'Helt gratis verktyg utan konto, e-postkrav eller säljsamtal.',
-            'Förifyllda svenska riktpriser kontrollerade i december 2026 som du själv kan ändra.',
-            'Vi undersöker och räknar öppet, du bestämmer vad som passar dig.',
+            'Förifyllda svenska rekommenderade kundpriser (SE 09.2026) som du själv kan justera.',
+            'Följ alltid CLP-varningen på etiketten för LDC och Super 10 (ögonirritation).',
         ],
         'source': 'LevNytt.se/finns-det-billigare-alternativ',
         'fb_caption': (
-            'Undrar du om koncentrerade rengöringsmedel eller medlemsrabatt faktiskt sparar pengar för just dig?\n\n'
-            'På LevNytt finns två öppna kalkylatorer där du själv matar in priser och månadsnivå och direkt ser:\n'
-            '1. Verkligt literpris för färdigblandad LDC och Super 10.\n'
-            '2. Nettobesparing efter årsavgift år 1 och år 2.\n\n'
+            'Undrar du vad koncentrerade rengöringsmedel och årlig frakt faktiskt kostar för just ditt hushåll?\n\n'
+            'På LevNytt finns två öppna kalkylatorer där du själv matar in priser och antal beställningar:\n'
+            '1. Verkligt literpris för färdigblandad LDC (1:5) och Super 10 (1:10 / 1:3) - följ alltid etikettens CLP-varning.\n'
+            '2. Årlig fraktjämförelse mellan vanliga kundbeställningar (60 kr/order) och Stående order (0 kr frakt).\n\n'
             'Testa direkt utan inloggning:\n{url}\n\n'
-            'Oberoende NeoLife-distributör (Sponsor-ID 41-830928).'
+            'Oberoende NeoLife-återförsäljare: Jarmo Halonen (Sponsor-ID 41-830928).'
         ),
-        'pin_title': 'Sparkalkylator: räkna ut literpris och medlemsbesparing',
-        'pin_desc': 'Två öppna svenska kalkylatorer på LevNytt.se för att jämföra koncentrat per liter och nettorabatt efter årsavgift.',
-        'keywords': 'sparkalkylator, spara pengar, literpris, hushållsekonomi, levnytt',
+        'pin_title': 'Kalkylator: räkna ut literpris för koncentrat och årsfrakt',
+        'pin_desc': 'Två öppna svenska kalkylatorer på LevNytt.se för att jämföra koncentrat per liter (LDC & Super 10) och årlig fraktkostnad.',
+        'keywords': 'kalkylator, literpris, frakt, hushållsekonomi, levnytt',
     },
 ]
 

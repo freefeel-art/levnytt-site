@@ -69,8 +69,8 @@
   },
   "shop_path": "/i/shop/home-care/ldc.html",
   "media": {
-    "og_image": "https://levnytt.se/assets/brand/og-brand.png",
-    "hero_image": "https://levnytt.se/assets/brand/og-brand.png"
+    "og_image": "https://levnytt.se/images/products/ldc.webp",
+    "hero_image": "https://levnytt.se/images/products/ldc.webp"
   },
   "related_product_ids": [
     "entity_super_10",
@@ -84,6 +84,19 @@
     "Vad är LDC och hur används det?",
     "Hur mycket kan man spara med LDC?"
   ],
-  "last_verified": "2026-06-30",
-  "entity_version": 1
+  "last_verified": "2026-12-26",
+  "entity_version": 1,
+  "official_resources": {
+    "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/LDC/label.pdf",
+    "customer_flyer_pdf": "https://neolifemedia.com/ne/market/se/productinformation/flyersbrochures/home-care-brochure-11-2019-se.pdf"
+  },
+  "clp_safety": {
+    "signal_word": "Varning",
+    "hazard_statements": [
+      "H315 Irriterar huden (koncentrat)",
+      "H319 Orsakar allvarlig ögonirritation"
+    ],
+    "ufi": "C5DS-W16Q-W00A-K0SA",
+    "phosphate_free": true
+  }
 }

@@ -38,8 +38,8 @@
   },
   "shop_path": "/i/shop/personal-care/rich-shampoo.html",
   "media": {
-    "og_image": "https://levnytt.se/assets/brand/og-brand.png",
-    "hero_image": "https://levnytt.se/assets/brand/og-brand.png"
+    "og_image": "https://levnytt.se/images/products/rich-revitalizing-shampoo.webp",
+    "hero_image": "https://levnytt.se/images/products/rich-revitalizing-shampoo.webp"
   },
   "related_product_ids": [
     "entity_mild_shampoo",
@@ -48,6 +48,14 @@
   "faq_references": [
     "Vad är skillnaden mellan Rich och Mild Revitalizing Shampoo?"
   ],
-  "last_verified": "2026-06-30",
-  "entity_version": 1
+  "last_verified": "2026-12-26",
+  "entity_version": 1,
+  "official_resources": {
+    "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/RichShampoo/label.pdf"
+  },
+  "cosmos_organic": {
+    "certified": false,
+    "sulfate_free": false,
+    "contains_sles": true
+  }
 }

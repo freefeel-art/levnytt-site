@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-08-24T05:50:30+00:00",
-  "production_page_count": 145,
+  "generated_at": "2026-12-26T18:36:34+00:00",
+  "production_page_count": 158,
   "family_counts": {
-    "authority-editorial-trust": 5,
+    "authority-editorial-trust": 4,
     "home-editorial-hub": 2,
-    "informational-article": 99,
+    "informational-article": 111,
     "library-category-index": 1,
-    "product-category": 36,
+    "product-category": 38,
     "utility-legal": 2
   },
   "duplicates": {
@@ -831,7 +831,7 @@
       "issues": []
     },
     {
-      "url": "https://levnytt.se/neolife-kosttillskott",
+      "url": "https://levnytt.se/neolife-kosttillskott/",
       "file": "neolife-kosttillskott/index.html",
       "current_template_family": "product-category",
       "h1_count": 1,
@@ -839,7 +839,7 @@
       "issues": []
     },
     {
-      "url": "https://levnytt.se/neolife-fibre-tablets",
+      "url": "https://levnytt.se/neolife-fibre-tablets/",
       "file": "neolife-fibre-tablets/index.html",
       "current_template_family": "product-category",
       "h1_count": 1,
@@ -847,7 +847,7 @@
       "issues": []
     },
     {
-      "url": "https://levnytt.se/neolife-sustained-vitamin-c",
+      "url": "https://levnytt.se/neolife-sustained-vitamin-c/",
       "file": "neolife-sustained-vitamin-c/index.html",
       "current_template_family": "product-category",
       "h1_count": 1,
@@ -881,6 +881,14 @@
     {
       "url": "https://levnytt.se/nattblindhet",
       "file": "content/articles/nattblindhet/nattblindhet.html",
+      "current_template_family": "informational-article",
+      "h1_count": 1,
+      "missing_local_images": [],
+      "issues": []
+    },
+    {
+      "url": "https://levnytt.se/nitrat",
+      "file": "content/articles/nitrat.html",
       "current_template_family": "informational-article",
       "h1_count": 1,
       "missing_local_images": [],
@@ -953,7 +961,7 @@
     {
       "url": "https://levnytt.se/forsknings-faq",
       "file": "content/articles/forsknings-faq.html",
-      "current_template_family": "authority-editorial-trust",
+      "current_template_family": "informational-article",
       "h1_count": 1,
       "missing_local_images": [],
       "issues": []
@@ -1161,6 +1169,102 @@
     {
       "url": "https://levnytt.se/vilken-magnesiumform-ar-bast",
       "file": "content/articles/vilken-magnesiumform-ar-bast.html",
+      "current_template_family": "informational-article",
+      "h1_count": 1,
+      "missing_local_images": [],
+      "issues": []
+    },
+    {
+      "url": "https://levnytt.se/haravfall",
+      "file": "content/articles/haravfall.html",
+      "current_template_family": "informational-article",
+      "h1_count": 1,
+      "missing_local_images": [],
+      "issues": []
+    },
+    {
+      "url": "https://levnytt.se/c-vitamin",
+      "file": "content/articles/c-vitamin.html",
+      "current_template_family": "informational-article",
+      "h1_count": 1,
+      "missing_local_images": [],
+      "issues": []
+    },
+    {
+      "url": "https://levnytt.se/neolife-vegan-d",
+      "file": "neolife-vegan-d.html",
+      "current_template_family": "product-category",
+      "h1_count": 1,
+      "missing_local_images": [],
+      "issues": []
+    },
+    {
+      "url": "https://levnytt.se/kreatin-for-kvinnor",
+      "file": "kreatin-for-kvinnor.html",
+      "current_template_family": "informational-article",
+      "h1_count": 1,
+      "missing_local_images": [],
+      "issues": []
+    },
+    {
+      "url": "https://levnytt.se/d-vitamin-och-k2",
+      "file": "d-vitamin-och-k2.html",
+      "current_template_family": "informational-article",
+      "h1_count": 1,
+      "missing_local_images": [],
+      "issues": []
+    },
+    {
+      "url": "https://levnytt.se/kreatin-biverkningar-haravfall-njurar",
+      "file": "kreatin-biverkningar-haravfall-njurar.html",
+      "current_template_family": "informational-article",
+      "h1_count": 1,
+      "missing_local_images": [],
+      "issues": []
+    },
+    {
+      "url": "https://levnytt.se/zink-biverkningar-koppar",
+      "file": "zink-biverkningar-koppar.html",
+      "current_template_family": "informational-article",
+      "h1_count": 1,
+      "missing_local_images": [],
+      "issues": []
+    },
+    {
+      "url": "https://levnytt.se/neolife-sverige-arlig-genomgang",
+      "file": "neolife-sverige-arlig-genomgang.html",
+      "current_template_family": "product-category",
+      "h1_count": 1,
+      "missing_local_images": [],
+      "issues": []
+    },
+    {
+      "url": "https://levnytt.se/lonar-sig-525-kr-registrering-neolife",
+      "file": "lonar-sig-525-kr-registrering-neolife.html",
+      "current_template_family": "informational-article",
+      "h1_count": 1,
+      "missing_local_images": [],
+      "issues": []
+    },
+    {
+      "url": "https://levnytt.se/aloe-vera-gel-hud-ansikte",
+      "file": "aloe-vera-gel-hud-ansikte.html",
+      "current_template_family": "informational-article",
+      "h1_count": 1,
+      "missing_local_images": [],
+      "issues": []
+    },
+    {
+      "url": "https://levnytt.se/sulfatfritt-schampo",
+      "file": "sulfatfritt-schampo.html",
+      "current_template_family": "informational-article",
+      "h1_count": 1,
+      "missing_local_images": [],
+      "issues": []
+    },
+    {
+      "url": "https://levnytt.se/ekologisk-hudvard-cosmos-guide",
+      "file": "ekologisk-hudvard-cosmos-guide.html",
       "current_template_family": "informational-article",
       "h1_count": 1,
       "missing_local_images": [],

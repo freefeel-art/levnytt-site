@@ -4,10 +4,12 @@
   "category": "home_care",
   "entity_version": 1,
   "ingredients": [],
-  "last_verified": "2026-09-24",
+  "last_verified": "2026-12-26",
   "locale": "sv",
   "media": {
-    "official_catalog_image": "/thumb/799/350x350/19.jpg"
+    "official_catalog_image": "/thumb/799/350x350/19.jpg",
+    "og_image": "https://levnytt.se/images/products/super-10.webp",
+    "hero_image": "https://levnytt.se/images/products/super-10.webp"
   },
   "neoLife_code": 19,
   "packaging": {},
@@ -21,5 +23,17 @@
     "verified_at": "2026-09-24T17:08:20.924292+00:00"
   },
   "summary": "Produktfakta behöver kompletteras från verifierade officiella källor.",
-  "usage": {}
+  "usage": {},
+  "official_resources": {
+    "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/Super10/label.pdf",
+    "customer_flyer_pdf": "https://neolifemedia.com/ne/market/se/productinformation/flyersbrochures/home-care-brochure-11-2019-se.pdf"
+  },
+  "clp_safety": {
+    "signal_word": "Varning",
+    "hazard_statements": [
+      "H319 Orsakar allvarlig ögonirritation"
+    ],
+    "ufi": "CCSJ-43DN-X00F-1WVQ",
+    "phosphate_free": false
+  }
 }

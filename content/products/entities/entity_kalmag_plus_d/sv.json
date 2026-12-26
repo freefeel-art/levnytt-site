@@ -52,8 +52,8 @@
   },
   "shop_path": "/i/shop/nutrition/kal-mag-plus-d.html",
   "media": {
-    "og_image": "https://levnytt.se/assets/brand/og-brand.png",
-    "hero_image": "https://levnytt.se/assets/brand/og-brand.png"
+    "og_image": "https://levnytt.se/images/products/kalmag-plus-d.webp",
+    "hero_image": "https://levnytt.se/images/products/kalmag-plus-d.webp"
   },
   "related_product_ids": [
     "entity_magnesium_complex",
@@ -79,6 +79,9 @@
       "label": "J Am Osteopath Assoc 2018: Magnesium aktiverar D-vitamin och reglerar PTH"
     }
   ],
-  "last_verified": "2026-06-30",
-  "entity_version": 1
+  "last_verified": "2026-12-26",
+  "entity_version": 1,
+  "official_resources": {
+    "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/KalMagPlusVitaminD/label.pdf"
+  }
 }

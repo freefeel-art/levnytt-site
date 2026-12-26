@@ -3,11 +3,10 @@
     "version": "2.0",
     "currency": "SEK",
     "sources": [
-      "NeoLife Kundprislista Sverige 09.2026 (1683SE 09.2026)",
-      "NeoLife Återförsäljarprislista Sverige 09.2026 (1701/SE 09.2026)",
-      "se.neolifeshop.com live verification 2026-12-23"
+      "NeoLife Kundprislista Sverige 09.2026 (1683SE 09.2026): https://neolifemedia.com/ne/market/se/pricelists/cust_pricelist-se.pdf",
+      "se.neolifeshop.com live verification 2026-12-26"
     ],
-    "last_updated": "2026-12-23",
+    "last_updated": "2026-12-26",
     "registration_fees_sek": {
       "basic_business_kit_12m_exkl_moms": 420,
       "basic_business_kit_12m_inkl_moms": 525,
@@ -30,49 +29,195 @@
       "distributor_250pv_plus_home_inkl_moms": 62.5,
       "distributor_standing_order_inkl_moms": 0
     },
-    "description": "All NeoLife Sweden product prices synced from official 09.2026 customer and distributor pricelists (verified live 2026-12-23)."
+    "description": "Public NeoLife Sweden recommended customer prices synced from official 09.2026 customer pricelist (1683SE 09.2026).",
+    "pricing_policy": "NeoLife Rulebook SE Sec. B §21: public dataset contains recommended customer prices (rekommenderat kundpris inkl. moms) and public registration/shipping fees only. Distributor prices require login or personal contact."
   },
-  "standing_order_packs": [
-    {"code": 6720, "name": "Vitality paket (Carotenoid Complex, Formula IV, Tre-en-en, Omega-3 Plus)", "pv": 105, "bv": 1616, "price_exkl_moms": 1632.07, "price_inkl_moms": 1730.00, "shipping_inkl_moms": 0},
-    {"code": 6731, "name": "Pro Vitality+ -paket (3 x 30 sachéer)", "pv": 102, "bv": 1407, "price_exkl_moms": 1410.38, "price_inkl_moms": 1495.00, "shipping_inkl_moms": 0},
-    {"code": 6781, "name": "Frukostpaket (2 x NeoLifeShake + 1 x Pro Vitality+, valfri smak 6781-6786)", "pv": 100, "bv": 1591, "price_exkl_moms": 1566.04, "price_inkl_moms": 1660.00, "shipping_inkl_moms": 0}
-  ],
   "categories": [
     {
       "id": "supplements",
       "label_sv": "Kosttillskott",
       "vat_pct": 6,
       "products": [
-        {"code": 551, "name": "Sustained Release Vitamin-C", "packaging": "120 tab", "customer_price": 368, "distributor_price_exkl_moms": 274, "distributor_price": 290, "pv": 18, "bv": 261, "savings_sek": 78, "savings_pct": 21.1},
-        {"code": 552, "name": "All C", "packaging": "120 tuggtab", "customer_price": 267, "distributor_price_exkl_moms": 198, "distributor_price": 210, "pv": 10, "bv": 185, "savings_sek": 57, "savings_pct": 21.4},
-        {"code": 555, "name": "Garlic Allium Complex", "packaging": "60 tab", "customer_price": 242, "distributor_price_exkl_moms": 180, "distributor_price": 191, "pv": 12, "bv": 170, "savings_sek": 51, "savings_pct": 21.2},
-        {"code": 560, "name": "Acidophilus Plus", "packaging": "60 kaps", "customer_price": 520, "distributor_price_exkl_moms": 386, "distributor_price": 409, "pv": 18, "bv": 359, "savings_sek": 111, "savings_pct": 21.3},
-        {"code": 562, "name": "Wheat Germ Oil with Vitamin E", "packaging": "100 kaps", "customer_price": 399, "distributor_price_exkl_moms": 297, "distributor_price": 315, "pv": 16, "bv": 289, "savings_sek": 84, "savings_pct": 21.1},
-        {"code": 566, "name": "Carotenoid Complex", "packaging": "90 kaps", "customer_price": 758, "distributor_price_exkl_moms": 562, "distributor_price": 596, "pv": 29, "bv": 521, "savings_sek": 162, "savings_pct": 21.4},
-        {"code": 576, "name": "Formula IV", "packaging": "100 kaps", "customer_price": 555, "distributor_price_exkl_moms": 412, "distributor_price": 437, "pv": 20, "bv": 387, "savings_sek": 118, "savings_pct": 21.3},
-        {"code": 590, "name": "Multi", "packaging": "60 tab", "customer_price": 256, "distributor_price_exkl_moms": 190, "distributor_price": 201, "pv": 8, "bv": 178, "savings_sek": 55, "savings_pct": 21.3},
-        {"code": 691, "name": "Formula IV Plus", "packaging": "60 tab/kaps", "customer_price": 500, "distributor_price_exkl_moms": 371, "distributor_price": 393, "pv": 24, "bv": 349, "savings_sek": 107, "savings_pct": 21.3},
-        {"code": 724, "name": "Kal-Mag Plus D", "packaging": "180 tab", "customer_price": 248, "distributor_price_exkl_moms": 184, "distributor_price": 195, "pv": 12, "bv": 174, "savings_sek": 53, "savings_pct": 21.4},
-        {"code": 731, "name": "Aloe Vera Plus", "packaging": "1 l", "customer_price": 231, "distributor_price_exkl_moms": 171, "distributor_price": 181, "pv": 10, "bv": 163, "savings_sek": 50, "savings_pct": 21.5},
-        {"code": 735, "name": "Tre", "packaging": "750 ml", "customer_price": 506, "distributor_price_exkl_moms": 376, "distributor_price": 399, "pv": 28, "bv": 360, "savings_sek": 107, "savings_pct": 21.2},
-        {"code": 740, "name": "Vita-Squares", "packaging": "180 tuggtab", "customer_price": 366, "distributor_price_exkl_moms": 272, "distributor_price": 288, "pv": 13, "bv": 255, "savings_sek": 78, "savings_pct": 21.2},
-        {"code": 789, "name": "Betaguard", "packaging": "90 tab", "customer_price": 365, "distributor_price_exkl_moms": 271, "distributor_price": 287, "pv": 17, "bv": 262, "savings_sek": 78, "savings_pct": 21.3},
-        {"code": 790, "name": "Flavonoid Complex", "packaging": "60 tab", "customer_price": 293, "distributor_price_exkl_moms": 217, "distributor_price": 230, "pv": 14, "bv": 203, "savings_sek": 63, "savings_pct": 21.5},
-        {"code": 800, "name": "Botanical Balance", "packaging": "120 tab", "customer_price": 711, "distributor_price_exkl_moms": 528, "distributor_price": 560, "pv": 33, "bv": 501, "savings_sek": 151, "savings_pct": 21.3},
-        {"code": 805, "name": "Magnesium Complex", "packaging": "60 tab", "customer_price": 233, "distributor_price_exkl_moms": 173, "distributor_price": 183, "pv": 11, "bv": 165, "savings_sek": 50, "savings_pct": 21.3},
-        {"code": 820, "name": "Resp-X", "packaging": "90 tab", "customer_price": 271, "distributor_price_exkl_moms": 201, "distributor_price": 213, "pv": 12, "bv": 192, "savings_sek": 58, "savings_pct": 21.4},
-        {"code": 830, "name": "Chelated Zinc", "packaging": "90 tab", "customer_price": 219, "distributor_price_exkl_moms": 163, "distributor_price": 173, "pv": 10, "bv": 155, "savings_sek": 46, "savings_pct": 21.1},
-        {"code": 840, "name": "UpBeet", "packaging": "30 port", "customer_price": 818, "distributor_price_exkl_moms": 607, "distributor_price": 643, "pv": 32, "bv": 575, "savings_sek": 175, "savings_pct": 21.3},
-        {"code": 850, "name": "Fibre Tablets", "packaging": "120 tab", "customer_price": 251, "distributor_price_exkl_moms": 187, "distributor_price": 198, "pv": 10, "bv": 177, "savings_sek": 53, "savings_pct": 21.0},
-        {"code": 860, "name": "Elevate", "packaging": "30 port", "customer_price": 661, "distributor_price_exkl_moms": 491, "distributor_price": 520, "pv": 28, "bv": 455, "savings_sek": 141, "savings_pct": 21.3},
-        {"code": 865, "name": "Vegan D", "packaging": "120 tab", "customer_price": 216, "distributor_price_exkl_moms": 160, "distributor_price": 170, "pv": 9, "bv": 151, "savings_sek": 46, "savings_pct": 21.5},
-        {"code": 870, "name": "Creatine", "packaging": "309 g pulver", "customer_price": 417, "distributor_price_exkl_moms": 310, "distributor_price": 329, "pv": 18, "bv": 293, "savings_sek": 88, "savings_pct": 21.2},
-        {"code": 892, "name": "Cruciferous Plus", "packaging": "60 tab", "customer_price": 310, "distributor_price_exkl_moms": 230, "distributor_price": 244, "pv": 16, "bv": 215, "savings_sek": 66, "savings_pct": 21.4},
-        {"code": 927, "name": "Tre-en-en", "packaging": "120 kaps", "customer_price": 562, "distributor_price_exkl_moms": 417, "distributor_price": 442, "pv": 34, "bv": 399, "savings_sek": 120, "savings_pct": 21.3},
-        {"code": 929, "name": "Omega-3 Plus", "packaging": "90 kaps", "customer_price": 434, "distributor_price_exkl_moms": 323, "distributor_price": 342, "pv": 22, "bv": 309, "savings_sek": 92, "savings_pct": 21.1},
-        {"code": 930, "name": "CoQ10", "packaging": "60 kaps", "customer_price": 604, "distributor_price_exkl_moms": 448, "distributor_price": 475, "pv": 34, "bv": 425, "savings_sek": 129, "savings_pct": 21.4},
-        {"code": 935, "name": "Bio-Tone", "packaging": "120 tab", "customer_price": 543, "distributor_price_exkl_moms": 403, "distributor_price": 427, "pv": 27, "bv": 381, "savings_sek": 116, "savings_pct": 21.3},
-        {"code": 942, "name": "Pro Vitality+", "packaging": "30 sachéer", "customer_price": 666, "distributor_price_exkl_moms": 495, "distributor_price": 525, "pv": 34, "bv": 469, "savings_sek": 141, "savings_pct": 21.2}
+        {
+          "code": 551,
+          "name": "Sustained Release Vitamin-C",
+          "packaging": "120 tab",
+          "customer_price": 368
+        },
+        {
+          "code": 552,
+          "name": "All C",
+          "packaging": "120 tuggtab",
+          "customer_price": 267
+        },
+        {
+          "code": 555,
+          "name": "Garlic Allium Complex",
+          "packaging": "60 tab",
+          "customer_price": 242
+        },
+        {
+          "code": 560,
+          "name": "Acidophilus Plus",
+          "packaging": "60 kaps",
+          "customer_price": 520
+        },
+        {
+          "code": 562,
+          "name": "Wheat Germ Oil with Vitamin E",
+          "packaging": "100 kaps",
+          "customer_price": 399
+        },
+        {
+          "code": 566,
+          "name": "Carotenoid Complex",
+          "packaging": "90 kaps",
+          "customer_price": 758
+        },
+        {
+          "code": 576,
+          "name": "Formula IV",
+          "packaging": "100 kaps",
+          "customer_price": 555
+        },
+        {
+          "code": 590,
+          "name": "Multi",
+          "packaging": "60 tab",
+          "customer_price": 256
+        },
+        {
+          "code": 691,
+          "name": "Formula IV Plus",
+          "packaging": "60 tab/kaps",
+          "customer_price": 500
+        },
+        {
+          "code": 724,
+          "name": "Kal-Mag Plus D",
+          "packaging": "180 tab",
+          "customer_price": 248
+        },
+        {
+          "code": 731,
+          "name": "Aloe Vera Plus",
+          "packaging": "1 l",
+          "customer_price": 231
+        },
+        {
+          "code": 735,
+          "name": "Tre",
+          "packaging": "750 ml",
+          "customer_price": 506
+        },
+        {
+          "code": 740,
+          "name": "Vita-Squares",
+          "packaging": "180 tuggtab",
+          "customer_price": 366
+        },
+        {
+          "code": 789,
+          "name": "Betaguard",
+          "packaging": "90 tab",
+          "customer_price": 365
+        },
+        {
+          "code": 790,
+          "name": "Flavonoid Complex",
+          "packaging": "60 tab",
+          "customer_price": 293
+        },
+        {
+          "code": 800,
+          "name": "Botanical Balance",
+          "packaging": "120 tab",
+          "customer_price": 711
+        },
+        {
+          "code": 805,
+          "name": "Magnesium Complex",
+          "packaging": "60 tab",
+          "customer_price": 233
+        },
+        {
+          "code": 820,
+          "name": "Resp-X",
+          "packaging": "90 tab",
+          "customer_price": 271
+        },
+        {
+          "code": 830,
+          "name": "Chelated Zinc",
+          "packaging": "90 tab",
+          "customer_price": 219
+        },
+        {
+          "code": 840,
+          "name": "UpBeet",
+          "packaging": "30 port",
+          "customer_price": 818
+        },
+        {
+          "code": 850,
+          "name": "Fibre Tablets",
+          "packaging": "120 tab",
+          "customer_price": 251
+        },
+        {
+          "code": 860,
+          "name": "Elevate",
+          "packaging": "30 port",
+          "customer_price": 661
+        },
+        {
+          "code": 865,
+          "name": "Vegan D",
+          "packaging": "120 tab",
+          "customer_price": 216
+        },
+        {
+          "code": 870,
+          "name": "Creatine",
+          "packaging": "309 g pulver",
+          "customer_price": 417
+        },
+        {
+          "code": 892,
+          "name": "Cruciferous Plus",
+          "packaging": "60 tab",
+          "customer_price": 310
+        },
+        {
+          "code": 927,
+          "name": "Tre-en-en",
+          "packaging": "120 kaps",
+          "customer_price": 562
+        },
+        {
+          "code": 929,
+          "name": "Omega-3 Plus",
+          "packaging": "90 kaps",
+          "customer_price": 434
+        },
+        {
+          "code": 930,
+          "name": "CoQ10",
+          "packaging": "60 kaps",
+          "customer_price": 604
+        },
+        {
+          "code": 935,
+          "name": "Bio-Tone",
+          "packaging": "120 tab",
+          "customer_price": 543
+        },
+        {
+          "code": 942,
+          "name": "Pro Vitality+",
+          "packaging": "30 sachéer",
+          "customer_price": 666
+        }
       ]
     },
     {
@@ -80,11 +225,36 @@
       "label_sv": "Viktkontroll",
       "vat_pct": 6,
       "products": [
-        {"code": 915, "name": "NeoLifeShake Creamy Vanilla", "packaging": "15 sachéer", "customer_price": 776, "distributor_price_exkl_moms": 577, "distributor_price": 612, "pv": 33, "bv": 561, "savings_sek": 164, "savings_pct": 21.2},
-        {"code": 916, "name": "NeoLifeShake Rich Chocolate", "packaging": "15 sachéer", "customer_price": 776, "distributor_price_exkl_moms": 577, "distributor_price": 612, "pv": 33, "bv": 561, "savings_sek": 164, "savings_pct": 21.2},
-        {"code": 917, "name": "NeoLifeShake Berries n' Cream", "packaging": "15 sachéer", "customer_price": 776, "distributor_price_exkl_moms": 577, "distributor_price": 612, "pv": 33, "bv": 561, "savings_sek": 164, "savings_pct": 21.2},
-        {"code": 920, "name": "NeoLifeTea", "packaging": "15 st (30 portioner)", "customer_price": 427, "distributor_price_exkl_moms": 318, "distributor_price": 337, "pv": 18, "bv": 307, "savings_sek": 90, "savings_pct": 21.1},
-        {"code": 950, "name": "NeoLifeBar Frukt & Nötter", "packaging": "15 st", "customer_price": 502, "distributor_price_exkl_moms": 392, "distributor_price": 416, "pv": 30, "bv": 255, "savings_sek": 86, "savings_pct": 17.2}
+        {
+          "code": 915,
+          "name": "NeoLifeShake Creamy Vanilla",
+          "packaging": "15 sachéer",
+          "customer_price": 776
+        },
+        {
+          "code": 916,
+          "name": "NeoLifeShake Rich Chocolate",
+          "packaging": "15 sachéer",
+          "customer_price": 776
+        },
+        {
+          "code": 917,
+          "name": "NeoLifeShake Berries n' Cream",
+          "packaging": "15 sachéer",
+          "customer_price": 776
+        },
+        {
+          "code": 920,
+          "name": "NeoLifeTea",
+          "packaging": "15 st (30 portioner)",
+          "customer_price": 427
+        },
+        {
+          "code": 950,
+          "name": "NeoLifeBar Frukt & Nötter",
+          "packaging": "15 st",
+          "customer_price": 502
+        }
       ]
     },
     {
@@ -92,14 +262,54 @@
       "label_sv": "Golden Rengöring",
       "vat_pct": 25,
       "products": [
-        {"code": 16, "name": "Super 10 grovrengöringsmedel", "packaging": "1 l", "customer_price": 262, "distributor_price_exkl_moms": 165, "distributor_price": 206, "pv": 10, "bv": 162, "savings_sek": 56, "savings_pct": 21.3},
-        {"code": 17, "name": "Super 10 grovrengöringsmedel", "packaging": "5 l", "customer_price": 1065, "distributor_price_exkl_moms": 672, "distributor_price": 840, "pv": 35, "bv": 667, "savings_sek": 225, "savings_pct": 21.1},
-        {"code": 18, "name": "Super 10 grovrengöringsmedel", "packaging": "10 l", "customer_price": 2053, "distributor_price_exkl_moms": 1232, "distributor_price": 1540, "pv": 65, "bv": 1274, "savings_sek": 513, "savings_pct": 25.0},
-        {"code": 19, "name": "Super 10 grovrengöringsmedel", "packaging": "25 l", "customer_price": 4654, "distributor_price_exkl_moms": 2792, "distributor_price": 3490, "pv": 150, "bv": 2849, "savings_sek": 1164, "savings_pct": 25.0},
-        {"code": 21, "name": "LDC disk- & lättrengöringsmedel/handtvål", "packaging": "1 l", "customer_price": 276, "distributor_price_exkl_moms": 174, "distributor_price": 218, "pv": 10, "bv": 173, "savings_sek": 58, "savings_pct": 21.2},
-        {"code": 25, "name": "LDC disk- & lättrengöringsmedel/handtvål", "packaging": "5 l", "customer_price": 1124, "distributor_price_exkl_moms": 710, "distributor_price": 888, "pv": 35, "bv": 702, "savings_sek": 236, "savings_pct": 21.0},
-        {"code": 42, "name": "Soft sköljmedel", "packaging": "1 l", "customer_price": 263, "distributor_price_exkl_moms": 166, "distributor_price": 208, "pv": 10, "bv": 164, "savings_sek": 55, "savings_pct": 21.1},
-        {"code": 144, "name": "G1 tvättmedel", "packaging": "5 kg", "customer_price": 750, "distributor_price_exkl_moms": 473, "distributor_price": 591, "pv": 30, "bv": 459, "savings_sek": 159, "savings_pct": 21.2}
+        {
+          "code": 16,
+          "name": "Super 10 grovrengöringsmedel",
+          "packaging": "1 l",
+          "customer_price": 262
+        },
+        {
+          "code": 17,
+          "name": "Super 10 grovrengöringsmedel",
+          "packaging": "5 l",
+          "customer_price": 1065
+        },
+        {
+          "code": 18,
+          "name": "Super 10 grovrengöringsmedel",
+          "packaging": "10 l",
+          "customer_price": 2053
+        },
+        {
+          "code": 19,
+          "name": "Super 10 grovrengöringsmedel",
+          "packaging": "25 l",
+          "customer_price": 4654
+        },
+        {
+          "code": 21,
+          "name": "LDC disk- & lättrengöringsmedel/handtvål",
+          "packaging": "1 l",
+          "customer_price": 276
+        },
+        {
+          "code": 25,
+          "name": "LDC disk- & lättrengöringsmedel/handtvål",
+          "packaging": "5 l",
+          "customer_price": 1124
+        },
+        {
+          "code": 42,
+          "name": "Soft sköljmedel",
+          "packaging": "1 l",
+          "customer_price": 263
+        },
+        {
+          "code": 144,
+          "name": "G1 tvättmedel",
+          "packaging": "5 kg",
+          "customer_price": 750
+        }
       ]
     },
     {
@@ -107,12 +317,42 @@
       "label_sv": "Hår & Kroppsvård",
       "vat_pct": 25,
       "products": [
-        {"code": 310, "name": "Rich Revitalizing Shampoo", "packaging": "250 ml", "customer_price": 171, "distributor_price_exkl_moms": 108, "distributor_price": 135, "pv": 6, "bv": 106, "savings_sek": 36, "savings_pct": 21.1},
-        {"code": 311, "name": "Mild Revitalizing Shampoo", "packaging": "250 ml", "customer_price": 171, "distributor_price_exkl_moms": 108, "distributor_price": 135, "pv": 6, "bv": 106, "savings_sek": 36, "savings_pct": 21.1},
-        {"code": 312, "name": "Enriching Conditioner", "packaging": "250 ml", "customer_price": 163, "distributor_price_exkl_moms": 103, "distributor_price": 129, "pv": 6, "bv": 104, "savings_sek": 34, "savings_pct": 21.0},
-        {"code": 314, "name": "Refreshing Bath & Shower Gel", "packaging": "250 ml", "customer_price": 214, "distributor_price_exkl_moms": 135, "distributor_price": 169, "pv": 8, "bv": 130, "savings_sek": 45, "savings_pct": 21.1},
-        {"code": 315, "name": "Moisturizing Hand & Body Lotion", "packaging": "250 ml", "customer_price": 172, "distributor_price_exkl_moms": 109, "distributor_price": 136, "pv": 6, "bv": 109, "savings_sek": 36, "savings_pct": 20.8},
-        {"code": 316, "name": "Aloe Vera Gel", "packaging": "100 ml", "customer_price": 213, "distributor_price_exkl_moms": 134, "distributor_price": 168, "pv": 8, "bv": 133, "savings_sek": 45, "savings_pct": 21.4}
+        {
+          "code": 310,
+          "name": "Rich Revitalizing Shampoo",
+          "packaging": "250 ml",
+          "customer_price": 171
+        },
+        {
+          "code": 311,
+          "name": "Mild Revitalizing Shampoo",
+          "packaging": "250 ml",
+          "customer_price": 171
+        },
+        {
+          "code": 312,
+          "name": "Enriching Conditioner",
+          "packaging": "250 ml",
+          "customer_price": 163
+        },
+        {
+          "code": 314,
+          "name": "Refreshing Bath & Shower Gel",
+          "packaging": "250 ml",
+          "customer_price": 214
+        },
+        {
+          "code": 315,
+          "name": "Moisturizing Hand & Body Lotion",
+          "packaging": "250 ml",
+          "customer_price": 172
+        },
+        {
+          "code": 316,
+          "name": "Aloe Vera Gel",
+          "packaging": "100 ml",
+          "customer_price": 213
+        }
       ]
     },
     {
@@ -120,15 +360,60 @@
       "label_sv": "Hudvård",
       "vat_pct": 25,
       "products": [
-        {"code": 360, "name": "Balancing Tonic", "packaging": "100 ml", "customer_price": 330, "distributor_price_exkl_moms": 208, "distributor_price": 260, "pv": 22, "bv": 197, "savings_sek": 70, "savings_pct": 21.2},
-        {"code": 361, "name": "Cleansing Milk", "packaging": "150 ml", "customer_price": 409, "distributor_price_exkl_moms": 258, "distributor_price": 323, "pv": 25, "bv": 244, "savings_sek": 86, "savings_pct": 21.1},
-        {"code": 362, "name": "Cleansing Gel", "packaging": "150 ml", "customer_price": 409, "distributor_price_exkl_moms": 258, "distributor_price": 323, "pv": 25, "bv": 244, "savings_sek": 86, "savings_pct": 21.1},
-        {"code": 364, "name": "Moisturizing Cream", "packaging": "75 ml", "customer_price": 504, "distributor_price_exkl_moms": 317, "distributor_price": 396, "pv": 30, "bv": 301, "savings_sek": 108, "savings_pct": 21.4},
-        {"code": 365, "name": "Ultra Moisturizing Cream", "packaging": "75 ml", "customer_price": 504, "distributor_price_exkl_moms": 317, "distributor_price": 396, "pv": 30, "bv": 301, "savings_sek": 108, "savings_pct": 21.4},
-        {"code": 366, "name": "Hydrating Serum", "packaging": "30 ml", "customer_price": 670, "distributor_price_exkl_moms": 422, "distributor_price": 528, "pv": 42, "bv": 400, "savings_sek": 142, "savings_pct": 21.3},
-        {"code": 367, "name": "Ultra Hydrating Serum", "packaging": "30 ml", "customer_price": 670, "distributor_price_exkl_moms": 422, "distributor_price": 528, "pv": 42, "bv": 400, "savings_sek": 142, "savings_pct": 21.3},
-        {"code": 368, "name": "Insta-Lift Eye Gel", "packaging": "15 ml", "customer_price": 313, "distributor_price_exkl_moms": 197, "distributor_price": 246, "pv": 18, "bv": 187, "savings_sek": 67, "savings_pct": 21.3},
-        {"code": 369, "name": "Rejuvenating Rich Cream", "packaging": "50 ml", "customer_price": 605, "distributor_price_exkl_moms": 381, "distributor_price": 476, "pv": 35, "bv": 354, "savings_sek": 129, "savings_pct": 21.3}
+        {
+          "code": 360,
+          "name": "Balancing Tonic",
+          "packaging": "100 ml",
+          "customer_price": 330
+        },
+        {
+          "code": 361,
+          "name": "Cleansing Milk",
+          "packaging": "150 ml",
+          "customer_price": 409
+        },
+        {
+          "code": 362,
+          "name": "Cleansing Gel",
+          "packaging": "150 ml",
+          "customer_price": 409
+        },
+        {
+          "code": 364,
+          "name": "Moisturizing Cream",
+          "packaging": "75 ml",
+          "customer_price": 504
+        },
+        {
+          "code": 365,
+          "name": "Ultra Moisturizing Cream",
+          "packaging": "75 ml",
+          "customer_price": 504
+        },
+        {
+          "code": 366,
+          "name": "Hydrating Serum",
+          "packaging": "30 ml",
+          "customer_price": 670
+        },
+        {
+          "code": 367,
+          "name": "Ultra Hydrating Serum",
+          "packaging": "30 ml",
+          "customer_price": 670
+        },
+        {
+          "code": 368,
+          "name": "Insta-Lift Eye Gel",
+          "packaging": "15 ml",
+          "customer_price": 313
+        },
+        {
+          "code": 369,
+          "name": "Rejuvenating Rich Cream",
+          "packaging": "50 ml",
+          "customer_price": 605
+        }
       ]
     },
     {
@@ -136,16 +421,66 @@
       "label_sv": "Tillbehör",
       "vat_pct": 25,
       "products": [
-        {"code": 303, "name": "Handsprayflaska", "packaging": "500 ml", "customer_price": 30, "distributor_price_exkl_moms": 22, "distributor_price": 28},
-        {"code": 308, "name": "Blandflaska", "packaging": "500 ml", "customer_price": 25, "distributor_price_exkl_moms": 17, "distributor_price": 21},
-        {"code": 608, "name": "NeoLife Shaker", "packaging": "1 st", "customer_price": 43, "distributor_price_exkl_moms": 31, "distributor_price": 39},
-        {"code": 1573, "name": "Pump till 1 l flaska (plastkork)", "packaging": "1 st", "customer_price": 44},
-        {"code": 1583, "name": "Pump till 250 ml flaska", "packaging": "1 st", "customer_price": 16},
-        {"code": 1584, "name": "Dunkpump 5 l Super 10", "packaging": "1 st", "customer_price": 139, "distributor_price_exkl_moms": 102, "distributor_price": 128},
-        {"code": 1585, "name": "Dunkpump 10 l Super 10", "packaging": "1 st", "customer_price": 63, "distributor_price_exkl_moms": 45, "distributor_price": 56},
-        {"code": 1586, "name": "Dunkpump 5 l LDC", "packaging": "1 st", "customer_price": 91, "distributor_price_exkl_moms": 66, "distributor_price": 83},
-        {"code": 1650, "name": "Vitamin box", "packaging": "1 st", "customer_price": 33},
-        {"code": 5001, "name": "Vitamin box, stor", "packaging": "1 st", "customer_price": 40, "distributor_price_exkl_moms": 30, "distributor_price": 38}
+        {
+          "code": 303,
+          "name": "Handsprayflaska",
+          "packaging": "500 ml",
+          "customer_price": 30
+        },
+        {
+          "code": 308,
+          "name": "Blandflaska",
+          "packaging": "500 ml",
+          "customer_price": 25
+        },
+        {
+          "code": 608,
+          "name": "NeoLife Shaker",
+          "packaging": "1 st",
+          "customer_price": 43
+        },
+        {
+          "code": 1573,
+          "name": "Pump till 1 l flaska (plastkork)",
+          "packaging": "1 st",
+          "customer_price": 44
+        },
+        {
+          "code": 1583,
+          "name": "Pump till 250 ml flaska",
+          "packaging": "1 st",
+          "customer_price": 16
+        },
+        {
+          "code": 1584,
+          "name": "Dunkpump 5 l Super 10",
+          "packaging": "1 st",
+          "customer_price": 139
+        },
+        {
+          "code": 1585,
+          "name": "Dunkpump 10 l Super 10",
+          "packaging": "1 st",
+          "customer_price": 63
+        },
+        {
+          "code": 1586,
+          "name": "Dunkpump 5 l LDC",
+          "packaging": "1 st",
+          "customer_price": 91
+        },
+        {
+          "code": 1650,
+          "name": "Vitamin box",
+          "packaging": "1 st",
+          "customer_price": 33
+        },
+        {
+          "code": 5001,
+          "name": "Vitamin box, stor",
+          "packaging": "1 st",
+          "customer_price": 40
+        }
       ]
     }
   ]

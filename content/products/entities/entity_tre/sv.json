@@ -34,9 +34,12 @@
   },
   "shop_path": "/i/shop/nutrition/tre.html",
   "media": {
-    "og_image": "https://levnytt.se/assets/brand/og-brand.png",
-    "hero_image": "https://levnytt.se/assets/brand/og-brand.png"
+    "og_image": "https://levnytt.se/images/products/tre.webp",
+    "hero_image": "https://levnytt.se/images/products/tre.webp"
   },
-  "last_verified": "2026-06-30",
-  "entity_version": 1
+  "last_verified": "2026-12-26",
+  "entity_version": 1,
+  "official_resources": {
+    "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/Tre/label.pdf"
+  }
 }

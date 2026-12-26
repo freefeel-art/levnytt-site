@@ -43,7 +43,7 @@ VALID_NEOLIFE_SLUG_PREFIXES = frozenset((
     "neolife-kalmag-plus-d", "neolife-shake-bar-tea", "neolife-vitamin-e",
     "neolife-fibre-tablets", "neolife-viktkontroll",
     "neolife-affarsmojlighet", "neolife-all-c", "neolife-vita-squares",
-    "neolife-all-c-vitamin",
+    "neolife-all-c-vitamin", "neolife-sport", "neolife-sverige-arlig-genomgang",
 ))
 
 

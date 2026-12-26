@@ -44,8 +44,8 @@
   },
   "shop_path": "/i/shop/nutrition/chelated-zinc.html",
   "media": {
-    "og_image": "https://levnytt.se/assets/brand/og-brand.png",
-    "hero_image": "https://levnytt.se/assets/brand/og-brand.png"
+    "og_image": "https://levnytt.se/images/products/chelated-zinc.webp",
+    "hero_image": "https://levnytt.se/images/products/chelated-zinc.webp"
   },
   "related_product_ids": [
     "entity_all_c"
@@ -67,6 +67,10 @@
       "label": "Nutrition Research Reviews 2014: Kelaterade mineralers biotillgänglighet"
     }
   ],
-  "last_verified": "2026-06-30",
-  "entity_version": 1
+  "last_verified": "2026-12-26",
+  "entity_version": 1,
+  "official_resources": {
+    "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/ChelatedZink/label.pdf",
+    "customer_flyer_pdf": "https://neolifemedia.com/ne/market/se/productinformation/flyersbrochures/chelated-zink-cust-se.pdf"
+  }
 }

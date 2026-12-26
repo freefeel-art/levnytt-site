@@ -39,13 +39,19 @@
   },
   "shop_path": "/i/shop/personal-care/hand-body-lotion.html",
   "media": {
-    "og_image": "https://levnytt.se/assets/brand/og-brand.png",
-    "hero_image": "https://levnytt.se/assets/brand/og-brand.png"
+    "og_image": "https://levnytt.se/images/products/moisturizing-hand-body-lotion.webp",
+    "hero_image": "https://levnytt.se/images/products/moisturizing-hand-body-lotion.webp"
   },
   "related_product_ids": [
     "entity_bath_shower_gel",
     "entity_aloe_vera_gel"
   ],
-  "last_verified": "2026-06-30",
-  "entity_version": 1
+  "last_verified": "2026-12-26",
+  "entity_version": 1,
+  "official_resources": {
+    "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/HandAndBodyLotion/label.pdf"
+  },
+  "cosmos_organic": {
+    "certified": false
+  }
 }

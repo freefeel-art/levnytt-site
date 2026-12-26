@@ -51,6 +51,16 @@
   "faq_references": [
     "Vad ingår i Golden Home Care-sortimentet?"
   ],
-  "last_verified": "2026-06-30",
-  "entity_version": 1
+  "last_verified": "2026-12-26",
+  "entity_version": 1,
+  "official_resources": {
+    "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/G-One/label.pdf"
+  },
+  "clp_safety": {
+    "signal_word": "Varning",
+    "hazard_statements": [
+      "H319 Orsakar allvarlig ögonirritation"
+    ],
+    "phosphate_free": true
+  }
 }

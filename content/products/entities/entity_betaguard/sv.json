@@ -54,8 +54,8 @@
   },
   "shop_path": "/i/shop/nutrition/beta-guard.html",
   "media": {
-    "og_image": "https://levnytt.se/assets/brand/og-brand.png",
-    "hero_image": "https://levnytt.se/assets/brand/og-brand.png"
+    "og_image": "https://levnytt.se/images/products/betaguard.webp",
+    "hero_image": "https://levnytt.se/images/products/betaguard.webp"
   },
   "related_product_ids": [
     "entity_all_c",
@@ -75,6 +75,9 @@
       "url": "https://pubmed.ncbi.nlm.nih.gov/12198000/"
     }
   ],
-  "last_verified": "2026-06-30",
-  "entity_version": 1
+  "last_verified": "2026-12-26",
+  "entity_version": 1,
+  "official_resources": {
+    "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/BetaGuard/label.pdf"
+  }
 }

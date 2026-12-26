@@ -4,23 +4,64 @@
   "locale": "sv",
   "slug": "neolife-tre-en-en",
   "product_name": "Tre-en-en",
-  "aliases": ["Tre-en-en Kornkoncentrat", "Kornkoncentrat", "Spannmålslipider", "Fytosteroler"],
-  "legacy_codes": [510],
+  "aliases": [
+    "Tre-en-en Kornkoncentrat",
+    "Kornkoncentrat",
+    "Spannmålslipider",
+    "Fytosteroler"
+  ],
+  "legacy_codes": [
+    510
+  ],
   "category": "supplements",
   "subcategory": "phytonutrient",
   "product_family": "pro_vitality_system",
-  "keywords": ["fytosteroler", "beta-sitosterol", "gamma-oryzanol", "oktakosanol", "stigmasterol", "campesterol", "cellmembran", "lipid", "sterol", "fullkorn", "vetegroddar", "riskli", "soja", "fosfolipider", "glykolipider", "tokotrienoler", "Texas A&M"],
+  "keywords": [
+    "fytosteroler",
+    "beta-sitosterol",
+    "gamma-oryzanol",
+    "oktakosanol",
+    "stigmasterol",
+    "campesterol",
+    "cellmembran",
+    "lipid",
+    "sterol",
+    "fullkorn",
+    "vetegroddar",
+    "riskli",
+    "soja",
+    "fosfolipider",
+    "glykolipider",
+    "tokotrienoler",
+    "Texas A&M"
+  ],
   "short_description": "Lipider och steroler från vetegroddar, riskli och soja — världens första fytonäringstillskott sedan 1958.",
   "summary": "NeoLife Tre-en-en (produktkod 927) är världens första fytonäringstillskott, lanserat 1958 — 32 år innan begreppet fytonäringsämne etablerades. Det levererar ett spektrum av lipider och steroler (beta-sitosterol, gamma-oryzanol, stigmasterol, campesterol, oktakosanol) från tre kallpressade fullkornkällor: vetegroddar, riskli och sojabönor. Kapslarna är naturligt klorofyllfärgade. Texas A&M University dokumenterade 1987 förbättrad näringsutnyttjandeeffektivitet med kornlipidkomplettering. Tre-en-en ingår som cellulär grund i Pro Vitality+-systemet.",
   "ingredients": [
-    {"name": "Beta-sitosterol"},
-    {"name": "Gamma-oryzanol"},
-    {"name": "Stigmasterol"},
-    {"name": "Campesterol"},
-    {"name": "Oktakosanol"},
-    {"name": "Fosfolipider"},
-    {"name": "Glykolipider"},
-    {"name": "Tokotrienoler"}
+    {
+      "name": "Beta-sitosterol"
+    },
+    {
+      "name": "Gamma-oryzanol"
+    },
+    {
+      "name": "Stigmasterol"
+    },
+    {
+      "name": "Campesterol"
+    },
+    {
+      "name": "Oktakosanol"
+    },
+    {
+      "name": "Fosfolipider"
+    },
+    {
+      "name": "Glykolipider"
+    },
+    {
+      "name": "Tokotrienoler"
+    }
   ],
   "usage": {
     "dosage": "Enligt anvisning på förpackningen",
@@ -29,7 +70,11 @@
     "duration": "120 kapslar per förpackning"
   },
   "certifications": [],
-  "packaging": {"size": 120, "unit": "kapslar", "label": "120 mjuka gelatinkapslar"},
+  "packaging": {
+    "size": 120,
+    "unit": "kapslar",
+    "label": "120 mjuka gelatinkapslar"
+  },
   "price_database_ref": {
     "code": 927,
     "database": "docs/databank/LEVNYTT-PRICE-DATABASE.md",
@@ -37,7 +82,7 @@
   },
   "shop_path": "/i/shop/nutrition/tre-en-en.html",
   "media": {
-    "og_image": "https://levnytt.se/assets/brand/og-brand.png",
+    "og_image": "https://levnytt.se/images/products/tre-en-en.webp",
     "hero_image": "https://levnytt.se/images/neolifetreenen.jpg",
     "product_image": "https://levnytt.se/images/neolifetreenen.jpg"
   },
@@ -59,8 +104,14 @@
     "Vad är skillnaden mellan Tre-en-en och vanlig fullkornmat?"
   ],
   "research_references": [
-    {"tier": "T4", "label": "Texas A&M University 1987 — kornlipidkomplettering och näringsutnyttjande (djurstudie)"}
+    {
+      "tier": "T4",
+      "label": "Texas A&M University 1987 — kornlipidkomplettering och näringsutnyttjande (djurstudie)"
+    }
   ],
-  "last_verified": "2026-06-30",
-  "entity_version": 1
+  "last_verified": "2026-12-26",
+  "entity_version": 1,
+  "official_resources": {
+    "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/TreEnEn/label.pdf"
+  }
 }

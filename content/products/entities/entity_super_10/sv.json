@@ -24,10 +24,10 @@
   "short_description": "Koncentrerat allrengöringsmedel med biologiskt nedbrytbara tensider — finns i 1L, 5L, 10L och 25L.",
   "summary": "NeoLife Super 10 är ett koncentrerat allrengöringsmedel med biologiskt nedbrytbara tensider. Används på golv, kakel, kök och allmän ytrengöring. Ingår i Golden Home Care-sortimentet. Ger upp till 100 doser per liter.",
   "usage": {
-    "dosage": "10 ml per 1 l vatten",
-    "method": "späds i vatten före användning",
+    "dosage": "1:10 (lätt rengöring, 11 l färdig blandning) / 1:3 (grovrengöring, 4 l) / 0,5–1,0 kapsyl per 4 l vatten",
+    "method": "späds i vatten före användning; följ etikettens CLP-varning",
     "timing": "vid behov",
-    "duration": "100 doser per liter koncentrat"
+    "duration": "11 liter färdig spray vid 1:10"
   },
   "packaging": {
     "size": 1,
@@ -95,8 +95,8 @@
   },
   "shop_path": "/i/shop/home-care/super-10.html",
   "media": {
-    "og_image": "https://levnytt.se/assets/brand/og-brand.png",
-    "hero_image": "https://levnytt.se/assets/brand/og-brand.png"
+    "og_image": "https://levnytt.se/images/products/super-10.webp",
+    "hero_image": "https://levnytt.se/images/products/super-10.webp"
   },
   "related_product_ids": [
     "entity_ldc",
@@ -118,6 +118,19 @@
       "label": "EU:s tensidförordning (EC 648/2004) — krav på biologisk nedbrytbarhet"
     }
   ],
-  "last_verified": "2026-06-30",
-  "entity_version": 1
+  "last_verified": "2026-12-26",
+  "entity_version": 1,
+  "official_resources": {
+    "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/Super10/label.pdf",
+    "customer_flyer_pdf": "https://neolifemedia.com/ne/market/se/productinformation/flyersbrochures/home-care-brochure-11-2019-se.pdf"
+  },
+  "clp_safety": {
+    "signal_word": "Varning",
+    "hazard_statements": [
+      "H319 Orsakar allvarlig ögonirritation"
+    ],
+    "ufi": "CCSJ-43DN-X00F-1WVQ",
+    "phosphate_free": false,
+    "detergent_composition": "< 5 % fosfater, < 5 % nonjoniska tensider, 15–30 % alifatiska kolväten, parfym"
+  }
 }

@@ -46,8 +46,8 @@
   },
   "shop_path": "/i/shop/nutrition/vita-squares.html",
   "media": {
-    "og_image": "https://levnytt.se/assets/brand/og-brand.png",
-    "hero_image": "https://levnytt.se/assets/brand/og-brand.png"
+    "og_image": "https://levnytt.se/images/products/vita-squares.webp",
+    "hero_image": "https://levnytt.se/images/products/vita-squares.webp"
   },
   "related_product_ids": [
     "entity_vegan_d"
@@ -66,6 +66,9 @@
       "label": "Pediatrics 2001: Järnbristanemi och kognitiv utveckling hos barn under 2 år"
     }
   ],
-  "last_verified": "2026-06-30",
-  "entity_version": 1
+  "last_verified": "2026-12-26",
+  "entity_version": 1,
+  "official_resources": {
+    "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/VitaSquares/label.pdf"
+  }
 }

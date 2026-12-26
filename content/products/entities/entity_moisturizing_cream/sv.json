@@ -37,8 +37,8 @@
   },
   "shop_path": "/i/shop/skin-care/moisturizing-cream.html",
   "media": {
-    "og_image": "https://levnytt.se/assets/brand/og-brand.png",
-    "hero_image": "https://levnytt.se/assets/brand/og-brand.png"
+    "og_image": "https://levnytt.se/images/products/moisturizing-cream.webp",
+    "hero_image": "https://levnytt.se/images/products/moisturizing-cream.webp"
   },
   "related_product_ids": [
     "entity_ultra_moisturizing_cream",
@@ -47,6 +47,18 @@
   "faq_references": [
     "Vad är skillnaden mellan Moisturizing Cream och Ultra Moisturizing Cream?"
   ],
-  "last_verified": "2026-06-30",
-  "entity_version": 1
+  "last_verified": "2026-12-26",
+  "entity_version": 1,
+  "official_resources": {
+    "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/gb/product/MoisturizingCream/label.pdf"
+  },
+  "cosmos_organic": {
+    "certified": true,
+    "standard": "COSMOS Version 4",
+    "certifier": "Ecocert Greenlife",
+    "certificate_number": "173386/12/202612080856",
+    "valid_until": "2028-03-31",
+    "certificate_pdf": "https://neolifemedia.com/ne/market/uk/salestools/nutrianceorganic/Certificate_COSMOS_2027.pdf",
+    "sulfate_free": true
+  }
 }

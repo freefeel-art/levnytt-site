@@ -4,19 +4,47 @@
   "locale": "sv",
   "slug": "neolife-formula-iv",
   "product_name": "Formula IV",
-  "aliases": ["Multivitamin", "Vitaminer och mineraler"],
+  "aliases": [
+    "Multivitamin",
+    "Vitaminer och mineraler"
+  ],
   "legacy_codes": [],
   "category": "supplements",
   "subcategory": "multivitamin",
   "product_family": "pro_vitality_system",
-  "keywords": ["multivitamin", "mineraler", "chelaterade mineraler", "helfodskälla", "d-alfa-tokoferol", "folat", "MTHFR", "biotillgänglighet", "näringsgap", "D-vitamin", "magnesium", "järn", "selen", "jod"],
+  "keywords": [
+    "multivitamin",
+    "mineraler",
+    "chelaterade mineraler",
+    "helfodskälla",
+    "d-alfa-tokoferol",
+    "folat",
+    "MTHFR",
+    "biotillgänglighet",
+    "näringsgap",
+    "D-vitamin",
+    "magnesium",
+    "järn",
+    "selen",
+    "jod"
+  ],
   "short_description": "Komplett multivitamin och mineralpreparat med helfodsbaserade källor och chelat-mineraler för bättre absorption.",
   "summary": "Formula IV är NeoLifes flaggskeppsmultivitamin som kombinerar ett fullständigt spektrum av vitaminer och mineraler med chelat-mineraler och naturliga vitaminformer. Till skillnad från många standardmultivitaminer använder Formula IV naturlig d-alfa-tokoferol (E-vitamin) som kroppen behåller dubbelt så länge som syntetisk dl-alfa-tokoferol, och organiska mineralformer med signifikant bättre biotillgänglighet. Formula IV Plus (kod 691) är en utökad version med extra antioxidanter.",
   "ingredients": [
-    {"name": "Vitaminer (fullt spektrum)", "unit": "essentiella vitaminer"},
-    {"name": "Mineraler (chelat-form)", "unit": "aminosyrachelat"},
-    {"name": "d-alfa-tokoferol (naturlig E-vitamin)"},
-    {"name": "Folat (aktiv form)"}
+    {
+      "name": "Vitaminer (fullt spektrum)",
+      "unit": "essentiella vitaminer"
+    },
+    {
+      "name": "Mineraler (chelat-form)",
+      "unit": "aminosyrachelat"
+    },
+    {
+      "name": "d-alfa-tokoferol (naturlig E-vitamin)"
+    },
+    {
+      "name": "Folat (aktiv form)"
+    }
   ],
   "usage": {
     "dosage": "2 kapslar dagligen",
@@ -25,7 +53,11 @@
     "duration": "50 dagar (100 kapslar)"
   },
   "certifications": [],
-  "packaging": {"size": 100, "unit": "kapslar", "label": "100 kapslar"},
+  "packaging": {
+    "size": 100,
+    "unit": "kapslar",
+    "label": "100 kapslar"
+  },
   "price_database_ref": {
     "code": 576,
     "database": "docs/databank/LEVNYTT-PRICE-DATABASE.md",
@@ -33,8 +65,8 @@
   },
   "shop_path": "/i/shop/nutrition/formula-iv.html",
   "media": {
-    "og_image": "https://levnytt.se/assets/brand/og-brand.png",
-    "hero_image": "https://levnytt.se/assets/brand/og-brand.png"
+    "og_image": "https://levnytt.se/images/products/formula-iv.webp",
+    "hero_image": "https://levnytt.se/images/products/formula-iv.webp"
   },
   "related_product_ids": [
     "entity_omega_3_plus",
@@ -59,10 +91,25 @@
     "Vilka näringsgap är vanligast i Sverige?"
   ],
   "research_references": [
-    {"tier": "T1", "label": "Meta-analys: mineralbiotillgänglighet — organiska vs oorganiska former", "url": "https://pubmed.ncbi.nlm.nih.gov/24463710/"},
-    {"tier": "T2", "label": "Naturlig vs syntetisk E-vitamin — retention i kroppen, Am J Clin Nutr 2002", "url": "https://pubmed.ncbi.nlm.nih.gov/12198000/"},
-    {"tier": "T3", "label": "MTHFR-genvarianter och folatmetabolism", "url": "https://pubmed.ncbi.nlm.nih.gov/22049265/"}
+    {
+      "tier": "T1",
+      "label": "Meta-analys: mineralbiotillgänglighet — organiska vs oorganiska former",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24463710/"
+    },
+    {
+      "tier": "T2",
+      "label": "Naturlig vs syntetisk E-vitamin — retention i kroppen, Am J Clin Nutr 2002",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12198000/"
+    },
+    {
+      "tier": "T3",
+      "label": "MTHFR-genvarianter och folatmetabolism",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22049265/"
+    }
   ],
-  "last_verified": "2026-06-30",
-  "entity_version": 1
+  "last_verified": "2026-12-26",
+  "entity_version": 1,
+  "official_resources": {
+    "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/FormulaIV/label.pdf"
+  }
 }

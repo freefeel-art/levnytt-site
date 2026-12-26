@@ -64,8 +64,8 @@
   },
   "shop_path": "/i/shop/weight-management/neolife-bar.html",
   "media": {
-    "og_image": "https://levnytt.se/assets/brand/og-brand.png",
-    "hero_image": "https://levnytt.se/assets/brand/og-brand.png"
+    "og_image": "https://levnytt.se/images/products/neolifebar.webp",
+    "hero_image": "https://levnytt.se/images/products/neolifebar.webp"
   },
   "related_product_ids": [
     "entity_neolife_shake",
@@ -78,6 +78,11 @@
     "Är NeoLifeBar glutenfri?",
     "När ska man äta NeoLifeBar?"
   ],
-  "last_verified": "2026-06-30",
-  "entity_version": 1
+  "last_verified": "2026-12-26",
+  "entity_version": 1,
+  "official_resources": {
+    "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/NeoLifeBar/label.pdf",
+    "customer_flyer_pdf": "https://neolifemedia.com/ne/market/se/productinformation/flyersbrochures/neolifebar-snack-smart-02-2020-se.pdf",
+    "sample_card_pdf": "https://neolifemedia.com/ne/market/se/salestools/nutritionals/neolifebar-sample-card-a5-se.pdf"
+  }
 }

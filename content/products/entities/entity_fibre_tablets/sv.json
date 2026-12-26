@@ -23,15 +23,47 @@
   "short_description": "Blandning av deklarerade fiberkällor (riskli, havre, kornmjöl, gummi arabicum, soja, äppelpektin, apelsin) – 120 tabletter (95,6 g), 2 096 mg per dagsdos om 4 tabletter. Innehåller havre, korn (gluten) och soja.",
   "summary": "NeoLife Fibre Tablets (etikett R0424.CCA.03) innehåller per rekommenderad dagsdos om 4 tabletter totalt 2 096 mg (ca 2,1 g) deklarerade fiberkällor (risklifiber 1 156,4 mg, havrefiber 399,2 mg, kornmjöl 53,2 mg, gummi arabicum 244,8 mg, sojafiber 112,8 mg, äppelpektin 91,2 mg, apelsinfiber 38,4 mg). Etiketten redovisar ingen separat analyserad totalrad för ren kostfiber. Allergener: havre, korn (gluten) och soja.",
   "ingredients": [
-    {"name": "Risklifiber (Oryza sativa)", "amount": "1156.4", "unit": "mg per 4 tabletter"},
-    {"name": "Havrefiber (Avena sativa)", "amount": "399.2", "unit": "mg per 4 tabletter"},
-    {"name": "Kornmjöl (Hordeum vulgare)", "amount": "53.2", "unit": "mg per 4 tabletter"},
-    {"name": "Gummi arabicum", "amount": "244.8", "unit": "mg per 4 tabletter"},
-    {"name": "Sojafiber (Glycine max)", "amount": "112.8", "unit": "mg per 4 tabletter"},
-    {"name": "Äppelpektin (Malus domestica)", "amount": "91.2", "unit": "mg per 4 tabletter"},
-    {"name": "Apelsinfiber (Citrus sinensis)", "amount": "38.4", "unit": "mg per 4 tabletter"}
+    {
+      "name": "Risklifiber (Oryza sativa)",
+      "amount": "1156.4",
+      "unit": "mg per 4 tabletter"
+    },
+    {
+      "name": "Havrefiber (Avena sativa)",
+      "amount": "399.2",
+      "unit": "mg per 4 tabletter"
+    },
+    {
+      "name": "Kornmjöl (Hordeum vulgare)",
+      "amount": "53.2",
+      "unit": "mg per 4 tabletter"
+    },
+    {
+      "name": "Gummi arabicum",
+      "amount": "244.8",
+      "unit": "mg per 4 tabletter"
+    },
+    {
+      "name": "Sojafiber (Glycine max)",
+      "amount": "112.8",
+      "unit": "mg per 4 tabletter"
+    },
+    {
+      "name": "Äppelpektin (Malus domestica)",
+      "amount": "91.2",
+      "unit": "mg per 4 tabletter"
+    },
+    {
+      "name": "Apelsinfiber (Citrus sinensis)",
+      "amount": "38.4",
+      "unit": "mg per 4 tabletter"
+    }
   ],
-  "allergens": ["havre", "korn (gluten)", "soja"],
+  "allergens": [
+    "havre",
+    "korn (gluten)",
+    "soja"
+  ],
   "label_code": "R0424.CCA.03",
   "usage": {
     "dosage": "4 tabletter dagligen (den rekommenderade dagliga dosen får inte överskridas)",
@@ -52,7 +84,7 @@
   },
   "shop_path": "/p/kosttillskott/fibre-tablets-9001.html",
   "media": {
-    "og_image": "https://levnytt.se/assets/brand/og-brand.png",
+    "og_image": "https://levnytt.se/images/products/fibre-tablets.webp",
     "hero_image": "https://levnytt.se/images/products/fibre-tablets.webp"
   },
   "related_article_slugs": [
@@ -66,5 +98,8 @@
     "Vad är skillnaden mellan lösliga och olösliga fibrer?"
   ],
   "last_verified": "2026-12-26",
-  "entity_version": 1
+  "entity_version": 1,
+  "official_resources": {
+    "label_pdf": "https://s3-us-west-1.amazonaws.com/static.neolife.com/market/se/product/FibreTablets/label.pdf"
+  }
 }

@@ -1,9 +1,7 @@
 (function () {
   'use strict';
 
-  var DISCOUNT_RATE = 0.20;
-  var YEAR1_FEE_SEK = 525;
-  var RENEWAL_FEE_SEK = 500;
+  var CUSTOMER_SHIPPING_SEK = 60;
 
   function number(value, decimals) {
     return new Intl.NumberFormat('sv-SE', {
@@ -42,12 +40,11 @@
   });
   calculateProducts();
 
-  var slider = document.getElementById('monthly-purchase');
-  var purchase = document.getElementById('purchase-display');
-  var monthly = document.getElementById('monthly-savings');
-  var annual = document.getElementById('annual-savings');
-  var annualNet = document.getElementById('annual-net-savings');
-  var annualRenewal = document.getElementById('annual-renewal-savings');
+  var ordersSlider = document.getElementById('annual-orders');
+  var ordersDisplay = document.getElementById('orders-display');
+  var customerShippingEl = document.getElementById('customer-shipping-annual');
+  var ordersInlineCount = document.getElementById('orders-inline-count');
+  var customerShippingInline = document.getElementById('customer-shipping-inline');
 
   function updateSliderTrack(el) {
     var min = Number(el.min) || 0;
@@ -57,31 +54,24 @@
     el.style.setProperty('--ln-range-pct', pct.toFixed(2) + '%');
   }
 
-  function calculateMembership() {
-    if (!slider || !purchase || !monthly || !annual) return;
-    var value = Number(slider.value);
-    var monthlyGross = value * DISCOUNT_RATE;
-    var annualGross = monthlyGross * 12;
-    var netYear1 = annualGross - YEAR1_FEE_SEK;
-    var netRenewal = annualGross - RENEWAL_FEE_SEK;
+  function calculateShipping() {
+    if (!ordersSlider || !ordersDisplay || !customerShippingEl) return;
+    var orders = Number(ordersSlider.value);
+    var annualShipping = orders * CUSTOMER_SHIPPING_SEK;
 
-    purchase.textContent = number(value, 0);
-    monthly.textContent = number(monthlyGross, 0);
-    annual.textContent = number(annualGross, 0);
+    ordersDisplay.textContent = number(orders, 0);
+    customerShippingEl.textContent = number(annualShipping, 0);
 
-    if (annualNet) {
-      annualNet.textContent = number(netYear1, 0);
-      var netCard = annualNet.closest('.result-item-2');
-      if (netCard) netCard.classList.toggle('is-negative', netYear1 < 0);
+    if (ordersInlineCount) {
+      ordersInlineCount.textContent = number(orders, 0);
+    }
+    if (customerShippingInline) {
+      customerShippingInline.textContent = number(annualShipping, 0) + ' kr/år';
     }
 
-    if (annualRenewal) {
-      annualRenewal.textContent = number(netRenewal, 0) + ' kr';
-    }
-
-    updateSliderTrack(slider);
+    updateSliderTrack(ordersSlider);
   }
 
-  if (slider) slider.addEventListener('input', calculateMembership);
-  calculateMembership();
+  if (ordersSlider) ordersSlider.addEventListener('input', calculateShipping);
+  calculateShipping();
 }());
