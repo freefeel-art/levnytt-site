@@ -74,7 +74,7 @@ PRODUCT_PAGE_CONTRACTS = [
     {"file": "neolife-kalmag-plus-d.html", "code": 724, "must": ["3 tabletter", "450 mg", "KalMagPlusVitaminD/label.pdf"], "forbid": []},
     {"file": "neolife-magnesium-complex.html", "code": 805, "must": ["2 tabletter", "300 mg", "magnesiumhydroxid", "MagnesiumComplex/label.pdf"], "forbid": ["1-2 tabletter dagligen"]},
     {"file": "neolife-omega-3-plus.html", "code": 929, "must": ["3 kapslar", "460 mg", "480 mg", "koagulation", "SalmonOilPlus/label.pdf"], "forbid": []},
-    {"file": "neolife-pro-vitality.html", "code": 942, "must": ["1 dospåse", "koagulation", "ProVitalityPlus/label.pdf"], "forbid": []},
+    {"file": "neolife-pro-vitality.html", "code": 942, "must": ["1 dospåse", "Essential Vitamin & Mineral Complex", "9062542", "koagulation", "ProVitalityPlus/label.pdf"], "forbid": ["37% ökning av immunkapacitet", "37% ökning av NK-cellsaktivitet", "Vad är Formula IV?"]},
     {"file": "neolife-resp-x.html", "code": 820, "must": ["1 tablett", "200 mg", "RespX/label.pdf"], "forbid": []},
     {"file": "neolife-sustained-vitamin-c/index.html", "code": 551, "must": ["1 tablett", "200 mg", "VitaminCSustainedRelease/label.pdf"], "forbid": []},
     {"file": "neolife-tre-en-en.html", "code": 927, "must": ["1–3 kapslar", "TreEnEn/label.pdf"], "forbid": []},
@@ -82,9 +82,9 @@ PRODUCT_PAGE_CONTRACTS = [
     {"file": "neolife-vegan-d.html", "code": 865, "must": ["1 tablett", "10 µg", "D2", "VeganD/label.pdf"], "forbid": []},
     {"file": "neolife-vita-squares.html", "code": 740, "must": ["3 tuggtabletter", "VitaSquares/label.pdf"], "forbid": []},
     {"file": "neolife-vitamin-e.html", "code": 562, "must": ["1 kapsel", "10 mg", "WheatGermOil/label.pdf"], "forbid": ["1-2 kapslar dagligen"]},
-    {"file": "super-10.html", "code": 16, "must": ["CCSJ-43DN-X00F-1WVQ", "H319", "Super10/label.pdf"], "forbid": ["206 kr", "100 % biologiskt nedbrytbar"]},
-    {"file": "golden-home-care.html", "code": 21, "must": ["C5DS-W16Q-W00A-K0SA", "H315", "H319", "LDC/label.pdf"], "forbid": ["218 kr", "100 % biologiskt nedbrytbar"]},
-    {"file": "personlig-vard.html", "code": 362, "must": ["173386/12/202612080856", "Sodium Laureth Sulfate", "Certificate_COSMOS_2027.pdf"], "forbid": ["20–25 % rabatt"]},
+    {"file": "super-10.html", "code": 16, "must": ["CCSJ-43DN-X00F-1WVQ", "H319", "Super10/label.pdf", "data-ln-verified-facts=\"v1\""], "forbid": ["206 kr", "100 % biologiskt nedbrytbar"]},
+    {"file": "golden-home-care.html", "code": 21, "must": ["C5DS-W16Q-W00A-K0SA", "H315", "H319", "LDC/label.pdf", "data-ln-verified-facts=\"v1\""], "forbid": ["218 kr", "100 % biologiskt nedbrytbar"]},
+    {"file": "personlig-vard.html", "code": 362, "must": ["173386/12/202612080856", "Sodium Laureth Sulfate", "Certificate_COSMOS_2027.pdf", "data-ln-verified-facts=\"v1\""], "forbid": ["20–25 % rabatt"]},
     {"file": "neolife-viktkontroll.html", "code": 915, "must": ["800 mg", "NeoLifeShake/label.pdf", "NeoLifeTea/label.pdf"], "forbid": ["20–25%"]},
     {"file": "neolife-shake-bar-tea.html", "code": 915, "must": ["800 mg", "NeoLifeShake/label.pdf", "NeoLifeTea/label.pdf"], "forbid": ["20–25%"]},
 ]
@@ -93,7 +93,13 @@ PRODUCT_PAGE_CONTRACTS = [
 SCIENCE_PAGE_CONTRACTS = [
     {"file": "neolife-vetenskap.html", "must": ["1976", "2026", "50", "8147336", "9062542", "9477390", "Abbie Smith-Ryan", "Liz Applegate", "Arianna Carughi", "Allmän näringsforskning"], "forbid": ["solurets"]},
     {"file": "neolife-historia.html", "must": ["1958", "1976", "2026", "50", "Arthur Furst"], "forbid": ["solurets"]},
-    {"file": "neolife-hallbarhet.html", "must": ["Super10/label.pdf", "gnld-cares.mp4"], "forbid": ["Green Gentle Wash", "100 % biologiskt nedbrytbar"]},
+    {"file": "neolife-hallbarhet.html", "must": ["Super10/label.pdf", "gnld-cares.mp4", "tillverkarpublicerad uppskattning", "22 stycken 500 ml"], "forbid": ["Green Gentle Wash", "100 % biologiskt nedbrytbar"]},
+    {"file": "content/articles/c-vitamin.html", "must": ["95 mg", "110 mg", "105 mg", "155 mg", "NNR 2023", "Livsmedelsverket"], "forbid": ["40 mg c-vitamin per dag", "40 mg räcker för de flesta"]},
+    {"file": "magnesium-for-somn.html", "must": ["Schuster et al., 2025", "PMC12412596"], "forbid": ["Magnesiumglycinat (bisglycinat) anses vara bäst för sömn"]},
+    {"file": "magnesiumglycinat-och-somn.html", "must": ["Schuster et al., 2025", "PMC12412596"], "forbid": []},
+    {"file": "magnesiumformer-vilken-valja.html", "must": ["Schuster et al., 2025", "PMC12412596"], "forbid": ["gör detta till förstahandsvalet"]},
+    {"file": "magnesium-och-stress.html", "must": ["Schuster et al., 2025", "PMC12412596"], "forbid": ["Magnesiumglycinat är förstahandsvalet vid stress"]},
+    {"file": "finns-det-billigare-alternativ.html", "must": ["statiska-rakneexempel-koncentrat", "statiska-rakneexempel-medlemskap", "23,82 kr/l", "46,00 kr/l", "3 240 kr"], "forbid": []},
 ]
 
 FORBIDDEN_PRICING_RE = re.compile(

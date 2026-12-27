@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T05:12:18+00:00",
+  "generated_at": "2026-12-27T05:59:17+00:00",
   "report_type": "CONTENT_AND_FACTUAL_QA_SEPARATE_FROM_TECHNICAL_VALIDATION",
   "sources_of_truth": {
     "product_labels": "Official Swedish label.pdf files (51 verified Class A/B) synced into content/products/entities/*/sv.json",
@@ -15,8 +15,8 @@
   },
   "page_verification_coverage": {
     "total_public_html_scanned_for_critical_rules": 191,
-    "product_and_science_pages_fact_checked_against_ssot": 32,
-    "remaining_general_articles_pending_gradual_primary_study_review": 150
+    "product_and_science_pages_fact_checked_against_ssot": 38,
+    "remaining_general_articles_pending_gradual_primary_study_review": 144
   },
   "passed": true,
   "failure_count": 0,
@@ -177,6 +177,30 @@
     },
     {
       "file": "neolife-hallbarhet.html",
+      "tier": "verified_against_primary_pubmed_and_sab"
+    },
+    {
+      "file": "content/articles/c-vitamin.html",
+      "tier": "verified_against_primary_pubmed_and_sab"
+    },
+    {
+      "file": "magnesium-for-somn.html",
+      "tier": "verified_against_primary_pubmed_and_sab"
+    },
+    {
+      "file": "magnesiumglycinat-och-somn.html",
+      "tier": "verified_against_primary_pubmed_and_sab"
+    },
+    {
+      "file": "magnesiumformer-vilken-valja.html",
+      "tier": "verified_against_primary_pubmed_and_sab"
+    },
+    {
+      "file": "magnesium-och-stress.html",
+      "tier": "verified_against_primary_pubmed_and_sab"
+    },
+    {
+      "file": "finns-det-billigare-alternativ.html",
       "tier": "verified_against_primary_pubmed_and_sab"
     }
   ]

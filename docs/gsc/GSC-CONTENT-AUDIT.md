@@ -427,3 +427,18 @@
 ---
 
 **End of GSC Content Audit — 2026-07-02**
+
+---
+
+## 2026-12-27 — Päällekkäisten ravintolisäartikkelien SEO-seurantalista (normaali SEO-työ)
+
+Huomioidaan normaalissa GSC- ja SEO-ylläpidossa ilman äkillisiä massapoistoja tai tuotantotaukoa:
+
+| Päällekkäinen pari / ryhmä | Roolijako & intentio | Normaali SEO-toimi |
+|---|---|---|
+| `/behoever-jag-kosttillskott` vs `/behoever-jag-kosttillskott-nar-racker-maten` | Päätösopas vs "milloin ruoka riittää" -kulma | Seuraa GSC-kannibalisaatiota; varmista selkeä pääopas ja sisäinen ristiinlinkitys (yhdistä 301:llä vain jos GSC näyttää jatkuvaa kannibalisaatiota). |
+| `/magnesium-for-somn` vs `/magnesiumglycinat-och-somn` | Yleinen magnesium + uni vs spesifi magnesiumbisglysinaatti-RCT (`Schuster 2025`) | Tutkimusjohtopäätökset yhdenmukaistettu 27.12.2026; pidä intentiot selkeästi erillään ja linkitä molemmin puolin. |
+| `/magnesiumformer-vilken-valja` vs `/vilken-magnesiumform-ar-bast` | Sama vertailuintentio (kaksi eri URL-slugia) | Seuraa GSC-näyttöjä; keskitä sisäiset linkit vahvempaan URL:iin ja harkitse 301-konsolidointia normaalissa SEO-kierrossa. |
+| `/neolife-tre-en-en` vs `/neolife-tre-en-en-cellnaring` | Tuotesivu (Kod 927) vs soluravinto-/viljalipidipilari | Pidä `/neolife-tre-en-en` ensisijaisena tuotesivuna (`PRODUCT`) ja `-cellnaring` syventävänä mekanismiartikkelina (`TOPIC`). |
+| `/neolife-vegan-d` vs `/neolife-vitamin-d` | Tuotesivu (Kod 865) vs D-vitamiinin brändi-/puutosartikkeli | Pidä `/neolife-vegan-d` ensisijaisena tuotesivuna ja ohjaa yleishaut `/vitamin-d-komplett-guide`:en. |
+| `/vitamin-d-komplett-guide` vs `/d-vitamin-allt-du-behover-veta` | Kaksi laajaa D-vitamiiniopasta (GSC 28 pv: `d-vitamin-allt-du-behover-veta` 403 näyttöä) | Seuraa kumpi kerää haut; keskitä sisäinen linkitys ja vältä uusien päällekkäisten yleisoppaiden luomista. |
