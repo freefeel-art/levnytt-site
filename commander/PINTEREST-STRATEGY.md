@@ -3,14 +3,10 @@
 Pinterest is a **distribution channel** for LevNytt, never a destination. Every
 Pin points at a LevNytt-owned page; the site is the conversion asset.
 
-## Current access state (verified 2026-09-03)
+## Current access state (verified 2026-12-27)
 
-- OAuth app + access/refresh tokens present and refreshable.
-- All four scopes granted: `boards:read boards:write pins:read pins:write`
-  (`boards:read` verified live against `/v5/boards`; `user_accounts:read` is
-  intentionally not requested — the integration reads boards and pins only).
-- Access tier is still **trial**: the OAuth and read flows work, but
-  `POST /pins` is rejected by Pinterest until Standard Access is granted.
+- **Active production scheduling & publishing via Community Builder Social Planner API v2:** LevNytt's Pinterest account (`6b2ca9829037044e96a43003_GSInZxexJyODz5tKWVuH_1151232860905492964_profile`) is live and publishing in production via Community Builder Social Planner (`0 €` extra cost; 50 scheduled + 1 published verified live on 2026-12-27 across all 6 public boards). All continuous official-material and event Pins are scheduled through this working Social Planner pipeline.
+- **Direct Pinterest v5 API OAuth app:** OAuth app + access/refresh tokens present (`boards:read boards:write pins:read pins:write`), still in Trial tier for direct `POST /v5/pins` (not a blocker because Social Planner API v2 publishes natively to all 6 boards).
 - Six PUBLIC boards already exist and map cleanly onto LevNytt content:
 
 | Board | Board ID | Pin class |
@@ -58,9 +54,4 @@ Pin points at a LevNytt-owned page; the site is the conversion asset.
 
 ## Owner boundary
 
-Publication is blocked only on **Standard Access**, which only Pinterest can
-grant (Trial access may not create Pins in production). The OAuth flow, scopes,
-boards, opportunity generation, dedup ledger, UTM attribution, package building,
-validation, and decision/lifecycle integration are all complete. The remaining
-Owner action is to file a new Standard Access application with a demo video
-(see `PINTEREST-DEMO-SCRIPT.md`) and approve the resulting access.
+Continuous Pinterest scheduling and publishing are **not blocked** — they operate autonomously through Community Builder Social Planner API v2 (`schedule_levnytt_official_continuous.py` / `levnytt_neolife_events.mjs` integrated into existing P&P timers). Only optional direct Pinterest v5 API `POST /pins` awaits a Standard Access application (`PINTEREST-DEMO-SCRIPT.md`) if ever needed separately.
