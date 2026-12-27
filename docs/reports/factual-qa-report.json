@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-26T20:23:29+00:00",
+  "generated_at": "2026-12-27T05:12:18+00:00",
   "report_type": "CONTENT_AND_FACTUAL_QA_SEPARATE_FROM_TECHNICAL_VALIDATION",
   "sources_of_truth": {
     "product_labels": "Official Swedish label.pdf files (51 verified Class A/B) synced into content/products/entities/*/sv.json",

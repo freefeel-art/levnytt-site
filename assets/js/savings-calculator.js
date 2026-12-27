@@ -12,23 +12,20 @@
 }(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
-  // Public Swedish fees and documented shipping tiers (SE 09.2026).
-  // No product-specific distributor wholesale prices are stored or calculated here.
+  // Public Swedish fees and consumer-editable shipping estimate (SE 09.2026).
+  // No product-specific distributor wholesale prices or internal PV rules exist here.
   var CONSTANTS = {
-    CUSTOMER_SHIPPING_SERVICEPOINT_SEK: 60,
-    CUSTOMER_SHIPPING_HOME_SEK: 125,
-    DIST_SHIPPING_UNDER_250_SERVICEPOINT_SEK: 125, // 100 kr exkl. moms + 25 % moms
-    DIST_SHIPPING_UNDER_250_HOME_SEK: 187.5,       // 150 kr exkl. moms + 25 % moms
-    DIST_SHIPPING_OVER_250_SERVICEPOINT_SEK: 0,
-    DIST_SHIPPING_OVER_250_HOME_SEK: 62.5,         // 50 kr exkl. moms + 25 % moms
-    YEAR1_FEE_SEK: 525,                            // Basic Business Kit inkl. moms
-    RENEWAL_FEE_SEK: 500,                          // Annual renewal inkl. moms
+    CUSTOMER_SHIPPING_SEK: 60,     // Public DHL Servicepoint shipping for regular customers
+    DEFAULT_DIST_SHIPPING_SEK: 125, // User-adjustable shipping estimate per distributor order
+    MIN_SHIPPING_SEK: 0,
+    MAX_SHIPPING_SEK: 200,
+    YEAR1_FEE_SEK: 525,            // Basic Business Kit inkl. moms (12 months)
+    RENEWAL_FEE_SEK: 500,          // Annual renewal inkl. moms
     MIN_EXAMPLE_PCT: 15,
     MAX_EXAMPLE_PCT: 25,
     DEFAULT_EXAMPLE_PCT: 20,
     MIN_ORDERS_PER_YEAR: 1,
-    MAX_ORDERS_PER_YEAR: 12,
-    OVER_250_PV_PLAUSIBILITY_MIN_SEK: 4500
+    MAX_ORDERS_PER_YEAR: 12
   };
 
   function clamp(value, min, max) {
@@ -50,9 +47,12 @@
   }
 
   /**
-   * Pure consumer profitability calculation based purely on user-entered monthly spend
-   * (at recommended customer prices), user-adjustable example percentage (15-25 %),
-   * annual order count (1-12), and distributor shipping tier (under250 or over250).
+   * Pure consumer profitability calculation based on:
+   * - monthlyPurchase: user's estimated monthly spend at recommended customer price (SEK)
+   * - exampleDiscountPct: user-adjustable illustrative discount (15-25 %)
+   * - annualOrders: estimated orders per year (1-12)
+   * - distributorShippingPerOrder: user's own shipping estimate per order (SEK, default 125)
+   * - customerShippingPerOrder: regular customer shipping per order (SEK, default 60)
    */
   function calculateMembershipScenario(params) {
     var monthlyPurchase = Number(params.monthlyPurchase);
@@ -70,23 +70,32 @@
       ? clamp(rawOrders, CONSTANTS.MIN_ORDERS_PER_YEAR, CONSTANTS.MAX_ORDERS_PER_YEAR)
       : 4;
 
-    var orderTier = params.orderTier === 'over250' ? 'over250' : 'under250';
+    var rawCustShip = params.customerShippingPerOrder !== undefined
+      ? Number(params.customerShippingPerOrder)
+      : CONSTANTS.CUSTOMER_SHIPPING_SEK;
+    var customerShippingPerOrder = Number.isFinite(rawCustShip) && rawCustShip >= 0
+      ? rawCustShip
+      : CONSTANTS.CUSTOMER_SHIPPING_SEK;
+
+    var rawDistShip = params.distributorShippingPerOrder !== undefined
+      ? Number(params.distributorShippingPerOrder)
+      : CONSTANTS.DEFAULT_DIST_SHIPPING_SEK;
+    var distributorShippingPerOrder = Number.isFinite(rawDistShip)
+      ? clamp(rawDistShip, CONSTANTS.MIN_SHIPPING_SEK, CONSTANTS.MAX_SHIPPING_SEK)
+      : CONSTANTS.DEFAULT_DIST_SHIPPING_SEK;
+
     var rate = exampleDiscountPct / 100;
 
     var annualCustomerProducts = monthlyPurchase * 12;
-    var annualCustomerShipping = annualOrders * CONSTANTS.CUSTOMER_SHIPPING_SERVICEPOINT_SEK;
+    var annualCustomerShipping = annualOrders * customerShippingPerOrder;
     var annualCustomerTotal = annualCustomerProducts + annualCustomerShipping;
 
     var monthlyGrossProductSavings = monthlyPurchase * rate;
     var annualGrossProductSavings = annualCustomerProducts * rate;
     var annualDistributorProducts = annualCustomerProducts - annualGrossProductSavings;
 
-    var distShippingPerOrder = orderTier === 'over250'
-      ? CONSTANTS.DIST_SHIPPING_OVER_250_SERVICEPOINT_SEK
-      : CONSTANTS.DIST_SHIPPING_UNDER_250_SERVICEPOINT_SEK;
-
-    var annualDistributorShipping = annualOrders * distShippingPerOrder;
-    // Positive = distributor pays less shipping than customer; negative = distributor pays MORE shipping
+    var annualDistributorShipping = annualOrders * distributorShippingPerOrder;
+    // Positive = distributor pays less shipping than customer; negative = distributor pays more
     var shippingSavings = annualCustomerShipping - annualDistributorShipping;
 
     var annualDistributorTotalYear1 =
@@ -108,10 +117,6 @@
       ? 0
       : requiredSavingsRenewal / (12 * rate);
 
-    var averageOrderCustomerSek = annualOrders > 0 ? annualCustomerProducts / annualOrders : 0;
-    var over250Plausible = orderTier !== 'over250' ||
-      averageOrderCustomerSek >= CONSTANTS.OVER_250_PV_PLAUSIBILITY_MIN_SEK;
-
     var verdictType;
     if (netYear1 > 0) {
       verdictType = 'distributor_better';
@@ -125,14 +130,14 @@
       monthlyPurchase: monthlyPurchase,
       exampleDiscountPct: exampleDiscountPct,
       annualOrders: annualOrders,
-      orderTier: orderTier,
+      customerShippingPerOrder: customerShippingPerOrder,
+      distributorShippingPerOrder: distributorShippingPerOrder,
       annualCustomerProducts: annualCustomerProducts,
       annualCustomerShipping: annualCustomerShipping,
       annualCustomerTotal: annualCustomerTotal,
       monthlyGrossProductSavings: monthlyGrossProductSavings,
       annualGrossProductSavings: annualGrossProductSavings,
       annualDistributorProducts: annualDistributorProducts,
-      distShippingPerOrder: distShippingPerOrder,
       annualDistributorShipping: annualDistributorShipping,
       shippingSavings: shippingSavings,
       year1Fee: CONSTANTS.YEAR1_FEE_SEK,
@@ -143,8 +148,6 @@
       netRenewal: netRenewal,
       breakEvenMonthlyYear1: breakEvenMonthlyYear1,
       breakEvenMonthlyRenewal: breakEvenMonthlyRenewal,
-      averageOrderCustomerSek: averageOrderCustomerSek,
-      over250Plausible: over250Plausible,
       verdictType: verdictType
     };
   }
@@ -191,16 +194,17 @@
     });
     calculateProducts();
 
-    // 2. Consumer profitability & break-even calculator
+    // 2. Simplified consumer profitability calculator
     var purchaseSlider = document.getElementById('monthly-purchase');
     var purchaseInput = document.getElementById('monthly-purchase-input');
     var pctSlider = document.getElementById('example-discount-pct');
     var pctDisplay = document.getElementById('example-discount-display');
     var ordersSlider = document.getElementById('annual-orders');
     var ordersDisplay = document.getElementById('orders-display');
-    var tierInputs = document.querySelectorAll('input[name="order-tier"]');
+    var distShippingSlider = document.getElementById('dist-shipping-estimate');
+    var distShippingDisplay = document.getElementById('dist-shipping-display');
 
-    if (!purchaseSlider || !pctSlider || !ordersSlider) return;
+    if (!purchaseSlider || !pctSlider || !ordersSlider || !distShippingSlider) return;
 
     var netYear1El = document.getElementById('net-year1-value');
     var netYear1Card = document.getElementById('net-year1-card');
@@ -215,14 +219,6 @@
     var verdictBox = document.getElementById('calc-verdict');
     var verdictTitle = document.getElementById('calc-verdict-title');
     var verdictText = document.getElementById('calc-verdict-text');
-    var pvHintBox = document.getElementById('calc-250pv-hint');
-
-    function selectedTier() {
-      for (var i = 0; i < tierInputs.length; i++) {
-        if (tierInputs[i].checked) return tierInputs[i].value;
-      }
-      return 'under250';
-    }
 
     function renderMembership(monthlyOverride) {
       var monthlyVal = typeof monthlyOverride === 'number'
@@ -234,11 +230,12 @@
         monthlyPurchase: monthlyVal,
         exampleDiscountPct: Number(pctSlider.value),
         annualOrders: Number(ordersSlider.value),
-        orderTier: selectedTier()
+        distributorShippingPerOrder: Number(distShippingSlider.value)
       });
 
       if (pctDisplay) pctDisplay.textContent = number(result.exampleDiscountPct, 0);
       if (ordersDisplay) ordersDisplay.textContent = number(result.annualOrders, 0);
+      if (distShippingDisplay) distShippingDisplay.textContent = number(result.distributorShippingPerOrder, 0);
 
       if (netYear1El) netYear1El.textContent = signedSek(result.netYear1);
       if (netYear1Card) netYear1Card.classList.toggle('is-negative', result.netYear1 < 0);
@@ -269,7 +266,7 @@
           verdictTitle.textContent = 'I detta räkneexempel blir registrering som återförsäljare billigare';
           verdictText.textContent =
             'Uppskattad nettobesparing är ca ' + number(Math.round(result.netYear1), 0) +
-            ' kr år 1 (efter 525 kr Basic Business Kit och frakt) och ca ' +
+            ' kr år 1 (efter 525 kr registrering och frakt) och ca ' +
             number(Math.round(result.netRenewal), 0) +
             ' kr/år från år 2 (efter 500 kr förnyelse). Tänk ändå på att 100 % nöjd-kund-returrätt endast gäller vanliga kunder.';
         } else if (result.verdictType === 'renewal_only') {
@@ -279,38 +276,21 @@
             'År 1 blir vanlig kund ca ' + number(Math.abs(Math.round(result.netYear1)), 0) +
             ' kr billigare. Först vid förnyelse (500 kr år 2+) visar exemplet ca ' +
             number(Math.round(result.netRenewal), 0) +
-            ' kr/år. Om du är osäker på din årsförbrukning är det tryggare att börja som vanlig kund (0 kr avgift och 100 % nöjd-kund-returrätt).';
+            ' kr/år. Om du är osäker på din årsförbrukning är det enklare att börja som vanlig kund (0 kr avgift och 100 % nöjd-kund-returrätt).';
         } else {
           verdictBox.classList.add('is-customer');
           verdictTitle.textContent = 'Vanlig kund är det mer prisvärda valet i detta exempel';
-          var extraMsg = result.orderTier === 'under250' && result.annualOrders > 4
-            ? ' Enstaka små återförsäljarorder under 250 PV har högre frakt (125 kr mot 60 kr för vanlig kund), vilket äter upp en stor del av prisdifferensen.'
-            : '';
           verdictText.textContent =
             'Med valda siffror blir vanlig kund ca ' + number(Math.abs(Math.round(result.netYear1)), 0) +
             ' kr billigare år 1 och ca ' + number(Math.abs(Math.round(result.netRenewal)), 0) +
-            ' kr billigare från år 2. Som vanlig kund betalar du 0 kr i årsavgift, 60 kr DHL-frakt och har NeoLifes 100 % nöjd-kund-returrätt.' +
-            extraMsg;
-        }
-      }
-
-      if (pvHintBox) {
-        if (!result.over250Plausible) {
-          pvHintBox.hidden = false;
-          pvHintBox.textContent =
-            'Obs om 250 PV: Med ' + number(Math.round(result.annualCustomerProducts), 0) +
-            ' kr/år fördelat på ' + result.annualOrders +
-            ' beställningar blir snittordern ca ' + number(Math.round(result.averageOrderCustomerSek), 0) +
-            ' kr. För att nå 250 PV i en enskild beställning krävs i praktiken ofta omkring 4 500–5 500 kr per order beroende på produkter. Jämför gärna med "Enstaka order (under 250 PV)" för en mer realistisk bild.';
-        } else {
-          pvHintBox.hidden = true;
-          pvHintBox.textContent = '';
+            ' kr billigare från år 2. Som vanlig kund betalar du 0 kr i årsavgift, 60 kr frakt via DHL Servicepoint och har NeoLifes 100 % nöjd-kund-returrätt.';
         }
       }
 
       updateSliderTrack(purchaseSlider);
       updateSliderTrack(pctSlider);
       updateSliderTrack(ordersSlider);
+      updateSliderTrack(distShippingSlider);
     }
 
     purchaseSlider.addEventListener('input', function () {
@@ -335,10 +315,8 @@
       renderMembership();
     });
 
-    tierInputs.forEach(function (radio) {
-      radio.addEventListener('change', function () {
-        renderMembership();
-      });
+    distShippingSlider.addEventListener('input', function () {
+      renderMembership();
     });
 
     renderMembership(Number(purchaseSlider.value));

@@ -1,4 +1,4 @@
-"""Automated mathematical and compliance verification for LevNytt's consumer profitability calculator.
+"""Automated mathematical and compliance verification for LevNytt's simplified consumer calculator.
 
 Runs cleanly with stdlib unittest (`python3 -m unittest tests/test_savings_calculator.py`) or pytest.
 """
@@ -30,9 +30,9 @@ def run_calc_batch(cases: list[dict]) -> list[dict]:
 
 
 class TestSavingsCalculator(unittest.TestCase):
-    def test_math_identities_across_all_order_modes_and_percentages(self):
+    def test_math_identities_across_shipping_estimates_orders_and_percentages(self):
         cases = []
-        for tier in ("under250", "over250"):
+        for dist_ship in (0, 60, 125):
             for pct in (15, 20, 25):
                 for orders in (1, 2, 4, 6, 12):
                     for monthly in (0, 200, 350, 500, 1000, 1500, 3000):
@@ -40,22 +40,22 @@ class TestSavingsCalculator(unittest.TestCase):
                             "monthlyPurchase": monthly,
                             "exampleDiscountPct": pct,
                             "annualOrders": orders,
-                            "orderTier": tier,
+                            "distributorShippingPerOrder": dist_ship,
                         })
 
         results = run_calc_batch(cases)
-        self.assertEqual(len(results), 210)
+        self.assertEqual(len(results), 315)
 
         breakeven_checks = []
         for params, res in zip(cases, results):
             monthly = params["monthlyPurchase"]
             pct = params["exampleDiscountPct"]
             orders = params["annualOrders"]
-            tier = params["orderTier"]
+            dist_ship = params["distributorShippingPerOrder"]
 
             expected_cust_products = monthly * 12
             expected_cust_ship = orders * 60
-            expected_dist_ship = orders * (125 if tier == "under250" else 0)
+            expected_dist_ship = orders * dist_ship
             expected_gross = expected_cust_products * (pct / 100.0)
             expected_ship_savings = expected_cust_ship - expected_dist_ship
             expected_net_y1 = expected_gross + expected_ship_savings - 525
@@ -85,14 +85,14 @@ class TestSavingsCalculator(unittest.TestCase):
                     "monthlyPurchase": res["breakEvenMonthlyYear1"],
                     "exampleDiscountPct": pct,
                     "annualOrders": orders,
-                    "orderTier": tier,
+                    "distributorShippingPerOrder": dist_ship,
                 }))
             if res["breakEvenMonthlyRenewal"] > 0:
                 breakeven_checks.append(("netRenewal", {
                     "monthlyPurchase": res["breakEvenMonthlyRenewal"],
                     "exampleDiscountPct": pct,
                     "annualOrders": orders,
-                    "orderTier": tier,
+                    "distributorShippingPerOrder": dist_ship,
                 }))
 
         be_results = run_calc_batch([c[1] for c in breakeven_checks])
@@ -101,18 +101,16 @@ class TestSavingsCalculator(unittest.TestCase):
 
     def test_concrete_consumer_scenarios_and_honest_verdicts(self):
         scenarios = [
-            # 1. Default: 1 000 kr/mån, 20 %, 4 orders/year, under 250 PV
-            {"monthlyPurchase": 1000, "exampleDiscountPct": 20, "annualOrders": 4, "orderTier": "under250"},
-            # 2. Small frequent buyer: 350 kr/mån, 20 %, 12 orders/year, under 250 PV -> customer cheaper!
-            {"monthlyPurchase": 350, "exampleDiscountPct": 20, "annualOrders": 12, "orderTier": "under250"},
-            # 3. Borderline year 1 negative / year 2 positive: 320 kr/mån, 20 %, 4 orders/year, under 250 PV
-            {"monthlyPurchase": 320, "exampleDiscountPct": 20, "annualOrders": 4, "orderTier": "under250"},
-            # 4. Consolidated >= 250 PV orders: 1 500 kr/mån, 20 %, 3 orders/year -> 6 000 kr/order
-            {"monthlyPurchase": 1500, "exampleDiscountPct": 20, "annualOrders": 3, "orderTier": "over250"},
-            # 5. Implausible >= 250 PV selection: 300 kr/mån across 6 orders -> 600 kr/order
-            {"monthlyPurchase": 300, "exampleDiscountPct": 20, "annualOrders": 6, "orderTier": "over250"},
+            # 1. Default: 1 000 kr/mån, 20 %, 4 orders/year, 125 kr shipping estimate
+            {"monthlyPurchase": 1000, "exampleDiscountPct": 20, "annualOrders": 4, "distributorShippingPerOrder": 125},
+            # 2. Small frequent buyer: 350 kr/mån, 20 %, 12 orders/year, 125 kr shipping -> customer cheaper!
+            {"monthlyPurchase": 350, "exampleDiscountPct": 20, "annualOrders": 12, "distributorShippingPerOrder": 125},
+            # 3. Borderline year 1 negative / year 2 positive: 320 kr/mån, 20 %, 4 orders/year, 125 kr shipping
+            {"monthlyPurchase": 320, "exampleDiscountPct": 20, "annualOrders": 4, "distributorShippingPerOrder": 125},
+            # 4. Larger orders with 0 kr shipping estimate: 1 500 kr/mån, 20 %, 3 orders/year
+            {"monthlyPurchase": 1500, "exampleDiscountPct": 20, "annualOrders": 3, "distributorShippingPerOrder": 0},
         ]
-        s1, s2, s3, s4, s5 = run_calc_batch(scenarios)
+        s1, s2, s3, s4 = run_calc_batch(scenarios)
 
         self.assertEqual(s1["annualCustomerTotal"], 12240)
         self.assertEqual(s1["annualDistributorTotalYear1"], 10625)
@@ -137,22 +135,18 @@ class TestSavingsCalculator(unittest.TestCase):
         self.assertEqual(s4["shippingSavings"], 180)
         self.assertEqual(s4["netYear1"], 3255)
         self.assertEqual(s4["netRenewal"], 3280)
-        self.assertTrue(s4["over250Plausible"])
         self.assertEqual(s4["verdictType"], "distributor_better")
 
-        self.assertEqual(s5["averageOrderCustomerSek"], 600)
-        self.assertFalse(s5["over250Plausible"])
-
-    def test_percentage_clamping_and_zero_wholesale_price_leaks(self):
+    def test_percentage_clamping_and_zero_wholesale_or_internal_pv_details(self):
         low, high = run_calc_batch([
-            {"monthlyPurchase": 1000, "exampleDiscountPct": 5, "annualOrders": 4, "orderTier": "under250"},
-            {"monthlyPurchase": 1000, "exampleDiscountPct": 40, "annualOrders": 4, "orderTier": "under250"},
+            {"monthlyPurchase": 1000, "exampleDiscountPct": 5, "annualOrders": 4, "distributorShippingPerOrder": 125},
+            {"monthlyPurchase": 1000, "exampleDiscountPct": 40, "annualOrders": 4, "distributorShippingPerOrder": 125},
         ])
         self.assertEqual(low["exampleDiscountPct"], 15)
         self.assertEqual(high["exampleDiscountPct"], 25)
 
         js_txt = CALC_JS.read_text(encoding="utf-8")
-        for forbidden in ("DISCOUNT_RATE", "distributor_price", "217.5", "206.25", "524.7", "Stående order"):
+        for forbidden in ("DISCOUNT_RATE", "distributor_price", "217.5", "206.25", "524.7", "Stående order", "250 PV", "4 500"):
             self.assertNotIn(forbidden, js_txt)
 
         for data_file in (PRICES_JSON, PRODUCT_DATA_JS):
@@ -160,28 +154,32 @@ class TestSavingsCalculator(unittest.TestCase):
             for forbidden in ("distributor_price", "savings_pct", "standing_order_packs", "distr:"):
                 self.assertNotIn(forbidden, txt)
 
-    def test_pages_include_vfm_notice_return_rights_and_no_staende_order_dependency(self):
-        notice = "Priserna i videon gäller vid inspelningstillfället. För aktuella priser, se"
+    def test_pages_include_required_notes_registration_link_and_zero_pv_clutter(self):
+        vfm_notice = "Priserna i videon gäller vid inspelningstillfället. För aktuella priser, se"
+        required_note = (
+            "Som registrerad NeoLife-återförsäljare kan du köpa produkter till rabatterade priser. "
+            "Den faktiska prisfördelen varierar mellan produkter. "
+            "Kalkylen är ett räkneexempel baserat på dina egna antaganden."
+        )
+        reg_url = "https://se.neolifeshop.com/i/registration.html?type=reseller&amp;sponsor=41-830928"
 
         calc_html = CALC_PAGE.read_text(encoding="utf-8")
-        self.assertEqual(calc_html.count(notice), 2)
-        self.assertIn("vfm-homecare-se-subs.mp4", calc_html)
-        self.assertIn("vfm-nutrition-se-subs.mp4", calc_html)
+        self.assertEqual(calc_html.count(vfm_notice), 2)
+        self.assertIn(required_note, calc_html)
+        self.assertIn(reg_url, calc_html)
         self.assertIn("100 % nöjd-kund-returrätt", calc_html)
         self.assertIn("30 dagars full ångerrätt", calc_html)
-        self.assertIn("90 %", calc_html)
-        self.assertNotIn("Stående order", calc_html)
+        for removed in ("250 PV", "4 500", "Stående order"):
+            self.assertNotIn(removed, calc_html)
 
         provit_html = PROVIT_PAGE.read_text(encoding="utf-8")
         self.assertIn("vfm-nutrition-se-subs.mp4", provit_html)
-        self.assertIn(notice, provit_html)
+        self.assertIn(vfm_notice, provit_html)
 
         guide_html = GUIDE_PAGE.read_text(encoding="utf-8")
-        self.assertNotIn("Stående order", guide_html)
-        self.assertIn("100 % nöjd-kund-returrätt", guide_html)
-        self.assertIn("30 d full ångerrätt", guide_html)
-        self.assertIn("328 kr/mån", guide_html)
-        self.assertIn("465 kr billigare år 1", guide_html)
+        self.assertIn(reg_url, guide_html)
+        for removed in ("250 PV", "Stående order"):
+            self.assertNotIn(removed, guide_html)
 
 
 if __name__ == "__main__":

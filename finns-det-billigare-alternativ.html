@@ -227,22 +227,22 @@
         </div>
     </section>
 
-    <!-- 5. Calculator #2 (Consumer-Input Profitability & Break-Even Calculator) -->
+    <!-- 5. Calculator #2 (Simplified Consumer Profitability Calculator) -->
     <section class="section section-alt">
         <div class="container ln-flow">
             <header class="section-header">
                 <span class="section-label">Räkneexempel för konsument</span>
                 <h2 class="section-title" id="nar-lonar-sig-medlemskapet">När lönar sig återförsäljarregistrering för eget bruk?</h2>
                 <div class="intro-text">
-                    <p>Många som använder NeoLife regelbundet registrerar sig inte för att sälja, utan för att kunna <strong>köpa produkter direkt från NeoLife till återförsäljarpris</strong>.</p>
-                    <p>Enligt NeoLifes svenska regelverk publicerar vi endast <strong>rekommenderat kundpris</strong> öppet utan lösenord. Nedan kan du räkna ut din egen ungefärliga årskostnad och lönsamhetsgräns utifrån din månadsförbrukning, en egen antagen exempelprocent (15-25 %), antal beställningar per år samt verkliga frakt- och registreringskostnader.</p>
+                    <p>Många som använder NeoLife regelbundet registrerar sig inte för att sälja, utan för att kunna <strong>köpa produkter direkt från NeoLife till rabatterade priser</strong>.</p>
+                    <p>Testa dina egna siffror nedan utifrån din månatliga förbrukning (rekommenderat kundpris), ditt eget räkneexempel för rabatt, antal beställningar per år samt din uppskattade fraktkostnad.</p>
                 </div>
             </header>
 
             <div class="calc-card calc-card-wide">
                 <div class="calc-controls-grid">
-                    <div class="input-group calc-control-full">
-                        <label for="monthly-purchase-input" class="input-label">1. Din uppskattade månatliga förbrukning (rekommenderat kundpris)</label>
+                    <div class="input-group">
+                        <label for="monthly-purchase-input" class="input-label">1. Din månatliga förbrukning (kundpris)</label>
                         <div class="slider-value-display">
                             <span class="calc-inline-number">
                                 <input type="number" id="monthly-purchase-input" min="0" max="20000" step="50" value="1000" aria-label="Uppskattad månatlig förbrukning i kronor">
@@ -260,24 +260,23 @@
                     </div>
 
                     <div class="input-group">
-                        <label for="example-discount-pct" class="input-label">2. Eget räkneexempel för prisdifferens (15-25 %)</label>
+                        <label for="example-discount-pct" class="input-label">2. Ditt räkneexempel för rabatt (15-25 %)</label>
                         <div class="slider-value-display">
                             <span id="example-discount-display">20</span>
                             <span class="slider-value-unit">% (exempel)</span>
                         </div>
                         <div class="slider-wrapper">
-                            <input type="range" id="example-discount-pct" class="range-slider" min="15" max="25" step="1" value="20" aria-label="Antagen exempelprocent mellan 15 och 25 procent">
+                            <input type="range" id="example-discount-pct" class="range-slider" min="15" max="25" step="1" value="20" aria-label="Antagen exempelrabatt mellan 15 och 25 procent">
                             <div class="slider-scale" aria-hidden="true">
                                 <span>15 %</span>
                                 <span>20 %</span>
                                 <span>25 %</span>
                             </div>
                         </div>
-                        <p class="calc-helper-text">NeoLife anger ingen fast publik rabattprocent. Exakta återförsäljarpriser varierar per produkt och visas först efter inloggning.</p>
                     </div>
 
                     <div class="input-group">
-                        <label for="annual-orders" class="input-label">3. Hur många beställningar räknar du med per år?</label>
+                        <label for="annual-orders" class="input-label">3. Antal beställningar per år</label>
                         <div class="slider-value-display">
                             <span id="orders-display">4</span>
                             <span class="slider-value-unit">beställningar / år</span>
@@ -290,40 +289,37 @@
                                 <span>12 ordrar/år</span>
                             </div>
                         </div>
-                        <p class="calc-helper-text">Som vanlig kund kostar DHL Servicepoint 60 kr per order. Färre, samlade order sänker den totala fraktkostnaden.</p>
+                        <p class="calc-helper-text">Som vanlig kund kostar DHL Servicepoint 60 kr per order.</p>
                     </div>
 
-                    <fieldset class="calc-tier-fieldset calc-control-full">
-                        <legend>4. Välj typ av återförsäljarorder (fraktklass DHL Servicepoint)</legend>
-                        <div class="calc-tier-group">
-                            <label class="calc-tier-option">
-                                <input type="radio" name="order-tier" value="under250" checked>
-                                <span>
-                                    <span class="calc-tier-title">Enstaka beställningar (under 250 PV)</span>
-                                    <span class="calc-tier-meta">Standard för de flesta hushåll. Frakt 125 kr inkl. moms per order (100 kr exkl. moms) jämfört med 60 kr som vanlig kund.</span>
-                                </span>
-                            </label>
-                            <label class="calc-tier-option">
-                                <input type="radio" name="order-tier" value="over250">
-                                <span>
-                                    <span class="calc-tier-title">Samlade större beställningar (från 250 PV)</span>
-                                    <span class="calc-tier-meta">0 kr frakt via DHL Servicepoint för enskild order på minst 250 PV (motsvarar i praktiken ofta ca 4 500-5 500 kr per order).</span>
-                                </span>
-                            </label>
+                    <div class="input-group">
+                        <label for="dist-shipping-estimate" class="input-label">4. Uppskattad frakt per order (återförsäljare)</label>
+                        <div class="slider-value-display">
+                            <span id="dist-shipping-display">125</span>
+                            <span class="slider-value-unit">kr / order</span>
                         </div>
-                    </fieldset>
+                        <div class="slider-wrapper">
+                            <input type="range" id="dist-shipping-estimate" class="range-slider" min="0" max="150" step="5" value="125" aria-label="Uppskattad frakt per beställning som återförsäljare">
+                            <div class="slider-scale" aria-hidden="true">
+                                <span>0 kr (fri frakt)</span>
+                                <span>60 kr</span>
+                                <span>125 kr</span>
+                            </div>
+                        </div>
+                        <p class="calc-helper-text">Använd din egen uppskattning: standardfrakt för enstaka mindre order är högre än kundfrakt (125 kr), medan större samlade order kan ha fri frakt (0 kr).</p>
+                    </div>
                 </div>
 
                 <div class="results-grid-3">
                     <div class="result-item-2 highlight" id="net-year1-card">
-                        <span class="result-label">Nettobesparing år 1 (efter 525 kr &amp; frakt)</span>
+                        <span class="result-label">Uppskattad nettobesparing år 1 (efter 525 kr &amp; frakt)</span>
                         <div class="result-value-wrapper">
                             <span id="net-year1-value" class="result-value">+1 615 kr</span>
                         </div>
                     </div>
 
                     <div class="result-item-2" id="net-renewal-card">
-                        <span class="result-label">Nettobesparing år 2+ (efter 500 kr &amp; frakt)</span>
+                        <span class="result-label">Uppskattad nettobesparing år 2+ (efter 500 kr &amp; frakt)</span>
                         <div class="result-value-wrapper">
                             <span id="net-renewal-value" class="result-value">+1 640 kr</span>
                         </div>
@@ -356,27 +352,29 @@
                     </div>
                 </div>
 
-                <div id="calc-250pv-hint" class="calc-pv-hint" hidden></div>
-
                 <div id="calc-verdict" class="calc-verdict is-distributor" role="status" aria-live="polite">
                     <p id="calc-verdict-title" class="calc-verdict-title">I detta räkneexempel blir registrering som återförsäljare billigare</p>
-                    <p id="calc-verdict-text">Uppskattad nettobesparing är ca 1 615 kr år 1 (efter 525 kr Basic Business Kit och frakt) och ca 1 640 kr/år från år 2 (efter 500 kr förnyelse). Tänk ändå på att 100 % nöjd-kund-returrätt endast gäller vanliga kunder.</p>
+                    <p id="calc-verdict-text">Uppskattad nettobesparing är ca 1 615 kr år 1 (efter 525 kr registrering och frakt) och ca 1 640 kr/år från år 2 (efter 500 kr förnyelse). Tänk ändå på att 100 % nöjd-kund-returrätt endast gäller vanliga kunder.</p>
+                </div>
+
+                <div class="calc-transparency-note">
+                    <p><strong>Om återförsäljarfördelen:</strong> Som registrerad NeoLife-återförsäljare kan du köpa produkter till rabatterade priser. Den faktiska prisfördelen varierar mellan produkter. Kalkylen är ett räkneexempel baserat på dina egna antaganden.</p>
+                    <p><a class="btn btn-primary" href="https://se.neolifeshop.com/i/registration.html?type=reseller&amp;sponsor=41-830928" target="_blank" rel="nofollow noopener noreferrer sponsored">Gå till NeoLifes officiella registreringssida (Sverige) &rarr;</a></p>
                 </div>
 
                 <div class="calc-returns-grid" aria-label="Skillnad i ångerrätt och returrätt">
                     <div class="calc-returns-item">
                         <strong>Returrätt som vanlig kund (0 kr årsavgift)</strong>
-                        14 dagars lagstadgad ångerrätt samt <strong>NeoLifes 100 % nöjd-kund-returrätt</strong> (enligt NeoLifes regelbok Sektion A §6 a gäller den hundraprocentiga returrätten endast kunder, inte återförsäljare).
+                        14 dagars lagstadgad ångerrätt samt <strong>NeoLifes 100 % nöjd-kund-returrätt</strong> (enligt NeoLifes regelbok gäller den hundraprocentiga returrätten endast kunder, inte återförsäljare).
                     </div>
                     <div class="calc-returns-item">
-                        <strong>Returrätt som registrerad återförsäljare (525 kr / 500 kr)</strong>
-                        <strong>30 dagars full ångerrätt</strong> på oöppnade startprodukter samt <strong>12 månaders återköpsgaranti (90 %)</strong> på oöppnade, säljbara varor minus returfrakt och eventuella bonusar (Regelboken, Regler för återköp §1-§3).
+                        <strong>Returrätt som registrerad återförsäljare (525 kr år 1 / 500 kr år 2+)</strong>
+                        <strong>30 dagars full ångerrätt</strong> på oöppnade startprodukter samt <strong>12 månaders återköpsgaranti (90 %)</strong> på oöppnade, säljbara varor minus returfrakt och eventuella bonusar.
                     </div>
                 </div>
 
                 <div class="calc-transparency-note">
-                    <p><strong>Så räknar kalkylatorn (SE 09.2026):</strong> Alla registrerings- och fraktvillkor kommer från NeoLife Sveriges officiella villkor. <strong>Basic Business Kit</strong> kostar <strong>525 kr inkl. moms</strong> år 1 (12 månaders registrering och digital litteratur) och årlig förnyelse kostar <strong>500 kr inkl. moms</strong>. DHL Servicepoint kostar <strong>60 kr</strong> för vanlig kund (hemleverans 125 kr) och <strong>125 kr inkl. moms</strong> för återförsäljare vid order under 250 PV (hemleverans 187,50 kr), respektive <strong>0 kr</strong> vid order från 250 PV (hemleverans 62,50 kr).</p>
-                    <p><strong>Pris per dag (rekommenderat kundpris SE 09.2026):</strong> Pro Vitality+ (30 dagsdoser, 666 kr) = <strong>22,20 kr/dag</strong> · Omega-3 Plus (90 kapslar, 434 kr) = <strong>4,82 kr/kapsel</strong> · NeoLife Creatine (309 g, 417 kr) = <strong>4,74 kr/portion</strong> · Vegan D (120 tabletter, 216 kr) = <strong>1,80 kr/tablett</strong> · Magnesium Complex (60 tabletter, 233 kr) = <strong>3,88 kr/tablett</strong>. Se hela <a href="https://neolifemedia.com/ne/market/se/pricelists/cust_pricelist-se.pdf" target="_blank" rel="noopener noreferrer">officiella svenska kundprislistan (PDF)</a> eller <a href="mailto:info@profitandprivilege.com">kontakta Jarmo Halonen personligen</a> om du vill gå igenom aktuella villkor för just dina produkter.</p>
+                    <p><strong>Pris per dag (rekommenderat kundpris SE 09.2026):</strong> Pro Vitality+ (30 dagsdoser, 666 kr) = <strong>22,20 kr/dag</strong> · Omega-3 Plus (90 kapslar, 434 kr) = <strong>4,82 kr/kapsel</strong> · NeoLife Creatine (309 g, 417 kr) = <strong>4,74 kr/portion</strong> · Vegan D (120 tabletter, 216 kr) = <strong>1,80 kr/tablett</strong> · Magnesium Complex (60 tabletter, 233 kr) = <strong>3,88 kr/tablett</strong>. Se hela <a href="https://neolifemedia.com/ne/market/se/pricelists/cust_pricelist-se.pdf" target="_blank" rel="noopener noreferrer">officiella svenska kundprislistan (PDF)</a>.</p>
                 </div>
             </div>
         </div>
@@ -458,13 +456,13 @@
                 <div class="faq-item">
                     <button class="faq-question">När lönar sig registrering som återförsäljare?</button>
                     <div class="faq-answer">
-                        <p>Det beror både på hur mycket du handlar och hur ofta du beställer. För enstaka eller små täta köp är vanligt kundkonto billigare (0 kr årsavgift, 60 kr DHL-frakt och 100 % nöjd-kund-returrätt). Vid regelbundna inköp - särskilt om du samlar beställningarna till färre order per år eller kommer upp i 250 PV med fri frakt - kan räkneexemplet visa en tydlig nettobesparing trots årsavgiften (525 kr år 1, 500 kr vid förnyelse). Testa dina egna siffror i kalkylatorn ovan.</p>
+                        <p>Det beror både på hur mycket du handlar och hur ofta du beställer. För enstaka eller små täta köp är vanligt kundkonto ofta billigare (0 kr årsavgift, 60 kr DHL-frakt och 100 % nöjd-kund-returrätt). Vid regelbundna inköp - särskilt om du samlar beställningarna till färre order per år - kan räkneexemplet visa en tydlig nettobesparing trots årsavgiften (525 kr år 1, 500 kr vid förnyelse). Testa dina egna siffror i kalkylatorn ovan.</p>
                     </div>
                 </div>
                 <div class="faq-item">
                     <button class="faq-question">Vad är skillnaden mellan kund och återförsäljare?</button>
                     <div class="faq-answer">
-                        <p>En vanlig kund handlar till rekommenderat kundpris utan årsavgift, betalar 60 kr DHL-frakt och har 100 % nöjd-kund-returrätt. En registrerad återförsäljare betalar 525 kr år 1 (Basic Business Kit, förnyelse 500 kr/år), får köpa produkter direkt från NeoLife till återförsäljarpris i inloggat läge (frakt 125 kr under 250 PV, 0 kr från 250 PV) och har 30 dagars ångerrätt samt 12 månaders 90 % återköpsgaranti på oöppnade varor. Du behöver inte sälja till andra.</p>
+                        <p>En vanlig kund handlar till rekommenderat kundpris utan årsavgift, betalar 60 kr DHL-frakt och har 100 % nöjd-kund-returrätt. En registrerad återförsäljare betalar 525 kr år 1 (Basic Business Kit, förnyelse 500 kr/år), kan köpa produkter till rabatterade priser i inloggat läge och har 30 dagars ångerrätt samt 12 månaders 90 % återköpsgaranti på oöppnade varor. Du behöver inte sälja till andra.</p>
                     </div>
                 </div>
             </div>
@@ -522,6 +520,6 @@
   </div>
 </footer>
 <script src="/assets/js/levnytt-rebuild.js?v=e61e6f41a28c" defer></script>
-<script src="/assets/js/savings-calculator.js?v=e2d698215a4a" defer></script>
+<script src="/assets/js/savings-calculator.js?v=42ae2e48c368" defer></script>
 </body>
 </html>
