@@ -9,7 +9,7 @@
 > **Standing Rule & Operating Policy (Owner directive 2026-12-27 — Continuous Commercial Production):** *What is not prohibited by active rules is permitted; rely strictly on verified facts, never assumptions.* Site development, calculator, and QA have reached production readiness. LevNytt now operates in **permanent autonomous commercial production** across `levnytt.se`, Facebook (`LevNytt`), Instagram (`levnytt.se`), and Pinterest (`LevNytt`) using existing infrastructure (`0 €` extra cost, zero parallel systems/timers):
 > 1. **Official 282-Asset Library (`myoffice.neolife.com/resources/resourcelist`):** Systematically distribute all current public-ready **Class A and Class B** assets (social photos, product introductions, *Snabba fakta*, product videos, *Lifestyle Magazine*, *News You Can Use*, SAB/science, NeoLife history, consumer-suitable business opportunity materials, campaigns, and events). **Class C** internal distributor materials are never published as-is. **Class D** assets remain set aside. Keep all official images, videos, and documents **unmodified**, paired with original Swedish consumer-first copy directing readers primarily to the matching LevNytt product, information, or guide page.
 > 2. **Continuous Social Planner Cadence:** Target **~2 purposeful posts/day per channel** adapted per platform (FB/IG/Pinterest), respecting existing scheduled posts (no duplicates or filler) and leaving clear calendar room for Owner and NotebookLM original production.
-> 3. **Daily NeoLife Northern Europe Event Automation (`pengsamlare@gmail.com`, `label:neolife-northern-europe`, 100 % read-only):** Check once daily via existing ops watch; automatically identify public webinars/livebinars, product showcases, consumer events, official campaigns, and product launches; create Swedish social posts using official event visuals, description, Sweden timezone (`Europe/Stockholm`), and clean public join link; schedule well in advance plus timely reminder; deduplicate and reflect time changes/cancellations; never publish internal distributor trainings, personal details, or closed-event links.
+> 3. **Twice-Daily NeoLife Northern Europe Event Automation (`pengsamlare@gmail.com`, `label:neolife-northern-europe`, 100 % read-only):** Check at least twice daily (AM & PM Sweden timezone slots / >= 8h gap) via existing ops watch; automatically identify public webinars/livebinars, product showcases, consumer events, official campaigns, and product launches; create Swedish social posts using official event visuals, description, Sweden timezone (`Europe/Stockholm`), and clean public join link; schedule well in advance plus timely reminder; deduplicate and reflect time changes/cancellations; never publish internal distributor trainings, personal details, or closed-event links.
 > 4. **SEO/GEO Commercial Mission:** Leverage NeoLife's research history, SAB, official Swedish product labels, primary studies, current customer prices, consumer calculators, Swedish guides, and transparent commercial disclosure to make LevNytt one of the Nordic region's highest-quality and most discoverable NeoLife consumer information services. Never criticize competitors or make unsubstantiated superiority claims.
 > **Scope of this document:** Permanent single source of truth for Agy, Codex, and LevNytt production pipelines. Existing LevNytt policies (`commander/PRODUCT-CONTENT-POLICY.md`, `docs/LEVNYTT-EDITORIAL-SYSTEM.md`, `commander/PINTEREST-STRATEGY.md`, `docs/neolife-backoffice-facts.md`) reference this guide.
 
@@ -298,6 +298,29 @@ Remove these **7** sources from `LevNytt – NeoLife: Kunskap, produkter och var
   - Kemikalieinspektionen E-handel & CLP art. 48: `https://www.kemi.se/lagar-och-regler/lagstiftningar-inom-kemikalieomradet/eu-gemensam-lagstiftning/clp-forordningen`
   - Direct Selling Sweden Etiska regler: `https://directsellingsweden.se/etiska-regler/`
   - Public `se.neolifeshop.com` consumer terms: `https://se.neolifeshop.com/i/af-shop-slutkund/kundtjanst/angerratt.html` & `https://se.neolifeshop.com/i/af-shop-slutkund/kundtjanst/information-47/frakt-leverans.html`
+
+#### A5. Business Presentation & Direct Selling Sources for Owner's NotebookLM Production (Updated 2026-12-27)
+- **Updated LevNytt 5-page Swedish business presentation funnel:**
+  - `https://levnytt.se/neolife-affarsmojlighet` (*Du gör det redan - Användning, Erfarenhet, Delning, Duplicering, 100 PV/PPV, 4-part financial breakdown, official videos, Discover NeoLife*)
+  - `https://levnytt.se/lonar-sig-525-kr-registrering-neolife` (*525 kr registration vs regular customer, break-even, zero obligations*)
+  - `https://levnytt.se/direktforsaljning-fakta` (*Direct selling vs pyramid scheme, FTC Amway safeguards, DSS/SELDIA, 100 PPV clarification*)
+  - `https://levnytt.se/neolife-historia` (*68 years since 1958, Sweden since 1973, 50+ markets*)
+  - `https://levnytt.se/neolife-vetenskap` (*SAB 50 years 1976-2026, Purity-Potency-Proof, PubMed primary studies*)
+- **Official NeoLife Sweden public business URLs (linked directly to NeoLife, never self-hosted):**
+  - `https://neolifemedia.com/ne/market/se/businessandproductliterature/compensation-plan-se.pdf` (`1283/SE 02/2024`)
+  - `https://neolifemedia.com/ne/market/se/businessandproductliterature/svb-chart-se.pdf` (`SE 01-2024`)
+  - `https://neolifemedia.com/ne/market/se/pricelists/cust_pricelist-se.pdf` (`SE 09.2026`)
+  - `https://neolifemedia.com/ne/market/se/businessandproductliterature/product-catalog-se.pdf` (`12/2026`)
+  - `https://youtu.be/9Lr77-kcdRE` (*NeoLife affärsmöjlighet - Din framtid börjar nu!*)
+  - `https://youtu.be/Y-5nppqchdM` (*Välbefinnande är din största tillgång / NeoLife Affärsmöjlighet*)
+  - `https://neolifemedia.com/ne/market/se/salestools/business/setting-the-scene-insta-fb-se.mp4` (*Dela affärsmöjligheten*)
+- **Swedish legal & sole-trader authority references:**
+  - Direct Selling Sweden: `https://directsellingsweden.se/etiska-regler/`
+  - Konsumentverket (Marknadsföring / Distansavtal): `https://www.konsumentverket.se/`
+  - Skatteverket (F-skatt / FA-skatt & moms): `https://www.skatteverket.se/`
+  - Bokföringsnämnden: `https://www.bfn.se/`
+- **Approved LevNytt original video (preserved unmodified with Owner's own music):**
+  - `/home/Yampales/profitandprivilege-media/levnytt/du-gor-det-redan/Du-gor-det-redan.mp4` (`Du-gor-det-redan.srt`, `Du-gor-det-redan-kansikuva.png`)
 
 ---
 
