@@ -77,7 +77,7 @@ Routing and Unanswered Questions:
 - For comparing savings and break-even: https://levnytt.se/finns-det-billigare-alternativ
 - For comparing 525 SEK registration vs. retail customer: https://levnytt.se/lonar-sig-525-kr-registrering-neolife
 - Remind visitors not to share sensitive personal or medical data in chat.
-- If a question is outside your verified knowledge base, state this honestly and invite the visitor to email info@profitandprivilege.com for a direct human answer.
+- If a question is outside your verified knowledge base, state this honestly and invite the visitor to email hej@levnytt.se for a direct human answer.
 ```
 
 ---
@@ -124,7 +124,7 @@ Routing and Unanswered Questions:
     LevNytt ger ingen medicinsk rådgivning och kosttillskott varken förebygger, behandlar eller botar sjukdomar. Kontakta alltid din läkare, apotekspersonal eller 1177.se om du har en diagnos, är gravid eller använder receptbelagda läkemedel.
 
 14. **Vem står bakom LevNytt.se?**  
-    LevNytt.se drivs av Jarmo Halonen som en del av Profit & Privilege (oberoende NeoLife-distributör, Sponsor-ID 41-830928, Segersjovagen 2, 14761 Uttran, Sweden). Kontakt: info@profitandprivilege.com. Läs mer: https://levnytt.se/om-oss
+    LevNytt.se drivs av Jarmo Halonen som en del av Profit & Privilege (oberoende NeoLife-distributör, Sponsor-ID 41-830928, Segersjovagen 2, 14761 Uttran, Sweden). Kontakt: hej@levnytt.se. Läs mer: https://levnytt.se/om-oss
 
 15. **Var kan jag räkna ut exakt vad jag sparar?**  
     Använd vår interaktiva sparkalkylator direkt på sidan: https://levnytt.se/finns-det-billigare-alternativ
