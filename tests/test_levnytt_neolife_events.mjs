@@ -49,7 +49,8 @@ test('classifyEventEmail approves Discover NeoLife public webinar and strips per
   const posts = buildSwedishEventPosts(cls);
   assert.ok(posts.facebook.advance.startsWith('Reklam: LevNytt'));
   assert.ok(posts.facebook.advance.includes('https://us02web.zoom.us/j/81452248668'));
-  assert.ok(posts.facebook.advance.includes('Segersjovagen 2, 14761 Uttran, Sweden'));
+  assert.ok(!posts.facebook.advance.includes('Segersjovagen'));
+  assert.ok(!posts.facebook.advance.includes('Avfölj'));
   assert.ok(!posts.facebook.advance.includes('b040c35de7'));
   assert.ok(!posts.facebook.advance.includes('—'));
 });

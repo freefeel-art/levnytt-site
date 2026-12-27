@@ -7,24 +7,12 @@ Uses the existing canonical 282-asset inventory:
   /home/Yampales/levnytt-site/research/product-db/neolife-official-resource-registry.json
 without re-scanning MyOffice.
 
-Strict governance invariants:
-  1. Only Class A and Class B resources from the 282-item registry are eligible.
-     Class C (internal distributor assets) and Class D (unclear/set-aside) are blocked deterministically.
-  2. Official images, videos, and documents are NEVER modified (no cropping, no overlays, no edits).
-  3. Every post has original, calm, consumer-first Swedish copy ("Förstå först. Bestäm sedan.")
-     with Reklam + Oberoende NeoLife-återförsäljare (Jarmo Halonen, Sponsor-ID 41-830928),
-     postal address (Segersjovagen 2, 14761 Uttran, Sweden), clear opt-out, zero hype/income guarantees,
-     zero competitor criticism, zero unsubstantiated superiority claims, zero em-dashes,
-     and directs readers primarily to the verified matching LevNytt page (checked on disk).
-  4. Reads the LIVE Community Builder Social Planner calendar across Facebook (LevNytt),
-     Instagram (levnytt.se), and Pinterest (LevNytt) before every run:
-       - Target ~2 purposeful posts/day per channel.
-       - Never duplicates or modifies existing scheduled posts.
-       - Leaves clear calendar capacity for Owner and NotebookLM original production:
-         * On days where an existing non-automation post occupies 1 slot -> fills at most 1 official slot (total 2/day).
-         * On empty days > 2 days ahead -> schedules 1 official slot/day, leaving 1 slot open for Owner/NotebookLM.
-         * Within <= 2 days ahead, if a day still has < 2 posts, may fill up to 2/day with distinct categories.
-  5. Idempotent state persisted to /home/Yampales/olsp-new/state/levnytt-official-production-state.json.
+Governance: canonical A/B registry first, official files unmodified, Swedish original copy.
+Public social captions identify Reklam, LevNytt and the independent distributor.
+Priced purchase offers and individual/email marketing retain their own legal information.
+January 2027 targets 08:00 knowledge, 12:00 official discovery, 18:00 inspiration.
+Keep weekly NotebookLM capacity and use the existing rolling operator; no filler.
+Calendar compaction updates original IDs with durable intents and exact readback.
 """
 from __future__ import annotations
 
@@ -754,6 +742,25 @@ def load_registry() -> dict[str, dict]:
     return {r['id']: r for r in data.get('resources', [])}
 
 
+def source_preflight(topic: str) -> list[dict]:
+    """Existing registry only. Internal sources may inform research, never public assets."""
+    words = [w for w in re.split(r"[^\w]+", topic.lower()) if len(w) >= 3]
+    aliases = {'kreatin': 'creatine', 'vetenskap': 'science', 'hudvård': 'nutriance'}
+    words += [aliases[w] for w in list(words) if w in aliases]
+    found = []
+    for r in load_registry().values():
+        hay = ' '.join(str(r.get(k, '')) for k in ('name','category','description','url')).lower()
+        if any(w in hay for w in words):
+            found.append({**r, 'publicAssetEligible': r.get('classification') in ('A','B'),
+                          'sourceUse': 'Verify current label; distinguish manufacturer facts, ingredient science and finished-product studies.'})
+    return found
+
+
+def january_capacity(day: dt.date) -> int:
+    # February is an evaluation decision, not an automatic extension of this experiment.
+    return 3 if dt.date(2027,1,1) <= day <= dt.date(2027,1,31) else 2
+
+
 def validate_unit_compliance(unit: dict, registry_by_id: dict[str, dict]) -> list[str]:
     """Fail-closed compliance validator: enforces A/B only, zero C/D, valid levnytt.se page, no em-dash."""
     errs = []
@@ -761,8 +768,6 @@ def validate_unit_compliance(unit: dict, registry_by_id: dict[str, dict]) -> lis
     if not reg_ids:
         errs.append('missing_registryIds')
     for rid in reg_ids:
-        if rid.startswith('LBL-'):
-            continue
         item = registry_by_id.get(rid)
         if not item:
             errs.append(f'unknown_registry_id:{rid}')
@@ -890,7 +895,6 @@ def build_channel_copy(unit: dict, channel: str) -> dict:
             doc_line,
             '',
             'Förstå först. Bestäm sedan.',
-            'Avsändare: Jarmo Halonen, Segersjovagen 2, 14761 Uttran, Sweden. Avfölj sidan om du inte vill se fler uppdateringar.',
         ]
         return {'summary': '\n'.join(l for l in lines if l is not None).replace('\n\n\n', '\n\n').strip()}
 
@@ -906,7 +910,6 @@ def build_channel_copy(unit: dict, channel: str) -> dict:
             doc_line,
             '',
             'Förstå först. Bestäm sedan.',
-            'Segersjovagen 2, 14761 Uttran, Sweden. Avfölj @levnytt.se om du inte vill se fler uppdateringar.',
             unit.get('tags', '#LevNytt #NeoLifeSverige #FörståFörst'),
         ]
         return {'summary': '\n'.join(l for l in lines if l).strip()[:2150]}
@@ -914,8 +917,8 @@ def build_channel_copy(unit: dict, channel: str) -> dict:
     # Pinterest
     board_id, board_name = BOARDS[unit['boardKey']]
     desc = (
-        f"Reklam (Oberoende NeoLife-återförsäljare, Jarmo Halonen): {body} "
-        f"Förstå först. Bestäm sedan. Segersjovagen 2, 14761 Uttran, Sweden."
+        f"Reklam: LevNytt, oberoende NeoLife-återförsäljare (Jarmo Halonen). {body} "
+        f"Förstå först. Bestäm sedan."
     )[:495]
     return {
         'summary': desc,
@@ -953,7 +956,7 @@ def list_live_posts(token: str, post_type: str = 'scheduled') -> dict[str, list[
     id_to_ch = {v: k for k, v in ACCOUNTS.items()}
     out: dict[str, list[dict]] = {'facebook': [], 'instagram': [], 'pinterest': []}
     skip = 0
-    while skip < 1000:
+    while skip < 10000:
         code, j = api_post(token, '/posts/list', {
             'type': post_type,
             'skip': str(skip),
@@ -971,6 +974,8 @@ def list_live_posts(token: str, post_type: str = 'scheduled') -> dict[str, list[
             break
         skip += 50
         time.sleep(0.12)
+    else:
+        raise RuntimeError('Calendar pagination incomplete')
     return out
 
 
@@ -1035,91 +1040,36 @@ def plan_slots_for_horizon(
     horizon_days: int,
     now_utc: dt.datetime,
 ) -> list[dict]:
+    """Official-discovery window only; original knowledge/inspiration stay with content operator.
+    Two-day lead for ordinary production; January may be prepared without filling all pillars.
+    Noon remains open if an event is within 90 minutes. Count all live posts, including originals.
     """
-    Determine open slots over [start_date_se, start_date_se + horizon_days):
-      - Respects all existing live scheduled posts (never exceeds 2/day/channel).
-      - Leaves room for Owner & NotebookLM production:
-        * If a day has 0 posts: schedules 1 official post (leaving 1 slot open for Owner/NotebookLM),
-          or up to 2 only if day is within <= 2 days and still underfilled.
-        * If a day has 1 existing non-official post (Owner/NotebookLM/30d): schedules 1 official post -> 2/day.
-        * If a day already has 1 official-engine post and is > 2 days away: leaves 2nd slot open for Owner/NotebookLM.
-    """
-    official_post_ids = {
-        rec.get('postId')
-        for rec in (state.get('scheduledPosts') or {}).values()
-        if rec.get('postId')
-    }
-    preferred_hours = {
-        'facebook': [(12, 30), (18, 0), (11, 0), (15, 0)],
-        'instagram': [(11, 30), (18, 30), (13, 15), (16, 45)],
-        'pinterest': [(10, 30), (19, 15), (12, 0), (16, 15)],
-    }
-    min_utc = now_utc + dt.timedelta(minutes=45)
     planned = []
-
-    for channel in ('instagram', 'facebook', 'pinterest'):
-        posts = live_scheduled.get(channel, [])
-        by_se_day: dict[dt.date, list[dict]] = defaultdict(list)
-        occupied_minutes: set[str] = set()
+    minimum = now_utc + dt.timedelta(minutes=45)
+    for channel, posts in live_scheduled.items():
+        by_day = defaultdict(list)
         for p in posts:
-            sd = p.get('scheduleDate') or ''
-            if len(sd) < 16:
-                continue
-            occupied_minutes.add(sd[:16])
-            try:
-                d_utc = dt.datetime.fromisoformat(sd.replace('Z', '+00:00'))
-                by_se_day[d_utc.astimezone(TZ_SE).date()].append(p)
-            except Exception:
-                pass
-
+            stamp = dt.datetime.fromisoformat(p['scheduleDate'].replace('Z','+00:00'))
+            by_day[stamp.astimezone(TZ_SE).date()].append((stamp,p))
         for offset in range(horizon_days):
             day = start_date_se + dt.timedelta(days=offset)
-            day_posts = by_se_day.get(day, [])
-            existing_count = len(day_posts)
-            if existing_count >= 2:
+            # Do not lock February's experiment decision in advance.
+            if day > dt.date(2027,1,31):
                 continue
-
-            official_on_day = sum(1 for p in day_posts if (p.get('_id') or p.get('id')) in official_post_ids)
-            non_official_on_day = existing_count - official_on_day
-
-            slots_to_add = 0
-            if existing_count == 0:
-                # Leave 1 slot open for Owner/NotebookLM on future days; fill 1 official slot per empty day
-                slots_to_add = 1
-            elif existing_count == 1:
-                if non_official_on_day >= 1:
-                    # Existing Owner/NotebookLM post + 1 complementary official post = 2/day
-                    slots_to_add = 1
-                elif offset <= 1:
-                    # Within 24-48h and Owner/NotebookLM didn't claim the 2nd slot -> may add 2nd official slot
-                    slots_to_add = 1
-                else:
-                    # Leave 2nd slot free for Owner/NotebookLM
-                    slots_to_add = 0
-
-            existing_summaries = ' '.join((p.get('summary') or '').lower() for p in day_posts)
-            for _ in range(slots_to_add):
-                chosen_iso = None
-                chosen_se = None
-                for hh, mm in preferred_hours[channel]:
-                    iso = stockholm_slot_to_utc_iso(day, hh, mm)
-                    iso_dt = dt.datetime.fromisoformat(iso.replace('Z', '+00:00'))
-                    if iso_dt < min_utc:
-                        continue
-                    if iso[:16] in occupied_minutes:
-                        continue
-                    chosen_iso = iso
-                    chosen_se = f"{day.isoformat()} {hh:02d}:{mm:02d} Europe/Stockholm"
-                    occupied_minutes.add(iso[:16])
-                    break
-                if chosen_iso:
-                    planned.append({
-                        'channel': channel,
-                        'day': day.isoformat(),
-                        'scheduleDateUtc': chosen_iso,
-                        'scheduleDateSe': chosen_se,
-                        'existingSummariesOnDay': existing_summaries,
-                    })
+            existing = by_day[day]
+            if len(existing) >= january_capacity(day):
+                continue
+            stamp = dt.datetime.combine(day,dt.time(12),tzinfo=TZ_SE).astimezone(dt.timezone.utc)
+            if stamp < minimum or any(abs((stamp-s).total_seconds()) < 5400 for s,_ in existing):
+                continue
+            # Explicit future reservations are honored by this existing engine.
+            held = state.get('notebooklmReservedSlots',{}).get(channel,[])
+            if f'{day.isoformat()}T12:00' in held:
+                continue
+            planned.append({'channel':channel,'day':day.isoformat(),
+                            'scheduleDateUtc':stockholm_slot_to_utc_iso(day,12,0),
+                            'scheduleDateSe':f'{day.isoformat()} 12:00 Europe/Stockholm',
+                            'existingSummariesOnDay':' '.join(p.get('summary','').lower() for _,p in existing)})
     return planned
 
 
@@ -1154,7 +1104,7 @@ def build_calendar_coverage_summary(live_scheduled: dict[str, list[dict]], live_
     return summary
 
 
-def run_cycle(apply: bool = False, horizon_days: int = 14, max_new: int = 18, state_path: Path = STATE_PATH) -> dict:
+def run_cycle(apply: bool = False, horizon_days: int = 14, max_new: int = 18, state_path: Path = STATE_PATH, start_date: dt.date | None = None) -> dict:
     registry_by_id = load_registry()
     # Validate all curated units fail-closed against the 282-asset registry & live HTML files
     valid_units = []
@@ -1174,13 +1124,15 @@ def run_cycle(apply: bool = False, horizon_days: int = 14, max_new: int = 18, st
 
     token = load_cb_token()
     state = load_state(state_path)
+    if state.get('calendarMigration',{}).get('state') == 'owner_paused':
+        return {'state':'owner_paused','reason':state['calendarMigration']['reason'],'calendarMigration':state['calendarMigration']}
     now_utc = dt.datetime.now(dt.timezone.utc)
     today_se = now_utc.astimezone(TZ_SE).date()
 
     live_sched_before = list_live_posts(token, 'scheduled')
     live_pub_before = list_live_posts(token, 'published')
 
-    open_slots = plan_slots_for_horizon(live_sched_before, state, today_se, horizon_days, now_utc)
+    open_slots = plan_slots_for_horizon(live_sched_before, state, max(today_se, start_date or today_se), horizon_days, now_utc)
     # Interleave channels fairly so Instagram, Facebook, and Pinterest all advance evenly
     by_ch_slots = defaultdict(list)
     for s in open_slots:
@@ -1219,6 +1171,8 @@ def run_cycle(apply: bool = False, horizon_days: int = 14, max_new: int = 18, st
         for step in range(len(compat_units)):
             idx = (cursor + step) % len(compat_units)
             u, img = compat_units[idx]
+            if any(rec.get('channel') == ch and rec.get('unitKey') == u['unitKey'] and abs((dt.date.fromisoformat(slot['day']) - dt.date.fromisoformat(rec['day'])).days) < 21 for rec in state.get('scheduledPosts',{}).values() if rec.get('day')):
+                continue
             if u['unitKey'] in used_units_by_ch[ch]:
                 continue
             # Avoid topic collision with an existing post already scheduled on the same day
@@ -1337,14 +1291,236 @@ def run_cycle(apply: bool = False, horizon_days: int = 14, max_new: int = 18, st
     }
 
 
+# Owner-authorized compaction of the existing Social Planner, not a parallel scheduler.
+JANUARY_RECEIPTS = Path('/home/Yampales/profitandprivilege-media/levnytt-social-30d-2026-12/calendar-optimization-2026-12-27')
+SERIES_SLUGS = ['du-gor-det-redan','vart-gar-dina-pengar','varfor-rekommenderar-vi',
+                'anvandning-fore-forsaljning','vad-betyder-100-pv','kraften-i-duplicering',
+                'ett-foretag-utan-eget-lager','tre-satt-att-vara-med','larande-har-ingen-aldersgrans',
+                'forsta-forst-bestam-sedan']
+
+
+def series_identity(post: dict) -> tuple[int, str] | None:
+    names = ' '.join(x.get('url','').rsplit('/',1)[-1] for x in post.get('media',[])).lower()
+    for i,slug in enumerate(SERIES_SLUGS,1):
+        if slug in names:
+            return i, ('reel' if '-reel.mp4' in names else 'cover' if 'kansikuva' in names else 'main')
+    return None
+
+
+def post_topic(post: dict) -> str:
+    names = ' '.join(x.get('url','').rsplit('/',1)[-1] for x in post.get('media',[])).lower()
+    series = series_identity(post)
+    if series:
+        return f'series-{series[0]}'
+    for key,words in {
+        'creatine':['kreatin','creatine'], 'zinc':['zink','zinc'],
+        'vitamin-d':['dk2','vitamin-d','d-vitamin','vegan-d'],
+        'magnesium':['magnesium','kal-mag'], 'omega3':['omega3','omega-3','salmon-oil'],
+        'homecare':['super10','super-10','rengoring','ren-vardag','home-care'],
+        'fiber':['fiber','kostfiber'], 'nutriance':['nutriance','serum'],
+    }.items():
+        if any(w in names for w in words):
+            return key
+    return str(post.get('_id') or post.get('id'))
+
+
+def content_origin(post: dict) -> str:
+    names = ' '.join(x.get('url','') for x in post.get('media',[])).lower()
+    if 'levnytt-event-' in names:
+        return 'public_event'
+    if 'levnytt-official-' in names or 'levnytt-biz-' in names:
+        # Part 1 is NotebookLM, despite the old remote filename.
+        return 'notebooklm' if series_identity(post) else 'official'
+    if series_identity(post) or any(x in names for x in ['-nlm-','-approved-','-fiber-']):
+        return 'notebooklm'
+    return 'other_original'
+
+
+def social_summary(post: dict) -> str:
+    """Remove only known public-social boilerplate. Priced offers require manual classification."""
+    text = post.get('summary','')
+    # This migration handles ordinary public educational/event copy, not email or DMs.
+    if re.search(r'(?i)\b(köp nu|beställ nu|erbjudande|kampanjpris)\b',text) and re.search(r'\d\s*(kr|SEK)\b',text):
+        return text
+    text = re.sub(r'(?:Avsändare:\s*)?Jarmo Halonen, Segersjovagen 2, 14761 Uttran, Sweden\.?', '', text)
+    text = re.sub(r'Segersjovagen 2, 14761 Uttran, Sweden\.?', '', text)
+    text = re.sub(r'(?i)(?:Avfölj (?:sidan|@levnytt\.se) om du inte vill se fler uppdateringar\.?|Du kan sluta följa när du vill\.?)', '', text)
+    text = re.sub(r'\n[ \t]+\n','\n\n',text)
+    text = re.sub(r'\n{3,}','\n\n',text).strip()
+    # Existing educational pins without the commercial sender receive the same clear start.
+    if not text.lower().startswith('reklam'):
+        text = 'Reklam: LevNytt, oberoende NeoLife-återförsäljare (Jarmo Halonen). ' + text
+    elif 'LevNytt' not in text.split('\n')[0] and 'LevNytt' not in text[:100]:
+        text = text.replace('Reklam · Oberoende','Reklam: LevNytt · Oberoende',1).replace('Reklam (Oberoende','Reklam: LevNytt (Oberoende',1)
+    return text
+
+
+def plan_january_calendar(all_posts: list[dict]) -> dict:
+    """Deterministic original-ID plan, preserving events and December appointments.
+    Three weekly windows stay free after the first short week. Every series main/reel
+    is in January, at least two days between a FB main and its reel, and strict order.
+    Overflow evergreen media stay scheduled in February, not deleted or duplicated.
+    """
+    plans, reserved = {}, {}
+    for ch,aid in ACCOUNTS.items():
+        ps = [p for p in all_posts if aid in p.get('accountIds',[])]
+        occupied,topics = {}, defaultdict(set)
+        # Tue/Thu/Sun: a flexible evening, or morning when the series occupies that evening.
+        series_slots = {}
+        for p in ps:
+            ident = series_identity(p)
+            if ident:
+                part,variant = ident
+                day = 1 + (part-1)*3 + (2 if ch=='facebook' and variant=='reel' else 0)
+                series_slots[p['_id']] = (dt.date(2027,1,day),18)
+        held=set()
+        for n in range(4,32):
+            day=dt.date(2027,1,n)
+            if day.weekday() in (1,3,6):
+                hour=8 if (day,18) in series_slots.values() else 18
+                held.add((day,hour))
+        reserved[ch]=[f'{d}T{h:02d}:00' for d,h in sorted(held)]
+        def place(p,day,hour,reason,fixed=None):
+            stamp=fixed or stockholm_slot_to_utc_iso(day,hour,0)
+            pid=p['_id']
+            if stamp in occupied:raise RuntimeError('calendar collision '+stamp)
+            occupied[stamp]=pid;topics[day].add(post_topic(p))
+            plans[pid]={'postId':pid,'channel':ch,'before':p['scheduleDate'],
+                        'scheduleDate':stamp,'summary':social_summary(p),'reason':reason,
+                        'origin':content_origin(p),'series':series_identity(p)}
+        for p in ps:
+            local=dt.datetime.fromisoformat(p['scheduleDate'].replace('Z','+00:00')).astimezone(TZ_SE)
+            if local.date()<dt.date(2027,1,1) or content_origin(p)=='public_event':
+                place(p,local.date(),local.hour,'preserve December/event',p['scheduleDate'])
+        for p in ps:
+            if p['_id'] in series_slots:
+                d,h=series_slots[p['_id']];place(p,d,h,'January Del 1–10 sequence')
+        remaining=[p for p in ps if p['_id'] not in plans]
+        # Existing official assets own noon; other editorial visuals use knowledge/inspiration.
+        def priority(p):
+            return (0 if content_origin(p)=='official' else 1 if content_origin(p)=='notebooklm' else 2,p['scheduleDate'],p['_id'])
+        for p in sorted(remaining,key=priority):
+            original=dt.datetime.fromisoformat(p['scheduleDate'].replace('Z','+00:00')).astimezone(TZ_SE)
+            origin=content_origin(p)
+            names=' '.join(x['url'] for x in p.get('media',[])).lower()
+            is_inspiration=any(str(x.get('type','')).startswith('video') for x in p.get('media',[])) or '-mlm' in names or '20261224' in names or 'comic' in names or 'deck' in names
+            # Old personal-development queue uses these filenames.
+            is_inspiration = is_inspiration or ('-nlm-' not in names and origin=='other_original' and original.hour>=16)
+            hour=12 if origin=='official' else 18 if is_inspiration else 8
+            # Preserve topic pacing, but pull later assets into January when possible.
+            preferred=min(max(original.day if original.month==1 else 1,1),31)
+            days=list(range(preferred,32))+list(range(1,preferred))
+            found=None
+            for n in days:
+                d=dt.date(2027,1,n);stamp=stockholm_slot_to_utc_iso(d,hour,0)
+                count=sum(1 for s in occupied if dt.datetime.fromisoformat(s.replace('Z','+00:00')).astimezone(TZ_SE).date()==d)
+                if (d,hour) in held or stamp in occupied or post_topic(p) in topics[d] or count>=3:
+                    continue
+                # Avoid two opportunity messages on a series day.
+                if origin=='official' and 'levnytt-biz-' in names and any(k.startswith('series-') for k in topics[d]):
+                    continue
+                found=(d,hour);break
+            if found is None:
+                for n in range(28):
+                    d=dt.date(2027,2,1)+dt.timedelta(days=n)
+                    stamp=stockholm_slot_to_utc_iso(d,hour,0)
+                    if stamp not in occupied and post_topic(p) not in topics[d]:found=(d,hour);break
+            if found is None:raise RuntimeError('No safe slot for '+p['_id'])
+            place(p,*found,'pillar window; preserve approved media and weekly flexibility')
+    return {'policy':'owner-20261227-january-visibility','posts':plans,'notebooklmReservedSlots':reserved}
+
+
+def planner_request(token: str, method: str, path: str, payload=None) -> dict:
+    req=urllib.request.Request(API_BASE+path,data=None if payload is None else json.dumps(payload).encode(),
+                               headers={'Authorization':f'Bearer {token}','Version':'2021-07-28','Content-Type':'application/json'},method=method)
+    try:
+        with urllib.request.urlopen(req,timeout=40) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        detail=e.read().decode('utf-8','replace')
+        raise RuntimeError(f'Planner HTTP {e.code}: {detail[:1000]}') from None
+
+
+def extract_post(response: dict) -> dict:
+    return response.get('results',{}).get('post') or response.get('post') or response
+
+
+def post_payload(p: dict) -> dict:
+    fields=['accountIds','summary','media','status','scheduleDate','type','instagramPostDetails',
+            'facebookPostDetails','pinterestPostDetails','ogTagsDetails']
+    out={k:p[k] for k in fields if k in p and p[k] is not None}
+    out['userId']=USER_ID
+    return out
+
+
+def compact_january(apply: bool = False) -> dict:
+    """One-off authorized migration using the existing planner, original IDs and receipts."""
+    root=JANUARY_RECEIPTS
+    baseline=json.loads((root/'all-scheduled-before.json').read_text())
+    plan=plan_january_calendar(baseline)
+    (root/'january-plan.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2))
+    if not apply:
+        return {'apply':False,'planned':len(plan['posts']),'moves':sum(x['before']!=x['scheduleDate'] for x in plan['posts'].values()),'receiptDir':str(root)}
+    token=load_cb_token()
+    path=root/'mutation-receipt.json'
+    receipt=json.loads(path.read_text()) if path.exists() else {'intents':{},'startedAt':dt.datetime.now(dt.timezone.utc).isoformat()}
+    def save():
+        tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(receipt,ensure_ascii=False,indent=2));tmp.replace(path)
+    for old in baseline:
+        pid=old['_id'];want=plan['posts'].get(pid)
+        if not want:continue
+        if want['before']==want['scheduleDate'] and want['summary']==old.get('summary',''):continue
+        current=extract_post(planner_request(token,'GET','/posts/'+pid))
+        payload=post_payload(current);payload.update(scheduleDate=want['scheduleDate'],summary=want['summary'])
+        # Reconcile a previous uncertain PUT before any retry; preserve all unrelated metadata.
+        if current.get('scheduleDate')==want['scheduleDate'] and current.get('summary')==want['summary']:
+            receipt['intents'][pid]={'state':'VERIFIED','scheduleDate':want['scheduleDate'],'reconciled':True};save();continue
+        if current.get('status')!='scheduled' or current.get('accountIds')!=old.get('accountIds') or current.get('media')!=old.get('media'):
+            raise RuntimeError('Target changed; reconcile original '+pid)
+        if current.get('scheduleDate')!=old.get('scheduleDate') or current.get('summary')!=old.get('summary'):
+            raise RuntimeError('Concurrent schedule/caption change '+pid)
+        receipt['intents'][pid]={'state':'INTENT','before':current['scheduleDate'],'scheduleDate':want['scheduleDate']};save()
+        (root/(pid+'-request.json')).write_text(json.dumps(payload,ensure_ascii=False,indent=2))
+        result=planner_request(token,'PUT','/posts/'+pid,payload)
+        (root/(pid+'-response.json')).write_text(json.dumps(result,ensure_ascii=False,indent=2))
+        check=extract_post(planner_request(token,'GET','/posts/'+pid))
+        (root/(pid+'-readback.json')).write_text(json.dumps(check,ensure_ascii=False,indent=2))
+        for key in ['accountIds','media','status','type','pinterestPostDetails','instagramPostDetails']:
+            if check.get(key)!=current.get(key):raise RuntimeError('Readback changed '+key+' '+pid)
+        if check.get('scheduleDate')!=want['scheduleDate'] or check.get('summary')!=want['summary']:
+            raise RuntimeError('Schedule/summary readback mismatch '+pid)
+        receipt['intents'][pid]['state']='VERIFIED';save()
+        print('VERIFIED',want['channel'],pid,want['scheduleDate'],flush=True)
+    state=load_state()
+    state['notebooklmReservedSlots']=plan['notebooklmReservedSlots']
+    state['policy']='owner-20261227-january-visibility'
+    for rec in state.get('scheduledPosts',{}).values():
+        moved=plan['posts'].get(rec.get('postId'))
+        if moved:
+            rec['scheduleDateUtc']=moved['scheduleDate']
+            local=dt.datetime.fromisoformat(moved['scheduleDate'].replace('Z','+00:00')).astimezone(TZ_SE)
+            rec['day']=local.date().isoformat();rec['scheduleDateSe']=local.isoformat()
+    save_state(state)
+    receipt['completedAt']=dt.datetime.now(dt.timezone.utc).isoformat();save()
+    return {'apply':True,'verified':len(receipt['intents']),'receiptDir':str(root)}
+
 def main() -> None:
     ap = argparse.ArgumentParser(description='LevNytt continuous official NeoLife material distributor')
+    ap.add_argument('--compact-january', action='store_true', help='Owner-authorized original-ID January calendar compaction')
+    ap.add_argument('--start-date', type=dt.date.fromisoformat, help='First day of rolling production window, never before today')
+    ap.add_argument('--source-topic', help='Read existing registry before any original topic production')
     ap.add_argument('--apply', action='store_true', help='Upload and schedule into live CB Social Planner')
     ap.add_argument('--horizon-days', type=int, default=14, help='Rolling calendar horizon in days (default 14)')
     ap.add_argument('--max-new', type=int, default=18, help='Max new scheduled posts per run (default 18)')
     ap.add_argument('--state', type=Path, default=STATE_PATH, help='State JSON path')
     args = ap.parse_args()
-    res = run_cycle(apply=args.apply, horizon_days=args.horizon_days, max_new=args.max_new, state_path=args.state)
+    if args.compact_january:
+        print(json.dumps(compact_january(args.apply),ensure_ascii=False,indent=2))
+        return
+    if args.source_topic:
+        print(json.dumps(source_preflight(args.source_topic), ensure_ascii=False, indent=2))
+        return
+    res = run_cycle(apply=args.apply, horizon_days=args.horizon_days, max_new=args.max_new, state_path=args.state, start_date=args.start_date)
     print(json.dumps(res, ensure_ascii=False, indent=2))
 
 

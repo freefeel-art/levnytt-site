@@ -46,3 +46,8 @@ All LevNytt pages and distributed content must satisfy **both** NeoLife Sweden's
 - **Separate Technical vs Factual QA reporting:** Technical validation (`validate-rebuild.py`, `audit-production-ui.py`, `audit-production-links.py`) verifies markup/links only; factual compliance is verified and reported separately via `python3 content/products/scripts/validate_product_references.py --factual-qa` (`docs/reports/factual-qa-report.md`). Never publish unverified facts as confirmed, and report verified coverage vs gradual backlog transparently.
 - **Claims, testimonials & opportunity:** No medical/disease claims, no before/after photos, no unverified customer quotes without written consent (Rulebook Sec. B §9–§10), and no income promises or recruitment-only framing (Sec. B §11, §24–§25, Sec. C §5; always include NeoLife's non-guarantee disclaimer when explaining the compensation plan).
 - **Official asset rights (A/B/C/D):** Follow `docs/databank/NEOLIFE-OFFICIAL-RESOURCE-REGISTRY.md`. Never edit, crop, subtitle, or stamp LevNytt logos onto official NeoLife files without written permission (`kundservice@se.neolife.com`), and never publish Class C internal distributor materials.
+
+
+## Social production and January visibility
+
+Apply the production preflight, navy/champagne/warm-white own-visual standard, message-type disclosure matrix and January 08/12/18 windows in [the canonical NeoLife utilization guide](NEOLIFE-COMPLIANCE-AND-UTILIZATION-GUIDE.md#production-preflight-visual-standard-and-proportionate-social-disclosure). The registry is checked before all original and NotebookLM topic work; legacy generic fact-card generation is retired. Preserve accepted media and keep flexible weekly windows for new approved work.

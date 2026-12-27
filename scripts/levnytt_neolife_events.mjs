@@ -360,7 +360,7 @@ export function classifyEventEmail(thread, nowDate = new Date()) {
 
 /**
  * Build calm, consumer-first Swedish captions (no hype, no income promises, no em-dash,
- * clear Reklam + Oberoende NeoLife-återförsäljare + address + opt-out + primary LevNytt link).
+ * clear Reklam + Oberoende NeoLife-återförsäljare; public social copy does not append email footers + primary LevNytt link).
  */
 export function buildSwedishEventPosts(ev) {
   const dt = ev.dateTime;
@@ -393,7 +393,6 @@ export function buildSwedishEventPosts(ev) {
     `Läs vår sakliga genomgång i förväg på LevNytt: ${ev.levnyttPage}?utm_source=facebook&utm_medium=social&utm_campaign=neolife_event`,
     '',
     disclaimerLine,
-    'Avsändare: Jarmo Halonen, Segersjovagen 2, 14761 Uttran, Sweden. Avfölj sidan om du inte vill se fler uppdateringar.',
   ].join('\n');
 
   const fbReminder = [
@@ -407,7 +406,6 @@ export function buildSwedishEventPosts(ev) {
     `Vill du läsa på före mötet? Se vår oberoende genomgång på LevNytt: ${ev.levnyttPage}?utm_source=facebook&utm_medium=social&utm_campaign=neolife_event_reminder`,
     '',
     disclaimerLine,
-    'Avsändare: Jarmo Halonen, Segersjovagen 2, 14761 Uttran, Sweden. Avfölj sidan om du inte vill se fler uppdateringar.',
   ].join('\n');
 
   const igAdvance = [
@@ -423,7 +421,6 @@ export function buildSwedishEventPosts(ev) {
     `Läs vår genomgång i förväg: ${ev.levnyttPage}?utm_source=instagram&utm_medium=social&utm_campaign=neolife_event`,
     '',
     disclaimerLine,
-    'Segersjovagen 2, 14761 Uttran, Sweden. Avfölj @levnytt.se om du inte vill se fler uppdateringar.',
     '#LevNytt #NeoLifeSverige #DiscoverNeoLife #KunskapFöreFörsäljning #HälsaOchVälmående',
   ].filter(Boolean).join('\n');
 
@@ -437,13 +434,12 @@ export function buildSwedishEventPosts(ev) {
     `Saklig genomgång: ${ev.levnyttPage}?utm_source=instagram&utm_medium=social&utm_campaign=neolife_event_reminder`,
     '',
     disclaimerLine,
-    'Segersjovagen 2, 14761 Uttran, Sweden. Avfölj @levnytt.se om du inte vill se fler uppdateringar.',
     '#LevNytt #NeoLifeSverige #DiscoverNeoLife #KunskapFöreFörsäljning',
   ].filter(Boolean).join('\n');
 
   const pinTitle = `${ev.subject} (${dt.day}/${dt.month} kl. ${dt.timeLocal})`.slice(0, 100);
   const pinDesc = [
-    `Reklam (Oberoende NeoLife-återförsäljare, Jarmo Halonen): ${ev.subject} den ${dt.humanDateTimeSv}.`,
+    `Reklam: LevNytt, oberoende NeoLife-återförsäljare (Jarmo Halonen): ${ev.subject} den ${dt.humanDateTimeSv}.`,
     'Gäster är välkomna. Läs vår sakliga genomgång på LevNytt före mötet. Förstå först, bestäm sedan.',
     ev.joinLink ? `Zoom: ${ev.joinLink}` : '',
   ].filter(Boolean).join(' ').slice(0, 495);

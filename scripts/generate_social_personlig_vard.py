@@ -386,4 +386,5 @@ def main():
 
 
 if __name__ == '__main__':
+    raise SystemExit('Legacy generic fact-card production retired by Owner 27 Dec. Run levnytt_official_continuous.py --source-topic TOPIC, use suitable official A/B assets unchanged or the approved NotebookLM/original workflow under the editorial standard. Existing approved assets remain available.')
     main()
