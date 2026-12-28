@@ -31,6 +31,7 @@ product's page never satisfies coverage for a different NeoLife product.
 
 ## Production rules
 
+- Before every original topic, including NotebookLM and social work, query the existing resource registry (`scripts/levnytt_official_continuous.py --source-topic TOPIC`): presentations, Snabba fakta, labels, pictures, videos, research, social packs, SAB and history. Reuse suitable public A/B assets unchanged before commissioning a generic replacement. Internal C files remain internal; verified factual research is separated from public asset rights. Follow the canonical utilization guide for navy/champagne/warm-white own visuals, weekly flexible windows and message-type disclosure.
 - Before producing a page, confirm the exact product identity/code against the
   current official NeoLife documentation (authenticated back office), and
   against the entity's `neoLife_code`, image, package size and shop path.

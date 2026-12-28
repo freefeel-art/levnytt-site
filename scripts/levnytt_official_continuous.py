@@ -956,6 +956,7 @@ def list_live_posts(token: str, post_type: str = 'scheduled') -> dict[str, list[
     id_to_ch = {v: k for k, v in ACCOUNTS.items()}
     out: dict[str, list[dict]] = {'facebook': [], 'instagram': [], 'pinterest': []}
     skip = 0
+    seen = set()
     while skip < 10000:
         code, j = api_post(token, '/posts/list', {
             'type': post_type,
@@ -967,15 +968,28 @@ def list_live_posts(token: str, post_type: str = 'scheduled') -> dict[str, list[
             raise RuntimeError(f'posts/list ({post_type}) failed ({code}): {j}')
         batch = j.get('results', {}).get('posts') or j.get('posts') or []
         for p in batch:
+            if p['_id'] in seen:
+                continue
+            seen.add(p['_id'])
             for a in (p.get('accountIds') or []):
                 if a in id_to_ch:
                     out[id_to_ch[a]].append(p)
         if len(batch) < 50:
             break
-        skip += 50
+        skip += 40
         time.sleep(0.12)
     else:
         raise RuntimeError('Calendar pagination incomplete')
+    if post_type == 'scheduled':
+        known = {r.get('postId') for r in load_state().get('scheduledPosts',{}).values()}
+        if (JANUARY_RECEIPTS/'all-scheduled-before.json').exists():
+            known.update(p['_id'] for p in json.loads((JANUARY_RECEIPTS/'all-scheduled-before.json').read_text()) if any(a in id_to_ch for a in p.get('accountIds',[])))
+        for pid in known-seen-{None}:
+            p=extract_post(planner_request(token,'GET','/posts/'+pid))
+            if p.get('status')=='scheduled' and not p.get('deleted'):
+                for a in p.get('accountIds',[]):
+                    if a in id_to_ch:
+                        out[id_to_ch[a]].append(p)
     return out
 
 
@@ -1104,6 +1118,87 @@ def build_calendar_coverage_summary(live_scheduled: dict[str, list[dict]], live_
     return summary
 
 
+def canonical_media(post):
+    return [(x.get('url'),x.get('type')) for x in post.get('media',[])]
+
+
+def verify_created_post(post, payload):
+    for key in ('accountIds','summary','scheduleDate','status','type'):
+        if post.get(key)!=payload.get(key):
+            raise RuntimeError('Publication readback mismatch: '+key)
+    if canonical_media(post)!=canonical_media(payload):
+        raise RuntimeError('Publication readback mismatch: media')
+    if payload.get('pinterestPostDetails'):
+        for key in ('title','link','pinterestBoards'):
+            if post.get('pinterestPostDetails',{}).get(key)!=payload['pinterestPostDetails'].get(key):
+                raise RuntimeError('Publication readback mismatch: pinterest '+key)
+
+
+def recover_publication_intents(token, state, state_path, live):
+    """An absent response never permits another create. Reconcile native ID or exact live match."""
+    for key,intent in state.get('publicationIntents',{}).items():
+        if intent['state']=='VERIFIED':
+            continue
+        payload=intent['payload']
+        if intent.get('postId'):
+            matches=[extract_post(planner_request(token,'GET','/posts/'+intent['postId']))]
+        else:
+            matches=[p for rows in live.values() for p in rows
+                     if p.get('accountIds')==payload['accountIds'] and p.get('summary')==payload['summary']
+                     and p.get('scheduleDate')==payload['scheduleDate'] and canonical_media(p)==canonical_media(payload)]
+            matches=list({p['_id']:p for p in matches}.values())
+        if len(matches)!=1:
+            raise RuntimeError('Unresolved publication intent, automatic retry held: '+key)
+        post=matches[0];verify_created_post(post,payload)
+        intent.update(state='VERIFIED',postId=post['_id'])
+        state['scheduledPosts'][key]={**intent['record'],'postId':post['_id']}
+        save_state(state,state_path)
+
+
+def create_verified_once(token, key, payload, record, state, state_path):
+    if key in state.get('publicationIntents',{}):
+        raise RuntimeError('Publication intent already exists; reconcile before retry: '+key)
+    intent={'state':'INTENT','createdAt':dt.datetime.now(dt.timezone.utc).isoformat(),
+            'payload':payload,'record':record}
+    state.setdefault('publicationIntents',{})[key]=intent
+    save_state(state,state_path)
+    try:
+        code,response=api_post(token,'/posts',payload)
+        if code not in (200,201):
+            raise RuntimeError('Publication rejected with HTTP '+str(code))
+        post=extract_post(response);pid=post.get('_id') or post.get('id')
+        if not pid:
+            raise RuntimeError('Accepted publication has no native ID')
+        intent['postId']=pid;save_state(state,state_path)
+        native=extract_post(planner_request(token,'GET','/posts/'+pid))
+        verify_created_post(native,payload)
+        intent['state']='VERIFIED';state['scheduledPosts'][key]={**record,'postId':pid}
+        save_state(state,state_path)
+        return pid
+    except Exception:
+        intent['state']='UNCERTAIN';save_state(state,state_path)
+        raise
+
+
+def january_visibility_snapshot(live_scheduled, live_published, state):
+    """Current native evidence in the existing state, segmented by source; never inferred sales."""
+    channels={}
+    for ch in ACCOUNTS:
+        scheduled=[p for p in live_scheduled[ch] if p.get('scheduleDate','').startswith('2027-01')]
+        published=[p for p in live_published[ch] if str(p.get('publishedAt') or p.get('scheduleDate','')).startswith('2027-01')]
+        used={dt.datetime.fromisoformat(p['scheduleDate'].replace('Z','+00:00')).astimezone(TZ_SE).strftime('%Y-%m-%dT%H:%M') for p in scheduled}
+        reserve=[s for s in state.get('notebooklmReservedSlots',{}).get(ch,[]) if s not in used]
+        channels[ch]={'januaryScheduled':len(scheduled),'januaryPublishedVerified':len(published),
+                      'sourceDistribution':dict(__import__('collections').Counter(content_origin(p) for p in scheduled)),
+                      'reservedNotebooklmWindowsFree':reserve,
+                      'metrics':{k:'NOT VERIFIED' for k in ('reach','impressions','videoViews','watchTime','followers','followerGrowth','saves','websiteClicks','organicSearchClicks','customers','registrations')}}
+        for name,field in [('likes','like'),('shares','share'),('comments','comment')]:
+            values=[p.get('insights',{}).get(field) for p in published]
+            channels[ch]['metrics'][name]=sum(values) if values and all(isinstance(v,(int,float)) for v in values) else 'NOT VERIFIED'
+    return {'verifiedAt':dt.datetime.now(dt.timezone.utc).isoformat(),'period':'2027-01',
+            'phase':'preparation' if dt.datetime.now(TZ_SE).date()<dt.date(2027,1,1) else 'measurement',
+            'channels':channels}
+
 def run_cycle(apply: bool = False, horizon_days: int = 14, max_new: int = 18, state_path: Path = STATE_PATH, start_date: dt.date | None = None) -> dict:
     registry_by_id = load_registry()
     # Validate all curated units fail-closed against the 282-asset registry & live HTML files
@@ -1131,6 +1226,8 @@ def run_cycle(apply: bool = False, horizon_days: int = 14, max_new: int = 18, st
 
     live_sched_before = list_live_posts(token, 'scheduled')
     live_pub_before = list_live_posts(token, 'published')
+    if apply:
+        recover_publication_intents(token,state,state_path,live_sched_before)
 
     open_slots = plan_slots_for_horizon(live_sched_before, state, max(today_se, start_date or today_se), horizon_days, now_utc)
     # Interleave channels fairly so Instagram, Facebook, and Pinterest all advance evenly
@@ -1237,32 +1334,18 @@ def run_cycle(apply: bool = False, horizon_days: int = 14, max_new: int = 18, st
                 'pinterestBoards': [{'accountId': ACCOUNTS['pinterest'], 'boards': [copy_data['boardId']]}],
             }
 
-        code, resp = api_post(token, '/posts', payload)
-        if code in (200, 201):
-            post_obj = resp.get('results', {}).get('post') or resp.get('post') or resp
-            post_id = post_obj.get('_id') or post_obj.get('id') or 'scheduled'
-            state['scheduledPosts'][action_key] = {
-                'channel': ch,
-                'day': slot['day'],
-                'unitKey': u['unitKey'],
-                'pillar': u['pillar'],
-                'registryIds': u['registryIds'],
-                'levnyttSlug': u['levnyttSlug'],
-                'postId': post_id,
-                'scheduleDateUtc': slot['scheduleDateUtc'],
-                'scheduleDateSe': slot['scheduleDateSe'],
-                'mediaUrl': media_info['url'],
-                'status': 'scheduled',
-                'createdAt': dt.datetime.now(dt.timezone.utc).isoformat(),
-            }
-            state['rotationCursor'][ch] = next_cursor
-            scheduled_now.append({**action_preview, 'postId': post_id})
-            save_state(state, state_path)
-        else:
-            err = {'actionKey': action_key, 'channel': ch, 'code': code, 'resp': resp, 'at': dt.datetime.now(dt.timezone.utc).isoformat()}
-            errors.append(err)
-            state['errors'].append(err)
-            save_state(state, state_path)
+        record = {
+            'channel':ch,'day':slot['day'],'unitKey':u['unitKey'],'pillar':u['pillar'],
+            'registryIds':u['registryIds'],'levnyttSlug':u['levnyttSlug'],
+            'scheduleDateUtc':slot['scheduleDateUtc'],'scheduleDateSe':slot['scheduleDateSe'],
+            'mediaUrl':media_info['url'],'status':'scheduled',
+            'createdAt':dt.datetime.now(dt.timezone.utc).isoformat(),
+        }
+        post_id=create_verified_once(token,action_key,payload,record,state,state_path)
+        state['rotationCursor'][ch]=next_cursor
+        scheduled_now.append({**action_preview,'postId':post_id})
+        save_state(state,state_path)
+        print('VERIFIED_NEW',ch,post_id,slot['day'],flush=True)
         time.sleep(0.25)
 
     # Independent live verification readback after mutations
@@ -1273,7 +1356,9 @@ def run_cycle(apply: bool = False, horizon_days: int = 14, max_new: int = 18, st
     state['lastRunStockholmDate'] = today_se.isoformat()
     state['calendarSnapshot'] = coverage
     state['validOfficialUnitsCount'] = len(valid_units)
-    save_state(state, state_path)
+    state['januaryVisibility'] = january_visibility_snapshot(live_sched_after,live_pub_before,state)
+    if apply:
+        save_state(state, state_path)
 
     return {
         'runAt': state['lastRunAt'],
@@ -1331,7 +1416,7 @@ def content_origin(post: dict) -> str:
     if 'levnytt-official-' in names or 'levnytt-biz-' in names:
         # Part 1 is NotebookLM, despite the old remote filename.
         return 'notebooklm' if series_identity(post) else 'official'
-    if series_identity(post) or any(x in names for x in ['-nlm-','-approved-','-fiber-']):
+    if series_identity(post) or any(x in names for x in ['-nlm-','-notebook-','-approved-','-fiber-']):
         return 'notebooklm'
     return 'other_original'
 
@@ -1457,8 +1542,10 @@ def compact_january(apply: bool = False) -> dict:
     """One-off authorized migration using the existing planner, original IDs and receipts."""
     root=JANUARY_RECEIPTS
     baseline=json.loads((root/'all-scheduled-before.json').read_text())
-    plan=plan_january_calendar(baseline)
-    (root/'january-plan.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2))
+    plan_path=root/'january-plan.json'
+    plan=json.loads(plan_path.read_text()) if plan_path.exists() else plan_january_calendar(baseline)
+    if not plan_path.exists():
+        plan_path.write_text(json.dumps(plan,ensure_ascii=False,indent=2))
     if not apply:
         return {'apply':False,'planned':len(plan['posts']),'moves':sum(x['before']!=x['scheduleDate'] for x in plan['posts'].values()),'receiptDir':str(root)}
     token=load_cb_token()
@@ -1501,7 +1588,7 @@ def compact_january(apply: bool = False) -> dict:
             local=dt.datetime.fromisoformat(moved['scheduleDate'].replace('Z','+00:00')).astimezone(TZ_SE)
             rec['day']=local.date().isoformat();rec['scheduleDateSe']=local.isoformat()
     save_state(state)
-    receipt['completedAt']=dt.datetime.now(dt.timezone.utc).isoformat();save()
+    receipt['completedAt']=dt.datetime.now(dt.timezone.utc).isoformat();receipt['state']='VERIFIED_COMPLETE';save()
     return {'apply':True,'verified':len(receipt['intents']),'receiptDir':str(root)}
 
 def main() -> None:

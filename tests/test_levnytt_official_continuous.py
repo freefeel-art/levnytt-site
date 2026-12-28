@@ -59,16 +59,19 @@ class TestLevnyttOfficialContinuous(unittest.TestCase):
         pin_days = [s['day'] for s in slots if s['channel'] == 'pinterest']
         # January has 3 slots: 2 existing FB posts leave the noon discovery window
         self.assertIn('2027-01-10', fb_days)
-        # 2027-01-11 has 1 owner FB post -> 1 official added (= 2/day)
+        # The official engine fills noon only; original pillars remain with the content operator
         self.assertEqual(fb_days.count('2027-01-11'), 1)
-        # Empty IG days get 1 official post each (leaving 2nd slot open for Owner/NotebookLM)
+        # Empty IG days get one noon official post, leaving the two original-content windows
         self.assertEqual(ig_days.count('2027-01-12'), 1)
-        # 2027-01-13 has 1 official PIN post > 2 days ahead -> 0 added (2nd slot stays open for Owner/NotebookLM)
+        # A native Pinterest post within 90 minutes of noon blocks another noon post
         self.assertNotIn('2027-01-13', pin_days)
 
     def test_january_compaction_preserves_events_ids_and_orders(self):
-        import json
-        posts=json.loads((mod.JANUARY_RECEIPTS/'all-scheduled-before.json').read_text())
+        posts=[]
+        for ch,aid in mod.ACCOUNTS.items():
+            for n,slug in enumerate(mod.SERIES_SLUGS,1):
+                posts.append({'_id':f'{ch}-{n}','accountIds':[aid],'summary':f'Reklam: LevNytt. Del {n}.','scheduleDate':f'2027-02-{n:02d}T17:00:00.000Z','media':[{'url':f'https://example.test/levnytt-approved-{slug}-reel.mp4','type':'video/mp4'}]})
+            posts.append({'_id':ch+'-event','accountIds':[aid],'summary':'Reklam: LevNytt. Event','scheduleDate':'2027-01-03T11:15:00.000Z','media':[{'url':'https://example.test/levnytt-event-test.png','type':'image/png'}]})
         plan=mod.plan_january_calendar(posts)
         expected={p['_id'] for p in posts if any(a in mod.ACCOUNTS.values() for a in p['accountIds'])}
         self.assertEqual(set(plan['posts']),expected)
@@ -97,6 +100,28 @@ class TestLevnyttOfficialContinuous(unittest.TestCase):
     def test_unknown_label_id_is_blocked(self):
         u={**mod.CURATED_OFFICIAL_UNITS[0],'registryIds':['LBL-UNKNOWN']}
         self.assertTrue(mod.validate_unit_compliance(u,mod.load_registry()))
+
+    def test_create_timeout_is_not_retried_and_native_match_reconciles(self):
+        import tempfile
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'state.json'
+            state={'scheduledPosts':{}}
+            payload={'accountIds':[mod.ACCOUNTS['facebook']],'summary':'Reklam: LevNytt test',
+                     'scheduleDate':'2027-01-04T11:00:00.000Z','status':'scheduled','type':'post','media':[]}
+            with patch.object(mod,'api_post',side_effect=TimeoutError('accepted but response lost')) as api:
+                with self.assertRaises(TimeoutError):mod.create_verified_once('test','key',payload,{},state,path)
+                with self.assertRaises(RuntimeError):mod.create_verified_once('test','key',payload,{},state,path)
+                self.assertEqual(api.call_count,1)
+            native={**payload,'_id':'native-id'}
+            mod.recover_publication_intents('test',state,path,{'facebook':[native]})
+            self.assertEqual(state['scheduledPosts']['key']['postId'],'native-id')
+            self.assertEqual(state['publicationIntents']['key']['state'],'VERIFIED')
+
+    def test_pin_destination_must_survive_publication(self):
+        payload={'pinterestPostDetails':{'title':'A','link':'https://example.test/a','pinterestBoards':[]}}
+        with self.assertRaises(RuntimeError):
+            mod.verify_created_post({'pinterestPostDetails':{'title':'A','link':'https://example.test/b','pinterestBoards':[]}},payload)
 
 
 if __name__ == '__main__':
