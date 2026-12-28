@@ -213,9 +213,11 @@
     background: var(--ln-gold-500); color: var(--ln-band); text-decoration: none;
   }
   .ln-primary-nav .ln-nav-disclosure {
+    display: flex; flex-direction: column; align-items: flex-end; text-align: right;
     color: #9E9583; font-family: var(--ln-font-mono); font-size: .54rem;
-    letter-spacing: .05em; text-decoration: none; white-space: nowrap;
+    line-height: 1.32; letter-spacing: .04em; text-decoration: none;
   }
+  .ln-primary-nav .ln-nav-disclosure > span { display: block; white-space: nowrap; }
   .ln-primary-nav .ln-nav-disclosure:hover { color: var(--ln-gold-300); }
 
   .ln-menu-toggle {
@@ -1599,7 +1601,10 @@
       border-top: 1px solid var(--ln-band-line); border-left: 0; justify-items: start;
     }
     .ln-primary-nav .ln-nav-commercial { font-size: .92rem; padding: .55rem .95rem; max-width: 100%; white-space: normal; }
-    .ln-primary-nav .ln-nav-disclosure { margin-top: .45rem; white-space: normal; }
+    .ln-primary-nav .ln-nav-disclosure {
+      margin-top: .45rem; align-items: flex-start; text-align: left; white-space: normal;
+    }
+    .ln-primary-nav .ln-nav-disclosure > span { white-space: normal; }
     .ln-family-home-editorial-hub .articles-grid,
     .ln-family-home-editorial-hub .decision-grid { grid-template-columns: repeat(2, 1fr); }
     .ln-family-home-editorial-hub .cluster-grid { grid-template-columns: 1fr; }

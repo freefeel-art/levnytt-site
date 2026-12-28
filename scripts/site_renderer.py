@@ -728,7 +728,10 @@ def _mark_active(header: str, current_path: str) -> str:
         href_match = re.search(r'href="([^"]+)"', tag)
         if not href_match:
             return tag
-        href = urlsplit(href_match.group(1)).path.rstrip("/") or "/"
+        split_href = urlsplit(href_match.group(1))
+        if split_href.netloc:
+            return tag
+        href = split_href.path.rstrip("/") or "/"
         current = current_path.rstrip("/") or "/"
         active = current == href
         if href == "/neolife-kosttillskott" and current.startswith("/neolife-") and current not in {"/neolife-historia", "/neolife-vetenskap", "/neolife-affarsmojlighet"}:
@@ -792,7 +795,89 @@ def _extract_product_schema(head_html: str) -> dict | None:
     return None
 
 
-def _apply_product_header_cta(header: str, head_html: str) -> str:
+ROUTE_PRODUCT_HEADER_CTAS: dict[str, tuple[str, str]] = {
+    # Dedicated product pages (28)
+    "/golden-home-care": ("LDC", "https://se.neolifeshop.com/p/rengoring/ldc-1-liter-481.html?sponsor=41-830928"),
+    "/kreatin": ("Creatine", "https://se.neolifeshop.com/p/kosttillskott/creatine-9999.html?sponsor=41-830928"),
+    "/neolife-acidophilus-plus": ("Acidophilus Plus", "https://se.neolifeshop.com/p/kosttillskott/acidophilus-plus-550.html?sponsor=41-830928"),
+    "/neolife-all-c": ("All C", "https://se.neolifeshop.com/p/kosttillskott/all-c-544.html?sponsor=41-830928"),
+    "/neolife-betaguard": ("Beta Guard", "https://se.neolifeshop.com/p/kosttillskott/betaguard-596.html?sponsor=41-830928"),
+    "/neolife-botanical-balance": ("Botanical Balance", "https://se.neolifeshop.com/p/kosttillskott/botanical-balance-6690.html?sponsor=41-830928"),
+    "/neolife-carotenoid-complex": ("Carotenoid Complex", "https://se.neolifeshop.com/p/kosttillskott/carotenoid-complex-556.html?sponsor=41-830928"),
+    "/neolife-chelated-zinc": ("Chelated Zinc", "https://se.neolifeshop.com/p/kosttillskott/chelated-zinc-7716.html?sponsor=41-830928"),
+    "/neolife-coq10": ("CoQ10", "https://se.neolifeshop.com/p/kosttillskott/coq10-5606.html?sponsor=41-830928"),
+    "/neolife-cruciferous-plus": ("Cruciferous Plus", "https://se.neolifeshop.com/p/kosttillskott/cruciferous-plus-602.html?sponsor=41-830928"),
+    "/neolife-elevate": ("Elevate", "https://se.neolifeshop.com/p/kosttillskott/elevate-9553.html?sponsor=41-830928"),
+    "/neolife-fibre-tablets": ("Fibre Tablets", "https://se.neolifeshop.com/p/kosttillskott/fibre-tablets-9001.html?sponsor=41-830928"),
+    "/neolife-flavonoid-complex": ("Flavonoid Complex", "https://se.neolifeshop.com/p/kosttillskott/flavonoid-complex-599.html?sponsor=41-830928"),
+    "/neolife-formula-iv": ("Formula IV", "https://se.neolifeshop.com/p/kosttillskott/formula-iv-560.html?sponsor=41-830928"),
+    "/neolife-garlic-allium-complex": ("Garlic Allium", "https://se.neolifeshop.com/p/kosttillskott/garlic-allium-complex-547.html?sponsor=41-830928"),
+    "/neolife-kalmag-plus-d": ("Kal-Mag Plus D", "https://se.neolifeshop.com/p/kosttillskott/kal-mag-plus-d-584.html?sponsor=41-830928"),
+    "/neolife-magnesium-complex": ("Magnesium Complex", "https://se.neolifeshop.com/p/kosttillskott/magnesium-complex-7105.html?sponsor=41-830928"),
+    "/neolife-omega-3-plus": ("Omega-3 Plus", "https://se.neolifeshop.com/p/kosttillskott/omega-3-plus-620.html?sponsor=41-830928"),
+    "/neolife-pro-vitality": ("Pro Vitality+", "https://se.neolifeshop.com/p/kosttillskott/pro-vitality-623.html?sponsor=41-830928"),
+    "/neolife-resp-x": ("Resp-X", "https://se.neolifeshop.com/p/kosttillskott/resp-x-8059.html?sponsor=41-830928"),
+    "/neolife-sustained-vitamin-c": ("Vitamin C", "https://se.neolifeshop.com/p/kosttillskott/sustained-release-vitamin-c-541.html?sponsor=41-830928"),
+    "/neolife-tre-en-en": ("Tre-en-en", "https://se.neolifeshop.com/p/kosttillskott/tre-en-en-617.html?sponsor=41-830928"),
+    "/neolife-upbeet": ("UpBeet", "https://se.neolifeshop.com/p/kosttillskott/upbeet-8713.html?sponsor=41-830928"),
+    "/neolife-vegan-d": ("Vegan D", "https://se.neolifeshop.com/p/kosttillskott/vegan-d-7552.html?sponsor=41-830928"),
+    "/neolife-vita-squares": ("Vita Squares", "https://se.neolifeshop.com/p/kosttillskott/vita-squares-593.html?sponsor=41-830928"),
+    "/neolife-vitamin-d": ("Vegan D", "https://se.neolifeshop.com/p/kosttillskott/vegan-d-7552.html?sponsor=41-830928"),
+    "/neolife-vitamin-e": ("Vitamin E", "https://se.neolifeshop.com/p/kosttillskott/wheat-germ-oil-with-vitamin-e-553.html?sponsor=41-830928"),
+    "/super-10": ("Super 10", "https://se.neolifeshop.com/p/rengoring/super-10-1-liter-473.html?sponsor=41-830928"),
+    # Single-product articles (38)
+    "/aloe-vera-gel-hud-ansikte": ("Aloe Vera Gel", "https://se.neolifeshop.com/p/personlig-vard/aloe-vera-gel-508.html?sponsor=41-830928"),
+    "/zink-biverkningar-koppar": ("Chelated Zinc", "https://se.neolifeshop.com/p/kosttillskott/chelated-zinc-7716.html?sponsor=41-830928"),
+    "/zink-immunforsvar-hud-testosteron": ("Chelated Zinc", "https://se.neolifeshop.com/p/kosttillskott/chelated-zinc-7716.html?sponsor=41-830928"),
+    "/fiberrika-livsmedel": ("Fibre Tablets", "https://se.neolifeshop.com/p/kosttillskott/fibre-tablets-9001.html?sponsor=41-830928"),
+    "/fibrer-for-magen-forstoppning": ("Fibre Tablets", "https://se.neolifeshop.com/p/kosttillskott/fibre-tablets-9001.html?sponsor=41-830928"),
+    "/fibrer-for-viktminskning": ("Fibre Tablets", "https://se.neolifeshop.com/p/kosttillskott/fibre-tablets-9001.html?sponsor=41-830928"),
+    "/fibrer-tarmflora-prebiotisk": ("Fibre Tablets", "https://se.neolifeshop.com/p/kosttillskott/fibre-tablets-9001.html?sponsor=41-830928"),
+    "/kostfiber-komplett-guide": ("Fibre Tablets", "https://se.neolifeshop.com/p/kosttillskott/fibre-tablets-9001.html?sponsor=41-830928"),
+    "/vad-ar-kostfiber": ("Fibre Tablets", "https://se.neolifeshop.com/p/kosttillskott/fibre-tablets-9001.html?sponsor=41-830928"),
+    "/neolife-tre-en-en-cellnaring": ("Tre-en-en", "https://se.neolifeshop.com/p/kosttillskott/tre-en-en-617.html?sponsor=41-830928"),
+    "/fytosteroler-cellmembran": ("Tre-en-en", "https://se.neolifeshop.com/p/kosttillskott/tre-en-en-617.html?sponsor=41-830928"),
+    "/vaxtbaserade-steroler-dagligen": ("Tre-en-en", "https://se.neolifeshop.com/p/kosttillskott/tre-en-en-617.html?sponsor=41-830928"),
+    "/kreatin-for-kvinnor": ("Creatine", "https://se.neolifeshop.com/p/kosttillskott/creatine-9999.html?sponsor=41-830928"),
+    "/kreatin-biverkningar-haravfall-njurar": ("Creatine", "https://se.neolifeshop.com/p/kosttillskott/creatine-9999.html?sponsor=41-830928"),
+    "/d-vitamin-och-k2": ("Vegan D", "https://se.neolifeshop.com/p/kosttillskott/vegan-d-7552.html?sponsor=41-830928"),
+    "/d-vitamin-dosering-per-dag": ("Vegan D", "https://se.neolifeshop.com/p/kosttillskott/vegan-d-7552.html?sponsor=41-830928"),
+    "/magnesiumformer-vilken-valja": ("Magnesium Complex", "https://se.neolifeshop.com/p/kosttillskott/magnesium-complex-7105.html?sponsor=41-830928"),
+    "/magnesiumbrist-symptom-tester": ("Magnesium Complex", "https://se.neolifeshop.com/p/kosttillskott/magnesium-complex-7105.html?sponsor=41-830928"),
+    "/vilken-magnesiumform-ar-bast": ("Magnesium Complex", "https://se.neolifeshop.com/p/kosttillskott/magnesium-complex-7105.html?sponsor=41-830928"),
+    "/varfor-tar-d-vitamin-slut-pa-ditt-magnesium": ("Magnesium Complex", "https://se.neolifeshop.com/p/kosttillskott/magnesium-complex-7105.html?sponsor=41-830928"),
+    "/nar-och-hur-ska-man-ta-omega-3": ("Omega-3 Plus", "https://se.neolifeshop.com/p/kosttillskott/omega-3-plus-620.html?sponsor=41-830928"),
+    "/ala-vs-epa-vs-dha": ("Omega-3 Plus", "https://se.neolifeshop.com/p/kosttillskott/omega-3-plus-620.html?sponsor=41-830928"),
+    "/varfor-fiskolja-inte-ar-likvardigt": ("Omega-3 Plus", "https://se.neolifeshop.com/p/kosttillskott/omega-3-plus-620.html?sponsor=41-830928"),
+    "/fiskolja-vs-algolja-vs-krillolja": ("Omega-3 Plus", "https://se.neolifeshop.com/p/kosttillskott/omega-3-plus-620.html?sponsor=41-830928"),
+    "/omega-3-fran-mat-racker-kosten": ("Omega-3 Plus", "https://se.neolifeshop.com/p/kosttillskott/omega-3-plus-620.html?sponsor=41-830928"),
+    "/omega-3-komplett-evidensbaserad-guide": ("Omega-3 Plus", "https://se.neolifeshop.com/p/kosttillskott/omega-3-plus-620.html?sponsor=41-830928"),
+    "/omega-3-kvalitet-renhet-hur-valja": ("Omega-3 Plus", "https://se.neolifeshop.com/p/kosttillskott/omega-3-plus-620.html?sponsor=41-830928"),
+    "/omega-3-och-hjarthalsa-forskning": ("Omega-3 Plus", "https://se.neolifeshop.com/p/kosttillskott/omega-3-plus-620.html?sponsor=41-830928"),
+    "/omega-3-och-inflammation-ledvark": ("Omega-3 Plus", "https://se.neolifeshop.com/p/kosttillskott/omega-3-plus-620.html?sponsor=41-830928"),
+    "/vad-ar-omega-3": ("Omega-3 Plus", "https://se.neolifeshop.com/p/kosttillskott/omega-3-plus-620.html?sponsor=41-830928"),
+    "/nattblindhet": ("Carotenoid Complex", "https://se.neolifeshop.com/p/kosttillskott/carotenoid-complex-556.html?sponsor=41-830928"),
+    "/karotenoid-tillskott-vs-mat": ("Carotenoid Complex", "https://se.neolifeshop.com/p/kosttillskott/carotenoid-complex-556.html?sponsor=41-830928"),
+    "/lutein-zeaxantin-huden": ("Carotenoid Complex", "https://se.neolifeshop.com/p/kosttillskott/carotenoid-complex-556.html?sponsor=41-830928"),
+    "/vad-ar-lutein": ("Carotenoid Complex", "https://se.neolifeshop.com/p/kosttillskott/carotenoid-complex-556.html?sponsor=41-830928"),
+    "/zeaxantin-immunforsvar-2025": ("Carotenoid Complex", "https://se.neolifeshop.com/p/kosttillskott/carotenoid-complex-556.html?sponsor=41-830928"),
+    "/vad-ar-coq10": ("CoQ10", "https://se.neolifeshop.com/p/kosttillskott/coq10-5606.html?sponsor=41-830928"),
+    "/kalcium-brist-symtom": ("Kal-Mag Plus D", "https://se.neolifeshop.com/p/kosttillskott/kal-mag-plus-d-584.html?sponsor=41-830928"),
+    "/vad-ar-probiotika": ("Acidophilus Plus", "https://se.neolifeshop.com/p/kosttillskott/acidophilus-plus-550.html?sponsor=41-830928"),
+}
+
+
+def _apply_product_header_cta(header: str, head_html: str, current_path: str = "") -> str:
+    norm_path = current_path.rstrip("/") or "/"
+    if norm_path in ROUTE_PRODUCT_HEADER_CTAS:
+        short_name, url = ROUTE_PRODUCT_HEADER_CTAS[norm_path]
+        href = sponsored_shop_href(url)
+        replacement = (
+            f'<a class="ln-nav-commercial" href="{html_lib.escape(href, quote=True)}" '
+            f'target="_blank" rel="nofollow sponsored noopener noreferrer">'
+            f'Handla {html_lib.escape(short_name)} <span aria-hidden="true">→</span></a>'
+        )
+        return re.sub(r'<a\s+class="ln-nav-commercial"[^>]*>.*?</a>', replacement, header, count=1, flags=re.I | re.S)
     product = _extract_product_schema(head_html)
     if not product:
         return header
@@ -828,7 +913,7 @@ def render_page(page: dict, root: Path) -> str:
     language = page["language"]
     label = FAMILY_LABELS[language][page["family"]]
     header = _mark_active(_fragment(root, "header", language), page["path"])
-    header = _apply_product_header_cta(header, page["head_html"])
+    header = _apply_product_header_cta(header, page["head_html"], page["path"])
     footer = _fragment(root, "footer", language)
     if page["path"] in {"/", "/no", "/no/"}:
         breadcrumbs = ""
