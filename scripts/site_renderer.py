@@ -864,6 +864,8 @@ ROUTE_PRODUCT_HEADER_CTAS: dict[str, tuple[str, str]] = {
     "/vad-ar-coq10": ("CoQ10", "https://se.neolifeshop.com/p/kosttillskott/coq10-5606.html?sponsor=41-830928"),
     "/kalcium-brist-symtom": ("Kal-Mag Plus D", "https://se.neolifeshop.com/p/kosttillskott/kal-mag-plus-d-584.html?sponsor=41-830928"),
     "/vad-ar-probiotika": ("Acidophilus Plus", "https://se.neolifeshop.com/p/kosttillskott/acidophilus-plus-550.html?sponsor=41-830928"),
+    # Authority / SAB page (1)
+    "/neolife-vetenskap": ("NeoLife SAB", "https://se.neolifeshop.com/i/om-oss/scientific-advisory-board.html?sponsor=41-830928"),
 }
 
 
@@ -872,10 +874,11 @@ def _apply_product_header_cta(header: str, head_html: str, current_path: str = "
     if norm_path in ROUTE_PRODUCT_HEADER_CTAS:
         short_name, url = ROUTE_PRODUCT_HEADER_CTAS[norm_path]
         href = sponsored_shop_href(url)
+        cta_label = short_name if short_name == "NeoLife SAB" else f"Handla {short_name}"
         replacement = (
             f'<a class="ln-nav-commercial" href="{html_lib.escape(href, quote=True)}" '
             f'target="_blank" rel="nofollow sponsored noopener noreferrer">'
-            f'Handla {html_lib.escape(short_name)} <span aria-hidden="true">→</span></a>'
+            f'{html_lib.escape(cta_label)} <span aria-hidden="true">→</span></a>'
         )
         return re.sub(r'<a\s+class="ln-nav-commercial"[^>]*>.*?</a>', replacement, header, count=1, flags=re.I | re.S)
     product = _extract_product_schema(head_html)
