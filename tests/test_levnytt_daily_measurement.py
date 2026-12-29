@@ -7,6 +7,12 @@ import levnytt_official_continuous as m
 import levnytt_notebook as n
 
 class DailyMeasurement(unittest.TestCase):
+ def test_native_overview_preserves_its_period_and_missing_values(self):
+  body='Last 30 days: Nov 28, 2026 – Dec 27, 2026\nViews\nViews\n\u200b\n660\n100%\nViews trend\nViewers\n571\nFollows\nFollows\n0\nContent interactions\n0\nWatch time\n17m 28s'
+  result=m.native_overview_metrics(body)
+  self.assertEqual(result['views'],660);self.assertEqual(result['viewers'],571)
+  self.assertEqual(result['threeSecondViews'],'NOT VERIFIED')
+  self.assertEqual(result['watchTime'],'17m 28s');self.assertIn('Dec 27',result['period'])
  def test_accepted_upload_receipt_survives_missing_url(self):
   response=type('Response',(),{'stdout':'{"fileId":"accepted-native-id"}\nHTTP_CODE:201','returncode':0})()
   with tempfile.TemporaryDirectory() as td:

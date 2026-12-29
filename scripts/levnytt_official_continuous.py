@@ -1310,6 +1310,19 @@ def native_post_observations(rows, published, now):
     return observations
 
 
+def native_overview_metrics(body):
+    lines=[line.strip() for line in body.replace('\u200b','').splitlines() if line.strip()]
+    result={'period':next((line for line in lines if line.startswith('Last 30 days:')),'NOT VERIFIED')}
+    for label,key in [('Views','views'),('Viewers','viewers'),('Follows','follows'),('Content interactions','interactions'),('3-second views','threeSecondViews'),('Watch time','watchTime')]:
+        value='NOT VERIFIED'
+        if label in lines:
+            for candidate in lines[lines.index(label)+1:lines.index(label)+7]:
+                if key=='watchTime' and re.fullmatch(r'(?:\d+h\s*)?(?:\d+m\s*)?\d+s',candidate):value=candidate;break
+                if re.fullmatch(r'\d+',candidate):value=int(candidate);break
+        result[key]=value
+    return result
+
+
 def read_native_dashboards(root, published, now):
     """Existing authenticated browser, own read-only tabs. Caller holds browser-cdp9224."""
     from playwright.sync_api import sync_playwright
@@ -1327,6 +1340,8 @@ def read_native_dashboards(root, published, now):
                 body=page.locator('body').inner_text()
                 (root/(name+'.txt')).write_text(body)
                 result[name]={'url':page.url,'evidence':str(root/(name+'.txt'))}
+                if name=='meta-insights' and 'LevNytt' in body:
+                    result[name]['metrics']=native_overview_metrics(body)
                 if name=='meta-posts' and 'LevNytt' in body and 'Date published' in body:
                     rows=page.get_by_role('row').evaluate_all('(xs)=>xs.map(x=>({cells:[...x.querySelectorAll("[role=cell],td")].map(c=>c.innerText)}))')
                     (root/'meta-post-rows.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2))
@@ -1350,7 +1365,8 @@ def read_native_dashboards(root, published, now):
                 body=page.locator('body').inner_text();(root/'native-pin.txt').write_text(body)
                 if pin.get('summary','') in body and 'LevNytt' in body:
                     result['verifiedNativePins']=[{'postId':pin['_id'],'nativeId':pin.get('postId'),'url':page.url,
-                        'evidence':str(root/'native-pin.txt'),'metricsPeriod':'Displayed rolling 30 days; real-time estimates, not a 24/72h checkpoint'}]
+                        'evidence':str(root/'native-pin.txt'),'views':int(re.search(r'\n(\d+)\nVisningar\n',body).group(1)) if re.search(r'\n(\d+)\nVisningar\n',body) else 'NOT VERIFIED',
+                        'metricsPeriod':'Displayed rolling 30 days; real-time estimates, not a 24/72h checkpoint'}]
             except Exception as error:result['errors']['native-pin']=type(error).__name__
             finally:page.close()
         # Do not close the connected browser or any pre-existing Owner tab.
