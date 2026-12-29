@@ -201,6 +201,10 @@ To prevent both compliance breaches and overly restrictive self-censorship, LevN
 
 ---
 
+## NotebookLM product intake in the existing operator
+
+Owner-created PPTX/PNG/PDF inputs in `/home/Yampales/Hämtningar/Notebook/` follow `docs/NOTEBOOKLM-PRODUCT-PROCESS.md` and `scripts/levnytt_notebook.py`. The existing daily `levnytt-january-quality-and-metrics` task owns discovery, technical finishing, per-material source/packaging/mobile QA and handoff through the existing canonical material bank. Prioritize eligible Owner + NotebookLM packages over generic production in the nearest suitable existing reserved windows; never append automatically to the tail or rebuild the already compacted 26–27 December calendar. A processor manifest grants no publication approval. Preserve source files, hash-bound revisions, HOLD materials, exact native receipts and existing schedules. No new timer/service, video/audio/Quiz production or other-brand setting changes. This process is local and does not upload new source material to NotebookLM.
+
 ## 5. Operational Rollout Plan (A: NotebookLM Source Pack & C: Live Site + Calendar Execution)
 
 ### A. Copy-Ready NotebookLM Source Update Pack (Zero Class C / Zero Class D)

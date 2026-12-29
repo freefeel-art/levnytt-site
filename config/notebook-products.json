@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "products": [
+    {"id":"001","slug":"neolife-all-c","name":"NeoLife All-C","page":"neolife-all-c","label":"AllC","files":{"deck":"NeoLife_All-C_och_C-vitamin_i_vardagen_(2).pptx","infographic":"Infografik_om_C-vitaminets_funktioner.png","comic":"Därför_behöver_du_C-vitamin_varje_dag_(2).pdf"}},
+    {"id":"002","slug":"neolife-acidophilus-plus","name":"NeoLife Acidophilus Plus","page":"neolife-acidophilus-plus","label":"AcidophilusPlus","files":{"deck":"Vetenskapen_om_Mjölksyrabakterier.pptx","infographic":"Översikt_om_tarmmikrobiota_och_bakteriekulturer.png","comic":"Levande_bakterier_till_frukost_.pdf"}},
+    {"id":"003","slug":"nutriance-aloe-vera-gel","name":"Nutriance Aloe Vera Gel","page":"personlig-vard","label":"AloeVeraGel","files":{"deck":"Nutriance_Aloe_Vera_Gel_och_Hudens_Fuktbarriär.pptx","infographic":"Aloe_vera_i_vardagens_hudvård.png","comic":"Smart_hudvård_i_vinterkylan.pdf"}},
+    {"id":"004","slug":"neolife-aloe-vera-plus","name":"NeoLife Aloe Vera Plus","page":"neolife-kosttillskott/","label":"AloeVeraPlus","files":{"deck":"Aloe_Vera_från_växt_till_dryck.pptx","infographic":"Från_aloe_vera_till_dryck.png","comic":"Vad_finns_egentligen_i_aloe_vera-flaskan_.pdf"}}
+  ]
+}
