@@ -25,6 +25,7 @@ import struct
 import subprocess
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from collections import defaultdict
 from pathlib import Path
@@ -35,6 +36,7 @@ TZ_SE = ZoneInfo('Europe/Stockholm')
 LOCATION_ID = 'GSInZxexJyODz5tKWVuH'
 USER_ID = 'Nb2SYg5e1r826zp85AU0'
 API_BASE = f'https://services.leadconnectorhq.com/social-media-posting/{LOCATION_ID}'
+CLIENT_USER_AGENT = 'ProfitAndPrivilege-Operations/1.0 (+https://levnytt.se)'
 ENV_CB = Path('/home/Yampales/olsp-new/.env.cb')
 
 REGISTRY_PATH = Path('/home/Yampales/levnytt-site/research/product-db/neolife-official-resource-registry.json')
@@ -935,6 +937,7 @@ def api_post(token: str, path: str, payload: dict) -> tuple[int, dict]:
         data=json.dumps(payload).encode('utf-8'),
         headers={
             'Authorization': f'Bearer {token}',
+            'User-Agent': CLIENT_USER_AGENT,
             'Version': '2021-07-28',
             'Accept': 'application/json',
             'Content-Type': 'application/json',
@@ -993,7 +996,7 @@ def list_live_posts(token: str, post_type: str = 'scheduled') -> dict[str, list[
     return out
 
 
-def upload_media(token: str, local_path: Path, remote_name: str) -> dict:
+def upload_media(token: str, local_path: Path, remote_name: str, receipt_path: Path | None = None) -> dict:
     """Upload unmodified media via curl with quoted -F path (handles commas/spaces & Cloudflare UA)."""
     ext = local_path.suffix.lower()
     mime = 'image/png' if ext == '.png' else 'image/webp' if ext == '.webp' else 'image/jpeg'
@@ -1003,6 +1006,7 @@ def upload_media(token: str, local_path: Path, remote_name: str) -> dict:
         '-X', 'POST', 'https://services.leadconnectorhq.com/medias/upload-file',
         '-H', f'Authorization: Bearer {token}',
         '-H', 'Version: 2021-07-28',
+        '-H', 'User-Agent: '+CLIENT_USER_AGENT,
         '-F', f'file=@"{escaped_path}";type={mime};filename={remote_name}',
         '-F', f'name={remote_name}',
     ], capture_output=True, text=True, timeout=45)
@@ -1013,9 +1017,33 @@ def upload_media(token: str, local_path: Path, remote_name: str) -> dict:
     if code not in (200, 201):
         raise RuntimeError(f'Media upload failed ({code}) for {remote_name}: {body[:220]}')
     j = json.loads(body)
+    # Persist acceptance before URL/hash checks, so a failed read never loses the native receipt.
+    if receipt_path is not None:
+        receipt_path.parent.mkdir(parents=True,exist_ok=True)
+        receipt_path.write_text(json.dumps({'acceptedAt':dt.datetime.now(dt.timezone.utc).isoformat(),
+            'httpStatus':code,'nativeResponse':j,'remoteName':remote_name,'localFile':str(local_path)},ensure_ascii=False,indent=2)+'\n')
     if not j.get('url'):
         raise RuntimeError(f'Media upload missing url for {remote_name}: {body[:220]}')
     return {'fileId': j.get('fileId'), 'url': j['url'], 'mime': mime}
+
+
+def read_media_library(token: str, name: str) -> dict:
+    query=urllib.parse.urlencode({'altId':LOCATION_ID,'altType':'location','sortBy':'updatedAt','sortOrder':'desc',
+                                 'type':'file','limit':'100','offset':'0','query':name})
+    request=urllib.request.Request('https://services.leadconnectorhq.com/medias/files?'+query,
+        headers={'Authorization':'Bearer '+token,'Version':'2021-07-28','User-Agent':CLIENT_USER_AGENT})
+    with urllib.request.urlopen(request,timeout=30) as response:return json.load(response)
+
+
+def verify_remote_media(url: str, local_path: Path) -> dict:
+    import hashlib
+    if urllib.parse.urlparse(url).hostname != 'files.leadconnectorhq.com':
+        raise RuntimeError('Unexpected media origin')
+    with urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':CLIENT_USER_AGENT}),timeout=30) as response:
+        remote=hashlib.sha256(response.read()).hexdigest()
+    expected=hashlib.sha256(local_path.read_bytes()).hexdigest()
+    if remote!=expected:raise RuntimeError('Remote media hash mismatch')
+    return {'url':url,'sha256':remote,'remoteBytesMatch':True}
 
 
 def load_state(path: Path = STATE_PATH) -> dict:
@@ -1198,6 +1226,310 @@ def january_visibility_snapshot(live_scheduled, live_published, state):
     return {'verifiedAt':dt.datetime.now(dt.timezone.utc).isoformat(),'period':'2027-01',
             'phase':'preparation' if dt.datetime.now(TZ_SE).date()<dt.date(2027,1,1) else 'measurement',
             'channels':channels}
+
+
+def measurement_range(today, days, previous=False):
+    """Closed Stockholm days, with equally long non-overlapping comparison."""
+    end = today - dt.timedelta(days=1 + (days if previous else 0))
+    start = end - dt.timedelta(days=days - 1)
+    return {'startDate': dt.datetime.combine(start, dt.time.min, TZ_SE).astimezone(dt.timezone.utc).isoformat(),
+            'endDate': dt.datetime.combine(end, dt.time.max, TZ_SE).astimezone(dt.timezone.utc).isoformat()}
+
+
+def statistics_request(token, profiles, today, days):
+    payload = {'profileIds': profiles, 'platforms': list(ACCOUNTS),
+               'currentRange': measurement_range(today, days),
+               'prevRange': measurement_range(today, days, True)}
+    req = urllib.request.Request('https://services.leadconnectorhq.com/social-media-posting/statistics?locationId='+LOCATION_ID,
+        data=json.dumps(payload).encode(), headers={'Authorization': 'Bearer '+token, 'Version': 'v4', 'Content-Type': 'application/json','User-Agent':CLIENT_USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as response:
+            return {'httpStatus': response.status, 'request': payload, 'response': json.load(response)}
+    except urllib.error.HTTPError as error:
+        return {'httpStatus': error.code, 'request': payload, 'error': error.read().decode('utf-8', 'replace')[:500]}
+
+
+def measurement_decision(published, windows, observations=()):
+    """No causal winners from aggregate data or one day. Explicit next production action."""
+    posts = [p for rows in published.values() for p in rows]
+    days = {p.get('publishedAt', '')[:10] for p in posts} - {''}
+    # Compare one checkpoint and one channel at a time; missing clicks never become zero.
+    cohorts = defaultdict(list)
+    latest = {}
+    for row in observations:
+        if row.get('checkpoint') in (24,72) and isinstance(row.get('metrics',{}).get('views'),int):
+            latest[(row['channel'],row['postId'],row['checkpoint'])] = row
+    for row in latest.values():
+        for axis in ('origin','format','topic','hour'):
+            value = row.get(axis)
+            if value is not None: cohorts[(row['channel'],row['checkpoint'],axis,str(value))].append(row)
+    comparable = defaultdict(list)
+    for (channel,checkpoint,axis,value),rows in cohorts.items():
+        if len(rows)>=3 and len({r.get('publishedAt','')[:10] for r in rows})>=3:
+            comparable[(channel,checkpoint,axis)].append({'value':value,'posts':len(rows),
+                'meanViews':sum(r['metrics']['views'] for r in rows)/len(rows)})
+    preferences = [{'channel':ch,'checkpoint':age,'axis':axis,'cohorts':sorted(rows,key=lambda x:x['meanViews'],reverse=True),
+                    'action':'Test the leading cohort in ONE next eligible approved slot; retain product rotation, quality gates and cadence.'}
+                   for (ch,age,axis),rows in comparable.items() if len(rows)>=2 and max(x['meanViews'] for x in rows)>0]
+    return {'cadence': 'preserve_owner_08_12_18', 'priority': 'approved_owner_notebooklm_before_generic',
+            'evidenceDays': len(days), 'providerPublishedRecords': len(posts),
+            'topicDecision': 'Use approved product education with one practical consumer question; rotate products in the nearest reserved slots.',
+            'formatDecision': 'Use channel-readable approved assets. Compare educational reels with full readable image sets; do not infer a format winner from unequal ages.',
+            'timeDecision': 'Preserve 08/12/18 Stockholm; no time/cadence change until comparable multi-post 7/14/30-day evidence exists.',
+            'nextExperiment': 'At the next eligible approved NotebookLM slot, use one useful save/read-more question and tagged existing destination; measure at 24/72h in this same task.',
+            'strategyChangeAllowed': False,
+            'reason': 'Aggregate platform totals cannot identify winning topics/formats/times. Require >=3 posts per compared cohort on >=3 publication days with native comparable reach/clicks at the same age.',
+            'boundedPreferences':preferences,
+            'windowsCollected': [str(k) for k,v in windows.items() if v.get('httpStatus') == 200]}
+
+
+def native_post_observations(rows, published, now):
+    """Fail closed on column changes or ambiguous captions; -- is missing, never 0."""
+    observations=[]
+    clean=lambda s:' '.join(str(s).split())
+    for row in rows:
+        cells=row.get('cells',[])
+        if len(cells)!=18:continue
+        title=clean(cells[1])
+        matches=[(ch,p) for ch,posts in published.items() if ch in ('facebook','instagram') for p in posts
+                 if clean(p.get('summary','')) and title.startswith(clean(p['summary']))
+                 and ('levnytt.se' if ch=='instagram' else 'LevNytt') in cells[1].splitlines()]
+        if len(matches)!=1:continue
+        ch,post=matches[0];stamp=post.get('publishedAt')
+        if not stamp:continue
+        at=dt.datetime.fromisoformat(stamp.replace('Z','+00:00'));age=(now-at).total_seconds()/3600
+        checkpoint=24 if 16<=age<=32 else 72 if 60<=age<=84 else None
+        metrics={name:int(cells[index]) if re.fullmatch(r'\d+',cells[index].strip()) else 'NOT VERIFIED'
+                 for name,index in {'views':5,'viewers':6,'follows':7,'interactions':8,'likes':9,'comments':10,'shares':11,'saves':12,'linkClicks':13,'threeSecondViews':16}.items()}
+        metrics['watchTime']=cells[14] if re.search(r'\d',cells[14]) else 'NOT VERIFIED'
+        observations.append({'channel':ch,'postId':post['_id'],'nativeId':post.get('postId'),'url':post.get('previewLink'),
+            'publishedAt':stamp,'nativeDateLabel':cells[2],'observedAt':now.isoformat(),'ageHours':round(age,2),'checkpoint':checkpoint,
+            'origin':content_origin(post),'format':'video' if any(str(x.get('type','')).startswith('video') for x in post.get('media',[])) else 'image',
+            'topic':urllib.parse.urlparse(next(iter(re.findall(r'https://levnytt\.se/[^\s]+',post.get('summary',''))), '')).path,
+            'hour':at.astimezone(TZ_SE).hour,'metrics':metrics,'source':'Meta native published table, exact caption and account matched'})
+    return observations
+
+
+def read_native_dashboards(root, published, now):
+    """Existing authenticated browser, own read-only tabs. Caller holds browser-cdp9224."""
+    from playwright.sync_api import sync_playwright
+    result={'observations':[],'errors':{}}
+    urls={'meta-posts':'https://business.facebook.com/latest/posts?asset_id=1300898706431018',
+          'meta-insights':'https://business.facebook.com/latest/insights/overview?asset_id=1300898706431018',
+          'pinterest':'https://analytics.pinterest.com/overview/'}
+    with sync_playwright() as pw:
+        browser=pw.chromium.connect_over_cdp('http://127.0.0.1:9224',timeout=15000)
+        for name,url in urls.items():
+            page=browser.contexts[0].new_page()
+            try:
+                page.goto(url,wait_until='domcontentloaded',timeout=30000)
+                page.wait_for_timeout(8000)
+                body=page.locator('body').inner_text()
+                (root/(name+'.txt')).write_text(body)
+                result[name]={'url':page.url,'evidence':str(root/(name+'.txt'))}
+                if name=='meta-posts' and 'LevNytt' in body and 'Date published' in body:
+                    rows=page.get_by_role('row').evaluate_all('(xs)=>xs.map(x=>({cells:[...x.querySelectorAll("[role=cell],td")].map(c=>c.innerText)}))')
+                    (root/'meta-post-rows.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2))
+                    result['observations']=native_post_observations(rows,published,now)
+                if name=='pinterest' and 'LevNytt' not in body and 'Levnytt' not in body:
+                    result['errors'][name]='ACCOUNT_IDENTITY_NOT_VERIFIED'
+                if name=='pinterest' and name not in result['errors']:
+                    result['pinterest']['displayedPeriod']=next(iter(re.findall(r'20\d\d-\d\d-\d\d[–—-]20\d\d-\d\d-\d\d',body)), 'NOT VERIFIED')
+                    result['pinterest']['periodMustMatchBeforeComparison']=True
+            except Exception as error:
+                result['errors'][name]=type(error).__name__
+            finally:page.close()
+        # Verify a current native Pin separately from the dashboard's possibly old filter.
+        pins=published.get('pinterest',[])
+        if pins:
+            pin=pins[0];page=browser.contexts[0].new_page()
+            try:
+                url=pin.get('previewLink','')
+                if not re.fullmatch(r'https://www\.pinterest\.com/pin/\d+/',url):raise RuntimeError('Unexpected Pin URL')
+                page.goto(url,wait_until='domcontentloaded',timeout=30000);page.wait_for_timeout(5000)
+                body=page.locator('body').inner_text();(root/'native-pin.txt').write_text(body)
+                if pin.get('summary','') in body and 'LevNytt' in body:
+                    result['verifiedNativePins']=[{'postId':pin['_id'],'nativeId':pin.get('postId'),'url':page.url,
+                        'evidence':str(root/'native-pin.txt'),'metricsPeriod':'Displayed rolling 30 days; real-time estimates, not a 24/72h checkpoint'}]
+            except Exception as error:result['errors']['native-pin']=type(error).__name__
+            finally:page.close()
+        # Do not close the connected browser or any pre-existing Owner tab.
+    return result
+
+
+def daily_notebook_discovery(root):
+    """Existing processor, scan once; render only genuinely new/changed known inputs."""
+    command=['node','/home/Yampales/olsp-new/scripts/production_guard.mjs','media-run','--project',
+             '/home/Yampales/profitandprivilege-media/levnytt/notebook-products','--','python3',
+             '/home/Yampales/levnytt-site/scripts/levnytt_notebook.py']
+    result={'checkedAt':dt.datetime.now(dt.timezone.utc).isoformat(),'command':command+['--scan-only'],
+            'systemdInvocationId':os.environ.get('INVOCATION_ID'),'independentScheduledInvocation':bool(os.environ.get('INVOCATION_ID'))}
+    try:
+        proc=subprocess.run(command+['--scan-only'],capture_output=True,text=True,timeout=60)
+        if proc.returncode:
+            result.update(state='DEFERRED',reason='Existing media guard/processor returned '+str(proc.returncode))
+        else:
+            data=json.loads(Path('/home/Yampales/profitandprivilege-media/levnytt/notebook-products/intake-discovery.json').read_text())
+            pending=[x for x in data.get('inputs',[]) if x.get('state')=='pending_processing']
+            result.update(state='DISCOVERY_VERIFIED',knownInputs=len(data.get('inputs',[])),newOrChanged=len(pending),
+                          unmapped=len(data.get('unmappedInputs',[])),newRenderRuns=0)
+            if pending:
+                processed=subprocess.run(command,capture_output=True,text=True,timeout=240)
+                result.update(state='NEW_INPUTS_PROCESSED_QA_REQUIRED' if processed.returncode==0 else 'PROCESSING_DEFERRED',newRenderRuns=1)
+    except Exception as error:result.update(state='DEFERRED',reason=type(error).__name__)
+    path=root/'notebook-discovery-receipt.json';path.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
+    return {**result,'receipt':str(path)}
+
+
+def read_existing_website_clicks(today):
+    """Existing Pages binding only; SELECT aggregates, no new tracking or schema.
+    Counts are raw events, including potentially automated/self traffic, never customers.
+    """
+    import tomllib
+    config=Path('/home/Yampales/.config/.wrangler/config/default.toml')
+    token=tomllib.loads(config.read_text())['oauth_token']
+    account='eb1bce0e8879ae165a9e30c034eee6be';database='572f9054-cb92-47fa-97bb-d206cb6aecd8'
+    query={'sql':"SELECT date(observed_at) AS day, cta_id, page_path, count(*) AS clicks FROM cta_click_events WHERE observed_at >= ? AND observed_at < ? GROUP BY day, cta_id, page_path ORDER BY day DESC LIMIT 1000",
+           'params':[measurement_range(today,30)['startDate'],measurement_range(today,1)['endDate']]}
+    request=urllib.request.Request('https://api.cloudflare.com/client/v4/accounts/'+account+'/d1/database/'+database+'/query',
+        data=json.dumps(query).encode(),headers={'Authorization':'Bearer '+token,'Content-Type':'application/json','User-Agent':CLIENT_USER_AGENT})
+    with urllib.request.urlopen(request,timeout=25) as response:data=json.load(response)
+    if not data.get('success') or not all(x.get('success') for x in data.get('result',[])):
+        raise RuntimeError('Existing CTA aggregate read unsuccessful')
+    rows=[row for item in data['result'] for row in item.get('results',[])]
+    return {'source':'Existing LevNytt Pages CTA_EVENTS_DB; read-only aggregate SQL',
+            'rows':rows,'rawEvents':sum(row['clicks'] for row in rows),
+            'verifiedHumanClicks':'NOT VERIFIED','registrations':'NOT VERIFIED','customers':'NOT VERIFIED',
+            'limitations':'No personal identifiers/referrer/UTM stored. Raw events may include operator checks, bots and repeated clicks. /llms.txt is not consumer traffic. These are outbound CTA events, not site visits or completed purchases.'}
+
+
+def read_existing_website_traffic(today):
+    import tomllib
+    token=tomllib.loads(Path('/home/Yampales/.config/.wrangler/config/default.toml').read_text())['oauth_token']
+    headers={'Authorization':'Bearer '+token,'Content-Type':'application/json','User-Agent':CLIENT_USER_AGENT}
+    request=urllib.request.Request('https://api.cloudflare.com/client/v4/zones?name=levnytt.se',headers=headers)
+    with urllib.request.urlopen(request,timeout=25) as response:zones=json.load(response).get('result',[])
+    zone=next(z['id'] for z in zones if z.get('name')=='levnytt.se')
+    start=today-dt.timedelta(days=30);end=today-dt.timedelta(days=1)
+    query='{viewer{zones(filter:{zoneTag:"'+zone+'"}){httpRequests1dGroups(limit:30,filter:{date_geq:"'+str(start)+'",date_leq:"'+str(end)+'"},orderBy:[date_ASC]){dimensions{date} sum{pageViews requests} uniq{uniques}}}}}'
+    request=urllib.request.Request('https://api.cloudflare.com/client/v4/graphql',headers=headers,data=json.dumps({'query':query}).encode())
+    with urllib.request.urlopen(request,timeout=25) as response:data=json.load(response)
+    if data.get('errors'):raise RuntimeError('Cloudflare website analytics query rejected')
+    rows=data['data']['viewer']['zones'][0]['httpRequests1dGroups'];windows={}
+    for days in (7,14,30):
+        selected=[x for x in rows if x['dimensions']['date']>=str(today-dt.timedelta(days=days))]
+        windows[str(days)]={'startDate':str(today-dt.timedelta(days=days)),'endDate':str(end),
+            'pageViews':sum(x['sum']['pageViews'] for x in selected),'requests':sum(x['sum']['requests'] for x in selected),
+            'dailyUniques':{x['dimensions']['date']:x['uniq']['uniques'] for x in selected}}
+    return {'source':'Existing Cloudflare zone HTTP analytics; UTC days','windows':windows,'rows':rows,
+        'limitations':'Server HTTP analytics may include bots and operator checks. Daily uniques are not added into a period unique-user count. Page views are not visits, sales, or attributed social conversions.'}
+
+
+def measure_daily(state_path=STATE_PATH, native_dashboard=False):
+    """Read-only external measurement, called by the existing daily ops branch under its lock.
+    Separate from scheduling so blocked media/production cannot suppress measurements.
+    """
+    now = dt.datetime.now(dt.timezone.utc); today = now.astimezone(TZ_SE).date()
+    state=load_state(state_path)
+    state['dailyMeasurementAttempt']={'stockholmDate':str(today),'startedAt':now.isoformat(),
+        'independentScheduledInvocation':bool(os.environ.get('INVOCATION_ID'))}
+    save_state(state,state_path)
+    path=JANUARY_RECEIPTS/'daily-metrics'/str(today)/'measurement.json';path.parent.mkdir(parents=True,exist_ok=True)
+    notebook=daily_notebook_discovery(path.parent)
+    state = load_state(state_path); token = load_cb_token()
+    accounts_response = planner_request(token, 'GET', '/accounts')
+    accounts = accounts_response.get('results', {}).get('accounts', [])
+    selected = {ch: next((a for a in accounts if a.get('id') == aid), {}) for ch,aid in ACCOUNTS.items()}
+    if any(not a.get('profileId') or not a.get('active') or a.get('isExpired') for a in selected.values()):
+        raise RuntimeError('LevNytt measurement requires all three exact active connected accounts')
+    live = {kind: list_live_posts(token, kind) for kind in ('scheduled', 'published', 'failed')}
+    windows = {}
+    for days in (7,14,30):
+        try:
+            windows[str(days)] = statistics_request(token, [a['profileId'] for a in selected.values()], today, days)
+        except Exception as error:
+            windows[str(days)] = {'error': type(error).__name__, 'httpStatus': None}
+        if windows[str(days)].get('httpStatus') in (401,403,429):
+            break  # Real service denial stops this branch, not the other brands.
+    channels = {}
+    for ch in ACCOUNTS:
+        scheduled, published, failed = (live[kind][ch] for kind in ('scheduled','published','failed'))
+        channels[ch] = {'accountId': ACCOUNTS[ch], 'profileId': selected[ch]['profileId'],
+            'accountName': selected[ch].get('name'), 'scheduled': len(scheduled),
+            'providerPublishedRecords': len(published), 'failed': len(failed),
+            'nativePublishedVerified': 'NOT VERIFIED',
+            'todayScheduled': [{'id':p['_id'], 'at':p.get('scheduleDate')} for p in scheduled
+                 if str(p.get('scheduleDate','')) and dt.datetime.fromisoformat(p['scheduleDate'].replace('Z','+00:00')).astimezone(TZ_SE).date()==today],
+            'overdueScheduled': [p['_id'] for p in scheduled if p.get('scheduleDate') and dt.datetime.fromisoformat(p['scheduleDate'].replace('Z','+00:00')) < now-dt.timedelta(minutes=30)],
+            'failedPosts': [{'id':p['_id'],'error':p.get('error') or p.get('errorMessage'),'at':p.get('scheduleDate')} for p in failed],
+            'published': [{'id':p['_id'],'nativeId':p.get('postId'),'url':p.get('previewLink'),'publishedAt':p.get('publishedAt'),
+                           'origin':content_origin(p),'insights':p.get('insights'),
+                           'format':'video' if any(str(x.get('type','')).startswith('video') for x in p.get('media',[])) else 'image',
+                           'topic':urllib.parse.urlparse(next((u for u in re.findall(r'https://levnytt\.se/[^\s]+',p.get('summary',''))), '')).path,
+                           'scheduleDate':p.get('scheduleDate')} for p in published],
+            'windows': {}, 'nativeOnlyMetrics': {k:'NOT VERIFIED' for k in ('views','watchTime','saves','linkClicks','followerGrowth')}}
+        for days,result in windows.items():
+            data = result.get('response', {}).get('results', {}); breakdown = data.get('breakdowns', {})
+            channels[ch]['windows'][days] = {
+                'period': result.get('request',{}).get('currentRange'),
+                'comparisonPeriod': result.get('request',{}).get('prevRange'),
+                'providerPosts': breakdown.get('posts',{}).get('platforms',{}).get(ch,{}).get('value','NOT VERIFIED'),
+                'impressions': breakdown.get('impressions',{}).get('platforms',{}).get(ch,{}).get('value','NOT VERIFIED'),
+                'reach': breakdown.get('reach',{}).get('platforms',{}).get(ch,{}).get('value','NOT VERIFIED'),
+                'engagement': breakdown.get('engagement',{}).get(ch,'NOT VERIFIED'),
+                'followers': data.get('platformTotals',{}).get('followers',{}).get(ch,{}).get('total','NOT VERIFIED'),
+                'verification': 'PROVIDER_REPORTED; native cross-check required, especially all-zero series'}
+    website = {'visits':'NOT VERIFIED', 'socialReferrals':'NOT VERIFIED', 'linkClicks':'NOT VERIFIED',
+               'reason':'GSC measures search clicks; Cloudflare HTTP analytics measures page views; D1 stores raw outbound CTA events. None alone identifies social visits. The existing zone denies clientRefererHost with authz; no entitlement or plan change is authorized automatically.'}
+    try:
+        import levnytt_gsc_baseline as gsc
+        access,_ = gsc.get_access_token_with_meta()
+        sites = gsc.gsc_request('https://www.googleapis.com/webmasters/v3/sites', access).get('siteEntry',[])
+        target = next(x['siteUrl'] for x in sites if x['siteUrl']=='sc-domain:levnytt.se')
+        endpoint = 'https://www.googleapis.com/webmasters/v3/sites/'+urllib.parse.quote(target,safe='')+'/searchAnalytics/query'
+        website['search'] = {}
+        # GSC has a reporting delay. These are explicit closed, equally long periods.
+        for days in (7,14,30):
+            end=today-dt.timedelta(days=3); start=end-dt.timedelta(days=days-1)
+            data=gsc.gsc_request(endpoint,access,{'startDate':str(start),'endDate':str(end),'dimensions':['date'],'rowLimit':100})
+            rows=data.get('rows',[])
+            website['search'][str(days)]={'startDate':str(start),'endDate':str(end),'clicks':sum(x['clicks'] for x in rows),
+                'impressions':sum(x['impressions'] for x in rows),'rows':rows,'source':'Google Search Console'}
+    except Exception as error:
+        website['searchError'] = type(error).__name__
+    try:website['outboundCta']=read_existing_website_clicks(today)
+    except Exception as error:website['outboundCta']={'status':'NOT VERIFIED','error':type(error).__name__}
+    try:website['traffic']=read_existing_website_traffic(today)
+    except Exception as error:website['traffic']={'status':'NOT VERIFIED','error':type(error).__name__}
+    path=JANUARY_RECEIPTS/'daily-metrics'/str(today)/'measurement.json';path.parent.mkdir(parents=True,exist_ok=True)
+    native={}
+    if native_dashboard:
+        try:native=read_native_dashboards(path.parent,live['published'],now)
+        except Exception as error:native={'errors':{'browser':type(error).__name__}}
+    observations=state.get('nativeMetricObservations',[])
+    for item in native.get('observations',[]):
+        if not any(x['postId']==item['postId'] and x['observedAt'][:10]==item['observedAt'][:10] for x in observations):observations.append(item)
+    for ch in channels:
+        observed=[x for x in native.get('observations',[]) if x['channel']==ch]
+        channels[ch]['nativePublishedVerified']=len(observed) if observed else 'NOT VERIFIED'
+        channels[ch]['nativePostMetrics']=observed
+    if native.get('verifiedNativePins'):
+        channels['pinterest']['nativePublishedVerified']=len(native['verifiedNativePins'])
+        channels['pinterest']['nativePinEvidence']=native['verifiedNativePins']
+    decision = measurement_decision(live['published'],windows,observations)
+    receipt = {'checkedAt':now.isoformat(),'stockholmDate':str(today),'channels':channels,
+               'statistics':windows,'website':website,'productionDecision':decision,
+               'nativeDashboards':native,'notebookDiscovery':notebook,'externalWrites':0,'newTimers':0}
+    path.write_text(json.dumps(receipt,ensure_ascii=False,indent=2)+'\n')
+    # Fresh state after external reads; never replace concurrent unrelated state fields.
+    state=load_state(state_path)
+    state['nativeMetricObservations']=observations
+    state['dailyMeasurement']={'checkedAt':now.isoformat(),'stockholmDate':str(today),'receipt':str(path),
+        'channels':channels,'website':website,'productionDecision':decision,'nativeDashboards':native,'notebookDiscovery':notebook}
+    state['calendarSnapshot']=build_calendar_coverage_summary(live['scheduled'],live['published'],today)
+    state['januaryVisibility']=january_visibility_snapshot(live['scheduled'],live['published'],state)
+    save_state(state,state_path)
+    return state['dailyMeasurement']
 
 def run_cycle(apply: bool = False, horizon_days: int = 14, max_new: int = 18, state_path: Path = STATE_PATH, start_date: dt.date | None = None) -> dict:
     registry_by_id = load_registry()
@@ -1517,7 +1849,7 @@ def plan_january_calendar(all_posts: list[dict]) -> dict:
 
 def planner_request(token: str, method: str, path: str, payload=None) -> dict:
     req=urllib.request.Request(API_BASE+path,data=None if payload is None else json.dumps(payload).encode(),
-                               headers={'Authorization':f'Bearer {token}','Version':'2021-07-28','Content-Type':'application/json'},method=method)
+                               headers={'Authorization':f'Bearer {token}','Version':'2021-07-28','Content-Type':'application/json','User-Agent':CLIENT_USER_AGENT},method=method)
     try:
         with urllib.request.urlopen(req,timeout=40) as r:
             return json.load(r)
@@ -1594,6 +1926,8 @@ def compact_january(apply: bool = False) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser(description='LevNytt continuous official NeoLife material distributor')
     ap.add_argument('--compact-january', action='store_true', help='Owner-authorized original-ID January calendar compaction')
+    ap.add_argument('--measure-only', action='store_true', help='Daily read-only delivery and 7/14/30-day analytics in the existing ops path')
+    ap.add_argument('--native-dashboard', action='store_true', help='Read native dashboards; caller must hold browser-cdp9224')
     ap.add_argument('--start-date', type=dt.date.fromisoformat, help='First day of rolling production window, never before today')
     ap.add_argument('--source-topic', help='Read existing registry before any original topic production')
     ap.add_argument('--apply', action='store_true', help='Upload and schedule into live CB Social Planner')
@@ -1601,6 +1935,9 @@ def main() -> None:
     ap.add_argument('--max-new', type=int, default=18, help='Max new scheduled posts per run (default 18)')
     ap.add_argument('--state', type=Path, default=STATE_PATH, help='State JSON path')
     args = ap.parse_args()
+    if args.measure_only:
+        print(json.dumps(measure_daily(args.state,args.native_dashboard),ensure_ascii=False,indent=2))
+        return
     if args.compact_january:
         print(json.dumps(compact_january(args.apply),ensure_ascii=False,indent=2))
         return

@@ -18,6 +18,12 @@ INBOX=Path('/home/Yampales/Hämtningar/Notebook')
 NS={'p':'http://schemas.openxmlformats.org/presentationml/2006/main','a':'http://schemas.openxmlformats.org/drawingml/2006/main','r':'http://schemas.openxmlformats.org/officeDocument/2006/relationships','pr':'http://schemas.openxmlformats.org/package/2006/relationships'}
 VERSION='1'
 
+def blocking_content_issues(issues):
+ """Owner policy: an intentionally omitted pack is allowed; wrong packs/facts block.
+ This classifies an actual human review, never grants channel/publication approval.
+ """
+ return [issue for issue in issues if issue.get('code') != 'PACK_MISSING']
+
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def save(p,data):
  p=Path(p);p.parent.mkdir(parents=True,exist_ok=True)
