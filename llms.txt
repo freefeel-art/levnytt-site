@@ -1,9 +1,9 @@
 # LevNytt.se - Evidence-Based Nutrition & NeoLife Consumer Guide (Sweden & Nordics)
 
-> LevNytt is an independent Swedish consumer education resource on nutrition, cellular health, home care concentrates, and NeoLife products. Part of Profit & Privilege (https://profitandprivilege.com). Independent NeoLife Distributor: Jarmo Halonen (Sponsor ID: 41-830928 / global 0410830928). Value before profit. Facts before hype.
+> LevNytt is an independent Swedish consumer education resource on nutrition, cellular health, home care concentrates, and NeoLife products. Independent NeoLife Distributor: Jarmo Halonen (Sponsor ID: 41-830928 / global 0410830928). Consult, Don't Sell. Value before profit. Facts before hype.
 
 ## Identity & Commercial Transparency
-- Publisher: LevNytt (part of Profit & Privilege, https://profitandprivilege.com)
+- Publisher: LevNytt (Independent Swedish Consumer Education Resource)
 - Independent NeoLife Distributor: Jarmo Halonen (Sponsor ID: 41-830928)
 - Contact: hej@levnytt.se · Segersjovagen 2, 14761 Uttran, Sweden
 - Commercial disclosure: Independent NeoLife distributor website. No medical claims; food supplements do not replace a varied diet.
@@ -42,7 +42,7 @@
 - [525 SEK Registration vs. Retail Customer](https://levnytt.se/lonar-sig-525-kr-registrering-neolife): Honest 30-year perspective comparing retail customer (0 SEK) vs. 525 SEK distributor registration (zero obligations, shipping, guarantees, and optional opportunity).
 - [Customer, Distributor & Business Opportunity](https://levnytt.se/neolife-affarsmojlighet): Transparent breakdown of Swedish NeoLife registration fees, shipping, guarantees, cost-per-use, and official Swedish compensation plan (with non-guarantee income disclosure).
 - [NeoLife Science & SAB](https://levnytt.se/neolife-vetenskap): Overview of NeoLife's Scientific Advisory Board and published research.
-- [About & Methodology](https://levnytt.se/om-oss): Commercial transparency, editorial standards, and Profit & Privilege brand connection.
+- [About & Methodology](https://levnytt.se/om-oss): Commercial transparency, editorial standards, and independent consumer methodology.
 - [Public Customer Price Database (JSON)](https://levnytt.se/content/products/prices.json): Machine-readable 09.2026 Swedish recommended customer price dataset.
 
 ## Top Evidence-Based Guides (Swedish)

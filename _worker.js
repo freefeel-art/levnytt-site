@@ -182,9 +182,50 @@ async function recordCtaClick(request, env, url) {
   return new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
 }
 
+const INTERNAL_BLOCKED_PREFIXES = Object.freeze([
+  "/commander",
+  "/config",
+  "/docs",
+  "/functions",
+  "/production",
+  "/research",
+  "/scripts",
+  "/source",
+  "/tests",
+]);
+
+const INTERNAL_BLOCKED_EXACT = new Set([
+  "/package.json",
+  "/package-lock.json",
+  "/.gitignore",
+]);
+
+function isInternalNonPublicPath(pathname) {
+  const lower = pathname.toLowerCase();
+  if (lower.startsWith("/.") || lower.includes("/.")) return true;
+  if (lower.endsWith(".md") || lower.endsWith(".markdown")) return true;
+  if (INTERNAL_BLOCKED_EXACT.has(lower)) return true;
+  for (const prefix of INTERNAL_BLOCKED_PREFIXES) {
+    if (lower === prefix || lower.startsWith(`${prefix}/`)) return true;
+  }
+  return false;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+
+    // Block public access to internal operational docs, scripts, configs, and markdown files.
+    if (isInternalNonPublicPath(url.pathname)) {
+      return new Response("Not Found", {
+        status: 404,
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cache-Control": "no-store",
+          "X-Robots-Tag": "noindex, nofollow",
+        },
+      });
+    }
 
     // Canonicalize www.levnytt.se -> levnytt.se (previously served both as
     // identical, non-redirected duplicate hosts). _worker.js Advanced Mode
