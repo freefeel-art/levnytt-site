@@ -166,7 +166,7 @@ To prevent both compliance breaches and overly restrictive self-censorship, LevN
      - Add verified CLP Art. 48 hazard & UFI boxes to Golden Home Care product pages (`Super 10`, `LDC`, `G1`, `Soft` after verification).
 
 2. **Facebook, Instagram & Pinterest (Integrated with Existing 26.12.–26.1. Calendar)**
-   - **Rule:** Do NOT modify the already-verified 102 scheduled posts in the current 26.12.–26.1. buffer. Use official NeoLife assets to cut production workload for **Wave 2 (starting 19.1. Instagram & 27.1. Facebook/Pinterest)**:
+   - **Rule:** January schedule compression is authorized under the current opening policy, preserving original posts and official assets. Use official NeoLife assets for the remaining approved production:
      - **Official Product Photo Packs (Class A):** Use unmodified `product-images-facebook.zip` / `product-images-instagram.zip` photos for dedicated Product Pins (Pinterest, once Standard Access is granted) and FB/IG product spotlight posts (20 % product share under 80/20 rule; always `Reklam` + `Oberoende NeoLife-återförsäljare`).
      - **Official Swedish Videos (Class A):** Share official YouTube/NeoLife links (e.g., *Vegan D*, *VFM Home Care*, *VFM Nutrition*, *Nutriance Organic*) with a calm Swedish editorial intro text and a question to spark dialogue (per NeoLife's own social media guidance).
      - **Existing Calendar Synergy (26.12.–8.1.):** When readers comment or DM on scheduled posts (`28.12. Super 10`, `29.12. Kreatin`, `30.12. Sinkki`, `31.12. D/K2`, `01.01. Medlemskap`, `02.01. Magnesium`, `05.01. Omega-3`), immediately reply with verified facts from the matching official Swedish `label.pdf` and `till kund` PDF!
