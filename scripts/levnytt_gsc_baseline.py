@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
-"""Fetch fresh 28d and 90d Google Search Console baseline for levnytt.se using shared P&P gsc_auth."""
+"""Fetch fresh 28d and 90d Google Search Console baseline for levnytt.se using independent LevNytt credentials."""
 import datetime
+import importlib.util
 import json
 import sys
 import urllib.parse
 import urllib.request
 from pathlib import Path
 
-sys.path.insert(0, '/home/Yampales/olsp-new/scripts')
-from gsc_auth import get_access_token_with_meta
+_mon_spec = importlib.util.spec_from_file_location(
+    'levnytt_gsc_monitor',
+    '/home/Yampales/levnytt-site/scripts/levnytt-gsc-monitor.py',
+)
+_mon = importlib.util.module_from_spec(_mon_spec)
+_mon_spec.loader.exec_module(_mon)
+get_access_token_with_meta = _mon.resolve_levnytt_gsc_token
 
 OUT_FILE = Path('/home/Yampales/levnytt-site/research/gsc/gsc-baseline-2026-12-24.json')
 

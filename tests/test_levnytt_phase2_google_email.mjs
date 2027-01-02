@@ -52,7 +52,17 @@ test('classifyLevnyttMessage classifies NeoLife order confirmation, events, soci
     subject: 'Fråga om Super 10 spädning',
   });
   assert.equal(inq.category, 'consumer_inquiry');
-  assert.equal(inq.action, 'queue_factual_swedish_reply');
+  assert.equal(inq.action, 'create_consumer_reply_task');
+
+  const probe = classifyLevnyttMessage({
+    from: 'External <test@example.com>',
+    to: 'hej@levnytt.se',
+    deliveredTo: 'pengsamlare@gmail.com',
+    receivedHeaders: ['from mx.cloudflare.net'],
+    subject: '[LevNytt-Routing-Probe 2027-01-02] Test',
+  });
+  assert.equal(probe.category, 'routing_probe');
+  assert.equal(probe.viaCloudflare, true);
 
   const opt = classifyLevnyttMessage({
     from: 'Anna <anna@example.se>',

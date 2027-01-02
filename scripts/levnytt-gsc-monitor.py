@@ -185,9 +185,20 @@ def gsc_request(url: str, access_token: str, payload: dict[str, Any] | None = No
         "User-Agent": "LevNytt-GscMonitor/1.0",
     }
     data = json.dumps(payload).encode("utf-8") if payload is not None else None
-    req = urllib.request.Request(url, data=data, headers=headers)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    last_err: Exception | None = None
+    for attempt in range(2):
+        req = urllib.request.Request(url, data=data, headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            last_err = exc
+            if exc.code >= 500 and attempt == 0:
+                time.sleep(2.0)
+                continue
+            raise
+    assert last_err is not None
+    raise last_err
 
 
 def normalize_daily_series(rows: list[dict[str, Any]], start_date: dt.date, end_date: dt.date) -> list[dict[str, Any]]:
@@ -316,6 +327,13 @@ def collect_snapshot(access_token: str, auth_meta: dict[str, Any], *, inspect_ur
         }
 
     key_page_indexing: dict[str, Any] = {"checkedCount": 0, "indexedCount": 0, "urls": []}
+    if not inspect_urls and STATE_FILE.exists():
+        try:
+            prev = json.loads(STATE_FILE.read_text(encoding="utf-8"))
+            if (prev.get("keyPageIndexing") or {}).get("checkedCount", 0) > 0:
+                key_page_indexing = {**prev["keyPageIndexing"], "preservedFromPriorInspect": prev.get("fetchedAt")}
+        except Exception:
+            pass
     if inspect_urls:
         inspect_endpoint = "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect"
         for url, role in LEVNYTT_KEY_URLS:

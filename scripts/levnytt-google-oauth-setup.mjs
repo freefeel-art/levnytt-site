@@ -2,19 +2,17 @@
 /**
  * LevNytt.se — One-Time Localhost OAuth Helper for pengsamlare@gmail.com
  *
- * Authorizes a dedicated Google Cloud OAuth Desktop/Web client owned by
- * pengsamlare@gmail.com with minimal required scopes:
- *   - https://www.googleapis.com/auth/webmasters.readonly  (GSC sc-domain:levnytt.se)
- *   - https://www.googleapis.com/auth/gmail.readonly       (Read NeoLife / hej@levnytt.se)
- *   - https://www.googleapis.com/auth/gmail.send           (Guarded replies from hej@levnytt.se)
- *   - https://www.googleapis.com/auth/gmail.settings.basic (Read sendAs alias verification status)
+ * Authorizes the dedicated Google Cloud Desktop OAuth client (`levnytt-ops`)
+ * owned by `pengsamlare@gmail.com` with the exact approved scopes:
+ *   - https://www.googleapis.com/auth/gmail.modify        (Read, process, and guarded send)
+ *   - https://www.googleapis.com/auth/webmasters.readonly (GSC sc-domain:levnytt.se)
  *
  * Saves strictly chmod 600 to ~/.config/levnytt/pengsamlare-google-ops.json
- * and verifies that the authenticated Gmail account is EXACTLY pengsamlare@gmail.com.
- * Never prints client secrets or tokens.
+ * and verifies both Gmail account identity (`pengsamlare@gmail.com`) and
+ * Search Console access to `sc-domain:levnytt.se`. Never prints secrets or tokens.
  *
  * Usage:
- *   node scripts/levnytt-google-oauth-setup.mjs --client-json=/path/to/client_secret.json
+ *   node scripts/levnytt-google-oauth-setup.mjs [--client-json=/home/Yampales/.config/levnytt/oauth-client.json]
  */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -22,14 +20,13 @@ import http from 'node:http';
 import path from 'node:path';
 
 const EXPECTED_ACCOUNT = 'pengsamlare@gmail.com';
+const DEFAULT_CLIENT_FILE = '/home/Yampales/.config/levnytt/oauth-client.json';
 const OUT_FILE = '/home/Yampales/.config/levnytt/pengsamlare-google-ops.json';
 const PORT = 8767;
 const REDIRECT_URI = `http://127.0.0.1:${PORT}/oauth2callback`;
 const SCOPES = [
+  'https://www.googleapis.com/auth/gmail.modify',
   'https://www.googleapis.com/auth/webmasters.readonly',
-  'https://www.googleapis.com/auth/gmail.readonly',
-  'https://www.googleapis.com/auth/gmail.send',
-  'https://www.googleapis.com/auth/gmail.settings.basic',
 ];
 
 function loadClient(filePath) {
@@ -46,9 +43,11 @@ function loadClient(filePath) {
 }
 
 async function main() {
-  const clientArg = process.argv.find((a) => a.startsWith('--client-json='))?.slice('--client-json='.length);
+  const clientArg =
+    process.argv.find((a) => a.startsWith('--client-json='))?.slice('--client-json='.length) ||
+    DEFAULT_CLIENT_FILE;
   if (!clientArg || !fs.existsSync(clientArg)) {
-    console.error('Usage: node scripts/levnytt-google-oauth-setup.mjs --client-json=/path/to/client_secret.json');
+    console.error(`Missing OAuth client JSON at ${clientArg}`);
     process.exit(1);
   }
   const client = loadClient(clientArg);
@@ -108,6 +107,7 @@ async function main() {
       fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true, mode: 0o700 });
       const payload = {
         account: EXPECTED_ACCOUNT,
+        project_id: 'levnytt-ops',
         client_id: client.client_id,
         client_secret: client.client_secret,
         token_uri: client.token_uri,
@@ -118,9 +118,9 @@ async function main() {
       fs.writeFileSync(OUT_FILE, JSON.stringify(payload, null, 2) + '\n', { mode: 0o600 });
       fs.chmodSync(OUT_FILE, 0o600);
 
-      res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
-      res.end('LevNytt Google OAuth authorized for pengsamlare@gmail.com. You may close this tab.');
-      console.log(`SAVED_OK: ${OUT_FILE} (account=${EXPECTED_ACCOUNT}, chmod=600)`);
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end('<h2>LevNytt Google OAuth valtuutettu (pengsamlare@gmail.com)</h2><p>Voit sulkea tämän välilehden ja palata terminaaliin.</p>');
+      console.log(`SAVED_OK: ${OUT_FILE} (account=${EXPECTED_ACCOUNT}, project=levnytt-ops, chmod=600)`);
       server.close(() => process.exit(0));
     } catch (err) {
       res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
