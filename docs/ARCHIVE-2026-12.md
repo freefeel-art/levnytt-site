@@ -14,3 +14,10 @@ Previous January measurement guidance required 24/72-hour and weekly measurement
 ## Source reuse replacement, 2027-01-01 (historical only)
 
 Replaced the unconditional per-production “Always cross-check against EU Reg 432/2012 & Livsmedelsverket”, “always verify the original DOI study before citing” and the all-sources review instruction with the canonical guide's permanent source reuse model. Initial verification and new-claim checks remain required; approved unchanged field/claim mappings are reused. Existing registry, entities, rights gates and final QA remain authoritative. Original text is recoverable from `refs/snapshots/factbank-before-20270101`.
+
+
+## Superseded visual palette & blanket main-push freeze, Owner 2027-01-02 (historical only)
+
+- Superseded navy `#14263D` / champagne gold `#C9B37E` own-production note: Owner confirmed 2027-01-02 that LevNytt's approved visual identity across all channels is Deep Green `#1B4332` & Light Gold `#E8C870` (`#F9F6EF` warm cream) per `docs/BRAND-DESIGN-SYSTEM.md` and `assets/brand/facebook-profile.png` / `facebook-cover.png`.
+- Superseded blanket `main`-push freeze through 2027-01-27: replaced by Controlled Stabilization Period (Option B) governed by `AGENTS.md` and independent `scripts/release-gate.mjs`.
+- Superseded interactive consumer calculators (`savings-calculator.js` and calculator forms): Owner approved removal 2027-01-02 while preserving George Gasale's official NeoLife VFM videos, official product info, pricelists, and the three customer options.

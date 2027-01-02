@@ -1,3 +1,5 @@
+> **HISTORICAL ARCHIVE (2026-07-02):** Superseded by [`AGENTS.md`](AGENTS.md) and [`docs/AUTONOMOUS-COMMERCIAL-OPS.md`](docs/AUTONOMOUS-COMMERCIAL-OPS.md) (Owner independence decision 2027-01-02). Retained for sprint history reference only.
+
 # PROJECT-STATUS.md — LevNytt.se Executive Dashboard
 
 *Last updated: 2026-07-02 (Sprint 15 active) | See `PROJECT-ENTRY.md` for reading order. See `DECISIONS.md` for engineering conventions. Sprint metadata is canonical at `docs/SPRINT-REGISTRY.md`.*

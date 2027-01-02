@@ -1,3 +1,5 @@
+> **HISTORICAL NOTE (2026-07):** Active operating rules, Option B stabilization, and visual/content policies are canonically owned by [`AGENTS.md`](AGENTS.md) and [`docs/AUTONOMOUS-COMMERCIAL-OPS.md`](docs/AUTONOMOUS-COMMERCIAL-OPS.md) (Owner 2027-01-02).
+
 ROLE: STRATEGIC
 
 # LevNytt — Objectives

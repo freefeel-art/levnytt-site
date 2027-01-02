@@ -17,6 +17,7 @@ __pycache__/
 # Cashbackkollen pattern (Commander source and project-defining docs ARE
 # tracked; only /runtime/ and secrets are not).
 /runtime/
+/ops/
 /secrets/
 /tmp/
 

@@ -1,3 +1,5 @@
+> **HISTORICAL ARCHIVE (2026-07-02):** Superseded by [`AGENTS.md`](AGENTS.md) and `ops/work-queue.json` (Owner independence decision 2027-01-02). Retained for sprint history reference only.
+
 # CURRENT-SPRINT.md
 # LevNytt.se — Project Phase
 
